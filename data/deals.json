@@ -1,0 +1,709 @@
+[
+  {
+    "id": "rappi-2016-yc",
+    "startup": "Rappi",
+    "sector": "Delivery & commerce",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Accelerator",
+    "amountUSD": null,
+    "date": "2016-03",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Y Combinator"
+    ],
+    "investors": [
+      "Y Combinator"
+    ],
+    "sourceUrl": "https://www.ycombinator.com/companies/rappi",
+    "notes": "Y Combinator Winter 2016 batch. Amount not disclosed in source.",
+    "status": "to_verify"
+  },
+  {
+    "id": "rappi-2019-growth",
+    "startup": "Rappi",
+    "sector": "Delivery & commerce",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Growth",
+    "amountUSD": 1000000000,
+    "date": "2019-05",
+    "instrument": "equity",
+    "leadInvestors": [
+      "SoftBank Group / Vision Fund"
+    ],
+    "investors": [
+      "SoftBank Group / Vision Fund"
+    ],
+    "sourceUrl": "https://www.financecolombia.com/?p=17322",
+    "notes": "Up to US$1B through SoftBank Group and the Vision Fund (up to US$500M each).",
+    "status": "to_verify"
+  },
+  {
+    "id": "rappi-2021-f",
+    "startup": "Rappi",
+    "sector": "Delivery & commerce",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series F",
+    "amountUSD": 500000000,
+    "date": "2021-07-19",
+    "instrument": "equity",
+    "leadInvestors": [
+      "T. Rowe Price"
+    ],
+    "investors": [
+      "T. Rowe Price",
+      "SoftBank",
+      "Baillie Gifford",
+      "Third Point",
+      "Octahedron",
+      "GIC"
+    ],
+    "sourceUrl": "https://techcrunch.com/2021/07/19/colombian-on-demand-delivery-startup-rappi-raises-over-500m-at-a-5-25b-valuation/",
+    "notes": "Reported as \"over\" US$500M at a US$5.25B valuation. Earlier backers include DST Global, Y Combinator, a16z and Sequoia.",
+    "status": "to_verify"
+  },
+  {
+    "id": "habi-2021-b",
+    "startup": "Habi",
+    "sector": "Proptech",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series B",
+    "amountUSD": 100000000,
+    "date": "2021-06-23",
+    "instrument": "equity",
+    "leadInvestors": [
+      "SoftBank Latin America Fund"
+    ],
+    "investors": [
+      "SoftBank Latin America Fund",
+      "Inspired Capital",
+      "Tiger Global",
+      "Homebrew",
+      "8VC"
+    ],
+    "sourceUrl": "https://wsgr.com/en/insights/wilson-sonsini-advises-habi-on-dollar100-million-series-b.html",
+    "notes": "Largest Series B for a Colombia-headquartered startup at the time; funds Mexico expansion.",
+    "status": "to_verify"
+  },
+  {
+    "id": "habi-2022-c",
+    "startup": "Habi",
+    "sector": "Proptech",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series C",
+    "amountUSD": 200000000,
+    "date": "2022-05-11",
+    "instrument": "equity",
+    "leadInvestors": [
+      "SoftBank Latin America Fund",
+      "Homebrew"
+    ],
+    "investors": [
+      "SoftBank Latin America Fund",
+      "Homebrew",
+      "Tiger Global",
+      "Inspired Capital",
+      "Clocktower Ventures",
+      "Endeavor Catalyst",
+      "Banorte"
+    ],
+    "sourceUrl": "https://www.businesswire.com/news/home/20220511005261/en/Habi-Raises-%24200-Million-Series-C-Led-by-Homebrew-and-SoftBank-to-Become-First-PropTech-Unicorn-in-Spanish-Speaking-Latin-America",
+    "notes": "Co-led. Valuation above US$1B (unicorn); exact figure not disclosed.",
+    "status": "to_verify"
+  },
+  {
+    "id": "addi-2021-b",
+    "startup": "Addi",
+    "sector": "Buy now pay later",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series B",
+    "amountUSD": 35000000,
+    "date": "2021",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Union Square Ventures"
+    ],
+    "investors": [
+      "Union Square Ventures",
+      "Foundation Capital",
+      "8VC",
+      "Endeavor Catalyst",
+      "Andreessen Horowitz"
+    ],
+    "sourceUrl": "https://www.fintechfutures.com/bnpl-payments/colombian-bnpl-addi-raises-65m-in-series-b-funding-round",
+    "notes": "Announced as US$65M: US$35M equity (this row) plus a US$30M credit line.",
+    "status": "to_verify"
+  },
+  {
+    "id": "addi-2021-b-ext",
+    "startup": "Addi",
+    "sector": "Buy now pay later",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series B extension",
+    "amountUSD": 75000000,
+    "date": "2021-10",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Greycroft"
+    ],
+    "investors": [
+      "Greycroft",
+      "GGV Capital",
+      "Citius Capital",
+      "Intersection Growth Partners",
+      "Union Square Ventures"
+    ],
+    "sourceUrl": "https://www.willkie.com/news/2021/10/greycroft-leads-new-equity-investment-for-addi",
+    "notes": "Some outlets call this a Series B+.",
+    "status": "to_verify"
+  },
+  {
+    "id": "platzi-2021-b",
+    "startup": "Platzi",
+    "sector": "Edtech",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series B",
+    "amountUSD": 62000000,
+    "date": "2021-12-06",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Prosus"
+    ],
+    "investors": [
+      "Prosus",
+      "Foundation Capital",
+      "Y Combinator",
+      "500 Startups",
+      "FJ Labs",
+      "FundersClub"
+    ],
+    "sourceUrl": "https://techcrunch.com/2021/12/06/platzi-picks-up-62-million-series-b-to-re-skill-latin-american-professionals/",
+    "notes": "Prosus's own release gives US$60M.",
+    "status": "to_verify"
+  },
+  {
+    "id": "bold-2024-c",
+    "startup": "Bold",
+    "sector": "Payments",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series C",
+    "amountUSD": 50000000,
+    "date": "2024-02-14",
+    "instrument": "equity",
+    "leadInvestors": [
+      "General Atlantic"
+    ],
+    "investors": [
+      "General Atlantic",
+      "IFC",
+      "InQLab",
+      "Amador"
+    ],
+    "sourceUrl": "https://www.generalatlantic.com/media-article/bold-raises-50m-in-series-c-funding-round-led-by-general-atlantic/",
+    "notes": "General Atlantic's stake subject to approval by the Superintendencia Financiera. Bold reports US$130M raised in total.",
+    "status": "to_verify"
+  },
+  {
+    "id": "frubana-2021-b",
+    "startup": "Frubana",
+    "sector": "B2B food supply",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series B",
+    "amountUSD": 65000000,
+    "date": "2021",
+    "instrument": "equity",
+    "leadInvestors": [
+      "GGV Capital (Notable Capital)"
+    ],
+    "investors": [
+      "GGV Capital (Notable Capital)",
+      "Tiger Global",
+      "SoftBank Latin America Fund",
+      "Monashees",
+      "Lightspeed Venture Partners"
+    ],
+    "sourceUrl": "https://www.financecolombia.com/tag/lightspeed-venture-partners/",
+    "notes": "Led by Hans Tung (GGV Capital).",
+    "status": "to_verify"
+  },
+  {
+    "id": "truora-2022-a",
+    "startup": "Truora",
+    "sector": "Identity & onboarding",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series A",
+    "amountUSD": 15000000,
+    "date": "2022-04-09",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Accel",
+      "Propel Venture Partners"
+    ],
+    "investors": [
+      "Accel",
+      "Propel Venture Partners",
+      "Kaszek",
+      "Y Combinator"
+    ],
+    "sourceUrl": "https://www.bloomberglinea.com/2022/04/09/colombiana-truora-recauda-us15-millones-en-serie-a-para-expandirse-en-mexico/",
+    "notes": "Accel and Kaszek co-led the earlier seed.",
+    "status": "to_verify"
+  },
+  {
+    "id": "treinta-2022-a",
+    "startup": "Treinta",
+    "sector": "SMB fintech",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series A",
+    "amountUSD": 46000000,
+    "date": "2022-04-05",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Luxor Capital",
+      "PayU"
+    ],
+    "investors": [
+      "Luxor Capital",
+      "PayU",
+      "Goodwater Capital",
+      "Soma Capital",
+      "First Check Ventures"
+    ],
+    "sourceUrl": "https://www.bloomberglinea.com/2022/04/05/la-fintech-treinta-levanta-serie-a-por-u46-millones-de-las-mas-grandes-de-colombia/",
+    "notes": "One of the largest Series A rounds in Colombia.",
+    "status": "to_verify"
+  },
+  {
+    "id": "lahaus-2021-b-ext",
+    "startup": "La Haus",
+    "sector": "Proptech",
+    "city": "Medellín",
+    "district": null,
+    "lat": 6.2442,
+    "lng": -75.5812,
+    "locationPrecision": "city",
+    "roundType": "Series B extension",
+    "amountUSD": 50000000,
+    "date": "2021-07-29",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Acrew Capital",
+      "Renegade Partners"
+    ],
+    "investors": [
+      "Acrew Capital",
+      "Renegade Partners",
+      "Bezos Expeditions",
+      "Endeavor Catalyst",
+      "Moore Strategic Ventures",
+      "TIME Ventures",
+      "Kaszek",
+      "NFX",
+      "Greenspring Associates"
+    ],
+    "sourceUrl": "https://techcrunch.com/?p=2183437",
+    "notes": "Announced as US$100M: US$50M equity (this row) plus US$50M debt. Over US$158M raised since 2017.",
+    "status": "to_verify"
+  },
+  {
+    "id": "chiper-2021-b",
+    "startup": "Chiper",
+    "sector": "B2B e-commerce",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series B",
+    "amountUSD": 53000000,
+    "date": "2021-11-18",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Tiger Global",
+      "Nosara Capital"
+    ],
+    "investors": [
+      "Tiger Global",
+      "Nosara Capital",
+      "Endeavor Catalyst",
+      "InQLab",
+      "Alter Global",
+      "Interplay"
+    ],
+    "sourceUrl": "https://latamlist.com/chiper-raises-53m-for-corner-shop-e-commerce-platform/",
+    "notes": "Co-led. Some outlets name Nosara as sole lead.",
+    "status": "to_verify"
+  },
+  {
+    "id": "simetrik-2024-b",
+    "startup": "Simetrik",
+    "sector": "Fintech infrastructure",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series B",
+    "amountUSD": 55000000,
+    "date": "2024-02-21",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Goldman Sachs Alternatives"
+    ],
+    "investors": [
+      "Goldman Sachs Alternatives",
+      "FinTech Collective",
+      "Cometa",
+      "Falabella Ventures",
+      "Endeavor Catalyst",
+      "Actyus",
+      "Moore Strategic Ventures",
+      "Mercado Libre Fund"
+    ],
+    "sourceUrl": "https://thepaypers.com/payments-general/simetrik-raises-usd-55-mln-in-a-series-b-round--1266893",
+    "notes": "Led by Goldman Sachs Asset Management's growth equity arm.",
+    "status": "to_verify"
+  },
+  {
+    "id": "simetrik-2025-b-ext",
+    "startup": "Simetrik",
+    "sector": "Fintech infrastructure",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series B extension",
+    "amountUSD": 30000000,
+    "date": "2025-06",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Goldman Sachs Alternatives"
+    ],
+    "investors": [
+      "Goldman Sachs Alternatives"
+    ],
+    "sourceUrl": "https://fintechfutures.com/tag/simetrik",
+    "notes": "Brings the Series B to US$85M.",
+    "status": "to_verify"
+  },
+  {
+    "id": "somos-2023-seed",
+    "startup": "Somos Internet",
+    "sector": "Fiber internet",
+    "city": "Medellín",
+    "district": null,
+    "lat": 6.2442,
+    "lng": -75.5812,
+    "locationPrecision": "city",
+    "roundType": "Seed",
+    "amountUSD": 13400000,
+    "date": "2023",
+    "instrument": "equity",
+    "leadInvestors": [],
+    "investors": [
+      "Kaszek",
+      "Nazca",
+      "K50 Ventures"
+    ],
+    "sourceUrl": "https://www.financecolombia.com/medellin-startup-somos-internet-secures-seed-round-funding-of-13-4-million-usd/",
+    "notes": "Lead not stated in source; Kaszek provided over US$5.9M.",
+    "status": "to_verify"
+  },
+  {
+    "id": "somos-2025-a",
+    "startup": "Somos Internet",
+    "sector": "Fiber internet",
+    "city": "Medellín",
+    "district": null,
+    "lat": 6.2442,
+    "lng": -75.5812,
+    "locationPrecision": "city",
+    "roundType": "Series A",
+    "amountUSD": 18000000,
+    "date": "2025-08-27",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Union Square Ventures",
+      "Ribbit Capital"
+    ],
+    "investors": [
+      "Union Square Ventures",
+      "Ribbit Capital"
+    ],
+    "sourceUrl": "https://forbes.co/2025/08/27/emprendedores/somos-internet-obtiene-us18-millones-en-serie-a-para-ampliar-su-red-de-fibra-en-colombia",
+    "notes": "USV about US$7.2M; Ribbit about US$7.5M.",
+    "status": "to_verify"
+  },
+  {
+    "id": "merqueo-2019-a",
+    "startup": "Merqueo",
+    "sector": "Online grocery",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series A",
+    "amountUSD": 14000000,
+    "date": "2019-02",
+    "instrument": "equity",
+    "leadInvestors": [
+      "Portland Private Equity"
+    ],
+    "investors": [
+      "Portland Private Equity",
+      "Endeavor Catalyst"
+    ],
+    "sourceUrl": "https://www.globalprivatecapital.org/newsroom/merqueo-secures-usd14-million-from-portland-private-equity-and-endeavor-catalyst/",
+    "notes": null,
+    "status": "to_verify"
+  },
+  {
+    "id": "melonn-2022-a",
+    "startup": "Melonn",
+    "sector": "E-commerce fulfilment",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series A",
+    "amountUSD": 20000000,
+    "date": "2022-02",
+    "instrument": "equity",
+    "leadInvestors": [
+      "QED Investors"
+    ],
+    "investors": [
+      "QED Investors",
+      "Global Founders Capital",
+      "Alter Global",
+      "NFX",
+      "Pear",
+      "Wollef"
+    ],
+    "sourceUrl": "https://www.fintechfutures.com/press-releases/melonn-raises-us-20m-series-a-funding-led-by-qed-investors",
+    "notes": "Press releases datelined Bogotá; one profile lists Medellín as HQ. City to verify.",
+    "status": "to_verify"
+  },
+  {
+    "id": "finkargo-2024-a",
+    "startup": "Finkargo",
+    "sector": "Trade finance",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Series A extension",
+    "amountUSD": 20000000,
+    "date": "2024-09",
+    "instrument": "equity",
+    "leadInvestors": [
+      "QED Investors"
+    ],
+    "investors": [
+      "QED Investors",
+      "Nazca",
+      "Quona Capital",
+      "Flybridge",
+      "Maya Capital",
+      "OneVC"
+    ],
+    "sourceUrl": "https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/",
+    "notes": "Equity part of a US$95M announcement.",
+    "status": "to_verify"
+  },
+  {
+    "id": "finkargo-2024-debt",
+    "startup": "Finkargo",
+    "sector": "Trade finance",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Credit facility",
+    "amountUSD": 75000000,
+    "date": "2024-09",
+    "instrument": "venture_debt",
+    "leadInvestors": [
+      "Community Investment Management"
+    ],
+    "investors": [
+      "Community Investment Management"
+    ],
+    "sourceUrl": "https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/",
+    "notes": "Structured credit from Community Investment Management (CIM); debt part of the US$95M announcement.",
+    "status": "to_verify"
+  },
+  {
+    "id": "morado-2022-seed",
+    "startup": "Morado",
+    "sector": "B2B beauty supply",
+    "city": "Barranquilla",
+    "district": null,
+    "lat": 10.9685,
+    "lng": -74.7813,
+    "locationPrecision": "city",
+    "roundType": "Seed",
+    "amountUSD": 5000000,
+    "date": "2022-04-20",
+    "instrument": "equity",
+    "leadInvestors": [],
+    "investors": [
+      "Tiger Global",
+      "H20 Capital",
+      "QED",
+      "Latitud",
+      "Village Global",
+      "Andreessen Horowitz",
+      "Rappi co-founders (angels)"
+    ],
+    "sourceUrl": "https://forbes.co/2022/04/20/emprendedores/la-exrappi-que-esta-construyendo-un-amazon-para-peluquerias/",
+    "notes": "Lead not stated in source; some outlets call it pre-seed. Founded by ex-Rappi Ángela Acosta.",
+    "status": "to_verify"
+  },
+  {
+    "id": "erco-2026-c",
+    "startup": "Erco Energía",
+    "sector": "Solar energy",
+    "city": "Medellín",
+    "district": null,
+    "lat": 6.2442,
+    "lng": -75.5812,
+    "locationPrecision": "city",
+    "roundType": "Series C",
+    "amountUSD": 129000000,
+    "date": "2026-08-25",
+    "instrument": "equity",
+    "leadInvestors": [],
+    "investors": [
+      "Next Utility Ventures",
+      "Augment Infrastructure",
+      "Norfund",
+      "Endeavor Catalyst"
+    ],
+    "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/colombia/erco-energia-asegura-inversion-de-us129-millones-para-acelerar-proyectos-solares-en-colombia/",
+    "notes": "Lead not stated in sources. Described as the largest round ever for a Medellín tech company.",
+    "status": "to_verify"
+  },
+  {
+    "id": "refurbi-2026-seed-ext",
+    "startup": "Refurbi",
+    "sector": "Circular electronics",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Seed extension",
+    "amountUSD": 4000000,
+    "date": "2026-01",
+    "instrument": "other",
+    "leadInvestors": [
+      "Latin Leap"
+    ],
+    "investors": [
+      "Latin Leap",
+      "PSM Impact Ventures",
+      "Epic Angels",
+      "IDB",
+      "Banco Itaú"
+    ],
+    "sourceUrl": "https://forbes.co/emprendedores/refurbi-obtiene-us4-millones-en-extension-de-su-ronda-semilla-para-expandirse-a-mexico",
+    "notes": "Mix of equity and debt (split not disclosed). Founded in Bogotá; current HQ not confirmed.",
+    "status": "to_verify"
+  },
+  {
+    "id": "simma-fintech-lp-2025",
+    "startup": "Simma Fintech+ (fund)",
+    "sector": "Fintech fund",
+    "city": "Bogotá",
+    "district": null,
+    "lat": 4.711,
+    "lng": -74.0721,
+    "locationPrecision": "city",
+    "roundType": "Fund commitment (LP)",
+    "amountUSD": 3200000,
+    "date": "2025-04-29",
+    "instrument": "other",
+    "leadInvestors": [
+      "Medellín Venture Capital (Ruta N)"
+    ],
+    "investors": [
+      "Medellín Venture Capital (Ruta N)",
+      "Bancóldex"
+    ],
+    "sourceUrl": "https://latamlist.com/bancoldex-and-ruta-n-invests-in-simma-fintech",
+    "notes": "Medellín Venture Capital (Ruta N and the city) with Bancóldex's Fondo de Fondos II; up to COP 13.4 billion. Money into a fund managed by Simma Capital — not a startup round.",
+    "status": "to_verify"
+  },
+  {
+    "id": "tpaga",
+    "startup": "Tpaga",
+    "sector": "Fintech",
+    "city": "Bogotá",
+    "district": null,
+    "lat": null,
+    "lng": null,
+    "locationPrecision": null,
+    "roundType": null,
+    "amountUSD": null,
+    "date": null,
+    "instrument": null,
+    "leadInvestors": [],
+    "investors": [],
+    "sourceUrl": null,
+    "notes": "From the build brief's seed list. Every field except startup, city and sector is empty until filled in from a source.",
+    "status": "to_verify"
+  }
+]

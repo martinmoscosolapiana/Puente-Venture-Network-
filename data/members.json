@@ -1,0 +1,417 @@
+{
+  "_note": "Every profile in this file is a fictional sample made for the demo. Names were checked by web search on 2026-10-28 and did not match an existing Colombian company or fund. Contact details are deliberately fake.",
+  "startups": [
+    {
+      "id": "totumo-agro",
+      "type": "startup",
+      "sample": true,
+      "name": "Totumo Agro",
+      "founder": "Laura Mendoza Charris",
+      "description": {
+        "en": "Cold storage and a buyer marketplace for smallholder fruit growers on the Caribbean coast.",
+        "es": "Cadena de frío y mercado de compradores para pequeños productores de fruta de la costa Caribe."
+      },
+      "sector": "agritech",
+      "stage": "seed",
+      "city": "Barranquilla",
+      "district": "Riomar",
+      "districtId": null,
+      "region": "caribbean",
+      "lat": 11.0105,
+      "lng": -74.8205,
+      "founded": 2023,
+      "teamSize": 9,
+      "traction": { "en": "340 growers onboarded, 18 buyer contracts", "es": "340 productores activos, 18 contratos con compradores" },
+      "raising": { "active": true, "targetUSD": [300000, 600000] },
+      "verification": { "team": 3, "traction": 2, "market": 3, "verifiedOn": "2026-09-14" },
+      "contact": { "email": "laura@example.com", "phone": "+57 300 000 0001" }
+    },
+    {
+      "id": "vereda-pay",
+      "type": "startup",
+      "sample": true,
+      "name": "Vereda Pay",
+      "founder": "Andrés Caicedo Mina",
+      "description": {
+        "en": "Digital payments and savings for rural cooperatives in Valle del Cauca and Cauca.",
+        "es": "Pagos digitales y ahorro para cooperativas rurales del Valle del Cauca y Cauca."
+      },
+      "sector": "fintech",
+      "stage": "seed",
+      "city": "Cali",
+      "district": "Comuna 2",
+      "districtId": null,
+      "region": "pacific",
+      "lat": 3.4695,
+      "lng": -76.5295,
+      "founded": 2022,
+      "teamSize": 14,
+      "traction": { "en": "62 cooperatives, US$1.1M monthly volume", "es": "62 cooperativas, US$1,1M de volumen mensual" },
+      "raising": { "active": true, "targetUSD": [700000, 1200000] },
+      "verification": { "team": 2, "traction": 3, "market": 2, "verifiedOn": "2026-08-30" },
+      "contact": { "email": "andres@example.com", "phone": "+57 300 000 0002" }
+    },
+    {
+      "id": "cargamula",
+      "type": "startup",
+      "sample": true,
+      "name": "Cargamula",
+      "founder": "Juliana Vásquez Ochoa",
+      "description": {
+        "en": "Shared last-mile delivery routes for shops on Medellín's hillside neighbourhoods.",
+        "es": "Rutas compartidas de última milla para tiendas de las laderas de Medellín."
+      },
+      "sector": "logistics",
+      "stage": "seed",
+      "city": "Medellín",
+      "district": "Guayabal",
+      "districtId": "med-guayabal",
+      "region": "antioquia",
+      "lat": 6.2135,
+      "lng": -75.5855,
+      "founded": 2022,
+      "teamSize": 11,
+      "traction": { "en": "1,200 paying shops, 9,000 deliveries a week", "es": "1.200 tiendas pagando, 9.000 entregas por semana" },
+      "raising": { "active": true, "targetUSD": [500000, 900000] },
+      "verification": { "team": 3, "traction": 3, "market": 2, "verifiedOn": "2026-07-22" },
+      "contact": { "email": "juliana@example.com", "phone": "+57 300 000 0003" }
+    },
+    {
+      "id": "telar-finanzas",
+      "type": "startup",
+      "sample": true,
+      "name": "Telar Finanzas",
+      "founder": "Esteban Zuluaga Marín",
+      "description": {
+        "en": "Working-capital loans for textile workshops, underwritten on purchase orders.",
+        "es": "Capital de trabajo para talleres textiles, aprobado con base en órdenes de compra."
+      },
+      "sector": "fintech",
+      "stage": "pre-seed",
+      "city": "Medellín",
+      "district": "Laureles-Estadio",
+      "districtId": "med-laureles-estadio",
+      "region": "antioquia",
+      "lat": 6.2465,
+      "lng": -75.5945,
+      "founded": 2024,
+      "teamSize": 5,
+      "traction": { "en": "48 workshops financed, 0 defaults so far", "es": "48 talleres financiados, sin impagos hasta ahora" },
+      "raising": { "active": true, "targetUSD": [150000, 300000] },
+      "verification": { "team": 2, "traction": 2, "market": 2, "verifiedOn": "2026-10-03" },
+      "contact": { "email": "esteban@example.com", "phone": "+57 300 000 0004" }
+    },
+    {
+      "id": "escalera-code",
+      "type": "startup",
+      "sample": true,
+      "name": "Escalera Code",
+      "founder": "Daniela Cardona Úsuga",
+      "description": {
+        "en": "Evening software bootcamps in Comuna 13, paid for by hiring partners.",
+        "es": "Bootcamps nocturnos de software en la Comuna 13, financiados por empresas que contratan."
+      },
+      "sector": "edtech",
+      "stage": "pre-seed",
+      "city": "Medellín",
+      "district": "San Javier",
+      "districtId": "med-san-javier",
+      "region": "antioquia",
+      "lat": 6.2555,
+      "lng": -75.6125,
+      "founded": 2024,
+      "teamSize": 6,
+      "traction": { "en": "210 graduates, 71% hired within 6 months", "es": "210 egresados, 71% contratados en 6 meses" },
+      "raising": { "active": false, "targetUSD": null },
+      "verification": { "team": 3, "traction": 2, "market": 2, "verifiedOn": "2026-09-02" },
+      "contact": { "email": "daniela@example.com", "phone": "+57 300 000 0005" }
+    },
+    {
+      "id": "ondina-salud",
+      "type": "startup",
+      "sample": true,
+      "name": "Ondina Salud",
+      "founder": "Felipe Arenas Prada",
+      "description": {
+        "en": "Remote monitoring for patients with hypertension in Santander's small towns.",
+        "es": "Monitoreo remoto de pacientes con hipertensión en municipios de Santander."
+      },
+      "sector": "health",
+      "stage": "seed",
+      "city": "Bucaramanga",
+      "district": "Cabecera del Llano",
+      "districtId": null,
+      "region": "santanderes",
+      "lat": 7.1155,
+      "lng": -73.1065,
+      "founded": 2023,
+      "teamSize": 12,
+      "traction": { "en": "3 clinic contracts, 4,800 patients monitored", "es": "3 contratos con IPS, 4.800 pacientes monitoreados" },
+      "raising": { "active": true, "targetUSD": [600000, 1000000] },
+      "verification": { "team": 2, "traction": 3, "market": 3, "verifiedOn": "2026-08-11" },
+      "contact": { "email": "felipe@example.com", "phone": "+57 300 000 0006" }
+    },
+    {
+      "id": "pizarra-viva",
+      "type": "startup",
+      "sample": true,
+      "name": "Pizarra Viva",
+      "founder": "Natalia Grajales Ríos",
+      "description": {
+        "en": "Maths practice over WhatsApp for secondary schools with poor connectivity.",
+        "es": "Práctica de matemáticas por WhatsApp para colegios con mala conectividad."
+      },
+      "sector": "edtech",
+      "stage": "pre-seed",
+      "city": "Pereira",
+      "district": "Centro",
+      "districtId": null,
+      "region": "coffee",
+      "lat": 4.8135,
+      "lng": -75.6945,
+      "founded": 2024,
+      "teamSize": 4,
+      "traction": { "en": "38 schools, 9,500 weekly active students", "es": "38 colegios, 9.500 estudiantes activos por semana" },
+      "raising": { "active": true, "targetUSD": [100000, 250000] },
+      "verification": { "team": 2, "traction": 2, "market": 2, "verifiedOn": "2026-10-10" },
+      "contact": { "email": "natalia@example.com", "phone": "+57 300 000 0007" }
+    },
+    {
+      "id": "paramo-carbono",
+      "type": "startup",
+      "sample": true,
+      "name": "Páramo Carbono",
+      "founder": "Mateo Rincón Salgado",
+      "description": {
+        "en": "Measurement software for páramo and wetland restoration projects.",
+        "es": "Software de medición para proyectos de restauración de páramos y humedales."
+      },
+      "sector": "climate",
+      "stage": "seed",
+      "city": "Bogotá",
+      "district": "Teusaquillo",
+      "districtId": "bog-teusaquillo",
+      "region": "bogota",
+      "lat": 4.6395,
+      "lng": -74.0805,
+      "founded": 2022,
+      "teamSize": 10,
+      "traction": { "en": "7 restoration projects, 2 corporate buyers", "es": "7 proyectos de restauración, 2 compradores corporativos" },
+      "raising": { "active": true, "targetUSD": [800000, 1500000] },
+      "verification": { "team": 3, "traction": 2, "market": 2, "verifiedOn": "2026-06-19" },
+      "contact": { "email": "mateo@example.com", "phone": "+57 300 000 0008" }
+    }
+  ],
+  "investors": [
+    {
+      "id": "ladera-ventures",
+      "type": "investor",
+      "sample": true,
+      "name": "Ladera Ventures",
+      "investorType": "seed_fund",
+      "thesis": {
+        "en": "Pre-seed and seed B2B software, fintech and logistics, mostly in Bogotá and Medellín.",
+        "es": "B2B software, fintech y logística en pre-semilla y semilla, sobre todo en Bogotá y Medellín."
+      },
+      "stages": ["pre-seed", "seed"],
+      "chequeUSD": [100000, 400000],
+      "sectors": ["fintech", "logistics", "climate"],
+      "regions": ["bogota", "antioquia"],
+      "city": "Bogotá",
+      "lat": 4.6675,
+      "lng": -74.0525,
+      "pastInvestments": [
+        { "name": "Cuadra Fiscal", "sector": "fintech", "stage": "seed", "region": "bogota" },
+        { "name": "Bodega Norte", "sector": "logistics", "stage": "seed", "region": "bogota" },
+        { "name": "Ruta Ladrillo", "sector": "logistics", "stage": "pre-seed", "region": "antioquia" },
+        { "name": "Nube Contable", "sector": "fintech", "stage": "seed", "region": "bogota" }
+      ],
+      "contact": { "email": "deals@example.com" }
+    },
+    {
+      "id": "sindicato-cafetal",
+      "type": "investor",
+      "sample": true,
+      "name": "Sindicato Cafetal",
+      "investorType": "angel_syndicate",
+      "thesis": {
+        "en": "Thirty angels from the coffee region backing agritech, climate and health founders outside the big cities.",
+        "es": "Treinta ángeles del Eje Cafetero que apoyan a fundadores de agritech, clima y salud fuera de las grandes ciudades."
+      },
+      "stages": ["pre-seed", "seed"],
+      "chequeUSD": [25000, 150000],
+      "sectors": ["agritech", "climate", "health"],
+      "regions": ["coffee", "andean", "pacific"],
+      "city": "Pereira",
+      "lat": 4.8085,
+      "lng": -75.6905,
+      "pastInvestments": [
+        { "name": "Grano Medido", "sector": "agritech", "stage": "pre-seed", "region": "coffee" },
+        { "name": "Riego Claro", "sector": "agritech", "stage": "seed", "region": "andean" },
+        { "name": "Pulso Rural", "sector": "health", "stage": "seed", "region": "coffee" }
+      ],
+      "contact": { "email": "syndicate@example.com" }
+    },
+    {
+      "id": "sabanero-ventures",
+      "type": "investor",
+      "sample": true,
+      "name": "Sabanero Ventures",
+      "investorType": "corporate_vc",
+      "thesis": {
+        "en": "Venture arm of a (fictional) Caribbean agro-industrial group. Backs agritech, logistics and climate at seed.",
+        "es": "Brazo de inversión de un grupo agroindustrial caribeño (ficticio). Invierte en agritech, logística y clima en semilla."
+      },
+      "stages": ["seed"],
+      "chequeUSD": [150000, 500000],
+      "sectors": ["agritech", "logistics", "climate"],
+      "regions": ["caribbean", "andean"],
+      "city": "Barranquilla",
+      "lat": 10.9965,
+      "lng": -74.8025,
+      "pastInvestments": [
+        { "name": "Semilla Salina", "sector": "agritech", "stage": "seed", "region": "caribbean" },
+        { "name": "Corral Digital", "sector": "agritech", "stage": "seed", "region": "caribbean" },
+        { "name": "Agua de Ciénaga", "sector": "agritech", "stage": "seed", "region": "caribbean" },
+        { "name": "Puerto Frío", "sector": "logistics", "stage": "seed", "region": "caribbean" }
+      ],
+      "contact": { "email": "ventures@example.com" }
+    },
+    {
+      "id": "valentina-ospino",
+      "type": "investor",
+      "sample": true,
+      "name": "Valentina Ospino Durán",
+      "investorType": "angel",
+      "thesis": {
+        "en": "Former fintech founder. Writes small first cheques for Caribbean founders in fintech and agritech.",
+        "es": "Exfundadora fintech. Hace primeros cheques pequeños a fundadores del Caribe en fintech y agritech."
+      },
+      "stages": ["pre-seed", "seed"],
+      "chequeUSD": [10000, 50000],
+      "sectors": ["fintech", "agritech"],
+      "regions": ["caribbean"],
+      "city": "Barranquilla",
+      "lat": 11.0035,
+      "lng": -74.8105,
+      "pastInvestments": [
+        { "name": "Caja Costeña", "sector": "fintech", "stage": "pre-seed", "region": "caribbean" },
+        { "name": "Mango Directo", "sector": "agritech", "stage": "pre-seed", "region": "caribbean" }
+      ],
+      "contact": { "email": "valentina@example.com" }
+    },
+    {
+      "id": "tomas-echeverri",
+      "type": "investor",
+      "sample": true,
+      "name": "Tomás Echeverri Gil",
+      "investorType": "angel",
+      "thesis": {
+        "en": "Operator angel in edtech and health, focused on Antioquia and the coffee region.",
+        "es": "Ángel operador en edtech y salud, con foco en Antioquia y el Eje Cafetero."
+      },
+      "stages": ["pre-seed"],
+      "chequeUSD": [15000, 60000],
+      "sectors": ["edtech", "health"],
+      "regions": ["antioquia", "coffee"],
+      "city": "Medellín",
+      "lat": 6.2095,
+      "lng": -75.5695,
+      "pastInvestments": [
+        { "name": "Aula Remota", "sector": "edtech", "stage": "pre-seed", "region": "antioquia" },
+        { "name": "Turno Médico", "sector": "health", "stage": "pre-seed", "region": "coffee" }
+      ],
+      "contact": { "email": "tomas@example.com" }
+    }
+  ],
+  "diaspora": [
+    {
+      "id": "mariana-pacheco",
+      "type": "diaspora",
+      "sample": true,
+      "name": "Mariana Pacheco Lleras",
+      "cityAbroad": "London",
+      "countryAbroad": "United Kingdom",
+      "homeCity": "Barranquilla",
+      "homeRegion": "caribbean",
+      "expertise": { "en": "Supply chain and cold logistics", "es": "Cadena de suministro y logística de frío" },
+      "background": {
+        "en": "Twelve years in supply chain at a global shipping company, now an angel investor.",
+        "es": "Doce años en cadena de suministro en una naviera global; hoy inversionista ángel."
+      },
+      "sectors": ["logistics", "agritech"],
+      "offering": ["mentoring", "angel", "intros"],
+      "chequeUSD": [10000, 40000],
+      "availability": { "en": "2 calls a month", "es": "2 llamadas al mes" },
+      "lat": 10.9685,
+      "lng": -74.7813,
+      "contact": { "email": "mariana@example.com", "linkedin": "linkedin.com/in/example" }
+    },
+    {
+      "id": "julian-arteaga",
+      "type": "diaspora",
+      "sample": true,
+      "name": "Julián Arteaga Vélez",
+      "cityAbroad": "Miami",
+      "countryAbroad": "United States",
+      "homeCity": "Cali",
+      "homeRegion": "pacific",
+      "expertise": { "en": "Payments and cross-border banking", "es": "Pagos y banca transfronteriza" },
+      "background": {
+        "en": "Payments product lead at a US bank; has angel-invested in four Latin American fintechs.",
+        "es": "Líder de producto de pagos en un banco estadounidense; ha invertido como ángel en cuatro fintech latinoamericanas."
+      },
+      "sectors": ["fintech"],
+      "offering": ["angel", "intros"],
+      "chequeUSD": [25000, 75000],
+      "availability": { "en": "1 call a month", "es": "1 llamada al mes" },
+      "lat": 3.4516,
+      "lng": -76.532,
+      "contact": { "email": "julian@example.com", "linkedin": "linkedin.com/in/example" }
+    },
+    {
+      "id": "sofia-galvis",
+      "type": "diaspora",
+      "sample": true,
+      "name": "Sofía Galvis Peña",
+      "cityAbroad": "Madrid",
+      "countryAbroad": "Spain",
+      "homeCity": "Bucaramanga",
+      "homeRegion": "santanderes",
+      "expertise": { "en": "Hospital operations and health regulation", "es": "Operación hospitalaria y regulación en salud" },
+      "background": {
+        "en": "Runs operations for a hospital network in Spain; mentors health founders.",
+        "es": "Dirige operaciones de una red hospitalaria en España; mentora de fundadores en salud."
+      },
+      "sectors": ["health"],
+      "offering": ["mentoring"],
+      "chequeUSD": null,
+      "availability": { "en": "Office hours every other Friday", "es": "Horas de oficina cada dos viernes" },
+      "lat": 7.1193,
+      "lng": -73.1227,
+      "contact": { "email": "sofia@example.com", "linkedin": "linkedin.com/in/example" }
+    },
+    {
+      "id": "daniel-montoya",
+      "type": "diaspora",
+      "sample": true,
+      "name": "Daniel Montoya Rúa",
+      "cityAbroad": "Toronto",
+      "countryAbroad": "Canada",
+      "homeCity": "Medellín",
+      "homeRegion": "antioquia",
+      "expertise": { "en": "Edtech product and machine learning", "es": "Producto edtech y aprendizaje automático" },
+      "background": {
+        "en": "Machine-learning engineer at a Canadian edtech company; volunteers with bootcamps back home.",
+        "es": "Ingeniero de aprendizaje automático en una edtech canadiense; voluntario en bootcamps en Colombia."
+      },
+      "sectors": ["edtech", "health"],
+      "offering": ["mentoring", "intros"],
+      "chequeUSD": null,
+      "availability": { "en": "2 calls a month", "es": "2 llamadas al mes" },
+      "lat": 6.2442,
+      "lng": -75.5812,
+      "contact": { "email": "daniel@example.com", "linkedin": "linkedin.com/in/example" }
+    }
+  ]
+}
