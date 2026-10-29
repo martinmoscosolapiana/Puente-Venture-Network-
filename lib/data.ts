@@ -1,6 +1,5 @@
 import dealsJson from "@/data/deals.json";
-import membersJson from "@/data/members.json";
-import type { Deal, DiasporaMember, InvestorMember, Member, Region, StartupMember } from "@/types";
+import type { Deal, MemberPublic, Region } from "@/types";
 
 /** Every deal record, including ones still waiting to be checked. Never render this directly. */
 const allDeals = dealsJson as Deal[];
@@ -13,22 +12,23 @@ export const verifiedDeals: Deal[] = allDeals.filter(
   (d) => d.status === "verified" && d.sourceUrl && d.lat != null && d.lng != null,
 );
 
-export const startups = membersJson.startups as StartupMember[];
-export const investors = membersJson.investors as InvestorMember[];
-export const diaspora = membersJson.diaspora as DiasporaMember[];
-export const members: Member[] = [...startups, ...investors, ...diaspora];
-
-export function memberById(id: string) {
-  return members.find((m) => m.id === id);
+/** Where a member's pin sits: a diaspora member's home city, otherwise their city. */
+export function memberCity(m: MemberPublic) {
+  return m.type === "investor" && m.diaspora && m.homeCity ? m.homeCity : m.city;
 }
-
-export function memberCity(m: Member) {
-  return m.type === "diaspora" ? m.homeCity : m.city;
-}
-
-export const memberCities = Array.from(new Set(members.map(memberCity))).sort((a, b) => a.localeCompare(b, "es"));
 
 export const REGION_ORDER: Region[] = ["caribbean", "antioquia", "coffee", "pacific", "santanderes", "andean", "bogota"];
+
+export const SECTORS = ["agritech", "fintech", "logistics", "health", "edtech", "climate", "saas", "ecommerce"] as const;
+export const STAGES = ["pre-seed", "seed", "series-a", "series-b-plus"] as const;
+export const BUSINESS_MODELS = ["b2b", "b2c", "b2b2c", "marketplace"] as const;
+export const MARKETS = ["colombia", "latam", "us", "europe", "global"] as const;
+export const REVENUE_BANDS = ["none", "lt100k", "100k-1m", "1m-5m", "5m-plus"] as const;
+export const FUNDING_SOURCES = ["local", "regional", "foreign", "none"] as const;
+export const WANTS = ["investors", "mentors", "hires", "customers", "accelerator"] as const;
+export const INVESTOR_KINDS = ["vc_fund", "corporate_vc", "angel", "angel_network", "family_office", "mentor_only"] as const;
+export const PROGRAMME_TYPES = ["incubator", "accelerator", "venture_studio"] as const;
+export const FORMATS = ["remote", "in_person", "hybrid"] as const;
 
 /** The headline statistic and its source (KPMG Colombia Tech Report 2026, via Ecosistema Startup). */
 export const HEADLINE_STAT = {

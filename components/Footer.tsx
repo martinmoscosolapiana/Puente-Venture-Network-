@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { Logo } from "./Logo";
+import { Disclaimer } from "./Trust";
 
 export function Footer() {
   const { t } = useI18n();
@@ -14,6 +15,7 @@ export function Footer() {
             <Logo className="h-5 w-5 text-green" />
             <span className="font-serif font-semibold">Puente Venture Network</span>
           </div>
+          <Disclaimer className="max-w-xl text-sm font-medium text-ink" />
           <p className="max-w-xl">{t("footer.disclosure")}</p>
           <p className="max-w-xl">{t("footer.samples")}</p>
           <p className="text-xs">{t("footer.mapData")}</p>
@@ -24,6 +26,7 @@ export function Footer() {
           <Link href="/events" className="hover:text-ink">{t("nav.events")}</Link>
           <Link href="/impact" className="hover:text-ink">{t("nav.impact")}</Link>
           <Link href="/about" className="hover:text-ink">{t("nav.about")}</Link>
+          <Link href="/privacidad" className="hover:text-ink">{t("nav.privacy")}</Link>
         </nav>
       </div>
     </footer>

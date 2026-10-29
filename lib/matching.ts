@@ -1,83 +1,83 @@
-import type { DiasporaMember, InvestorMember, Match, MatchReason, StartupMember } from "@/types";
-import { diaspora, investors, startups } from "./data";
+import type { InvestorMemberView, Match, MatchReason, Region, StartupMemberView } from "@/types";
+import { toUSD } from "./config";
 import { compactUSD } from "./format";
 
 /*
  * Demo matching. A transparent, rule-based stand-in for the matching model:
- * every point a match earns comes with the reason that earned it.
+ * every point a match earns comes with the reason that earned it. Runs on members-only data.
  */
 
-const overlaps = (a: [number, number], b: [number, number]) => a[0] <= b[1] && b[0] <= a[1];
+/** Regions an investor already knows: home region plus the regions of its past investments. */
+export function coverageRegions(inv: InvestorMemberView): Region[] {
+  return Array.from(new Set([inv.region, ...inv.members.examples.map((e) => e.region)]));
+}
 
-export function scoreInvestorForStartup(s: StartupMember, inv: InvestorMember): Match {
+function chequeUSD(inv: InvestorMemberView) {
+  const c = inv.members.cheque;
+  return c ? ([toUSD(c.min, c.currency), toUSD(c.max, c.currency)] as [number, number]) : null;
+}
+
+export function scoreForStartup(s: StartupMemberView, inv: InvestorMemberView): Match {
   const reasons: MatchReason[] = [];
   let score = 0;
 
-  const track = inv.pastInvestments.filter((p) => p.sector === s.sector && p.stage === s.stage).length;
+  const track = inv.invests ? inv.members.examples.filter((p) => p.sector === s.sector && p.stage === s.stage).length : 0;
   if (track > 0) {
     score += Math.min(track, 3) * 5;
     reasons.push({ key: track === 1 ? "trackRecordOne" : "trackRecord", vars: { n: track, sector: s.sector, stage: s.stage } });
   }
-  if (inv.regions.includes(s.region)) {
+
+  if (inv.diaspora && inv.homeCity === s.city) {
+    score += 30;
+    reasons.push({ key: "mentorHome", vars: { city: s.city } });
+  } else if (coverageRegions(inv).includes(s.region)) {
     score += 25;
     reasons.push({ key: "regionCover", vars: { region: s.region } });
   }
+
   if (inv.sectors.includes(s.sector)) {
     score += 30;
-    if (track === 0) reasons.push({ key: "sectorFocus", vars: { sector: s.sector } });
+    if (inv.mentors && inv.mentoringAreas.length) reasons.push({ key: "mentorExpertise", vars: { expertise: inv.mentoringAreas.join(", ") } });
+    else if (track === 0) reasons.push({ key: "sectorFocus", vars: { sector: s.sector } });
   }
-  if (inv.stages.includes(s.stage)) {
+
+  if (inv.invests && inv.stages.includes(s.stage)) {
     score += 15;
-    if (track === 0) reasons.push({ key: "stageFit", vars: { stage: s.stage } });
+    if (track === 0 && !inv.mentors) reasons.push({ key: "stageFit", vars: { stage: s.stage } });
   }
-  if (s.raising.targetUSD && overlaps(inv.chequeUSD, s.raising.targetUSD)) {
+
+  const cheque = chequeUSD(inv);
+  const round = s.members.roundSizeUSD;
+  // A cheque fits when it can take a meaningful part (at least 5%) of the round without exceeding it.
+  if (cheque && round && cheque[0] <= round && cheque[1] >= round * 0.05) {
     score += 10;
-    reasons.push({ key: "chequeFit", vars: { min: compactUSD(inv.chequeUSD[0], "en"), max: compactUSD(inv.chequeUSD[1], "en") } });
+    reasons.push({ key: "chequeFit", vars: { min: compactUSD(cheque[0], "en"), max: compactUSD(cheque[1], "en") } });
   }
+
+  if (inv.mentors) {
+    score += 5;
+    reasons.push({ key: "offersMentoring", vars: { availabilityId: inv.id } });
+  }
+
   return { member: inv, score, reasons };
 }
 
-export function scoreMentorForStartup(s: StartupMember, d: DiasporaMember): Match {
-  const reasons: MatchReason[] = [];
-  let score = 0;
-
-  if (d.homeCity === s.city) {
-    score += 30;
-    reasons.push({ key: "mentorHome", vars: { city: s.city } });
-  } else if (d.homeRegion === s.region) {
-    score += 20;
-    reasons.push({ key: "mentorRegion", vars: { region: s.region } });
-  }
-  if (d.sectors.includes(s.sector)) {
-    score += 30;
-    reasons.push({ key: "mentorExpertise", vars: { expertiseId: d.id } });
-  }
-  if (d.offering.includes("angel")) {
-    score += 15;
-    reasons.push({ key: "offersAngel", vars: {} });
-  }
-  if (d.offering.includes("mentoring")) {
-    score += 15;
-    reasons.push({ key: "offersMentoring", vars: { availabilityId: d.id } });
-  }
-  return { member: d, score, reasons };
-}
-
-/** Ranked investors and diaspora mentors for a founder. Weak matches are left out. */
-export function matchesForStartup(s: StartupMember, minScore = 40): Match[] {
-  return [...investors.map((i) => scoreInvestorForStartup(s, i)), ...diaspora.map((d) => scoreMentorForStartup(s, d))]
+/** Ranked investors and mentors for a founder. Weak matches are left out. */
+export function matchesForStartup(s: StartupMemberView, investors: InvestorMemberView[], minScore = 40): Match[] {
+  return investors
+    .map((i) => scoreForStartup(s, i))
     .filter((m) => m.score >= minScore)
     .sort((a, b) => b.score - a.score);
 }
 
-/** For the investor view: verified startups, flagged when they sit outside the investor's usual regions. */
-export function startupsForInvestor(inv: InvestorMember) {
+/** For the investor view: startups, flagged when they sit outside the investor's usual regions. */
+export function startupsForInvestor(inv: InvestorMemberView, startups: StartupMemberView[]) {
+  const known = coverageRegions(inv);
   return startups
     .map((s) => {
-      const outside = !inv.regions.includes(s.region);
-      const verified = s.verification.team + s.verification.traction + s.verification.market;
+      const outside = !known.includes(s.region);
       const reasons: MatchReason[] = [];
-      let score = verified * 5;
+      let score = 0;
       if (outside) reasons.push({ key: "outsideRegion", vars: { region: s.region } });
       if (inv.sectors.includes(s.sector)) {
         score += 30;
@@ -87,8 +87,7 @@ export function startupsForInvestor(inv: InvestorMember) {
         score += 15;
         reasons.push({ key: "stageMatch", vars: { stage: s.stage } });
       }
-      reasons.push({ key: "verified", vars: { score: verified } });
-      return { startup: s, outside, verified, score, reasons };
+      return { startup: s, outside, score, reasons };
     })
     .sort((a, b) => Number(b.outside) - Number(a.outside) || b.score - a.score);
 }

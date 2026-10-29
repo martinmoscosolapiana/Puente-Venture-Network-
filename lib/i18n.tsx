@@ -36,14 +36,15 @@ export function fill(template: string, vars?: Vars) {
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  // Spanish first: the site defaults to Spanish until the visitor picks English.
+  const [locale, setLocaleState] = useState<Locale>("es");
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "en" || saved === "es") setLocaleState(saved);
     } catch {
-      /* storage unavailable: stay on English */
+      /* storage unavailable: stay on Spanish */
     }
   }, []);
 

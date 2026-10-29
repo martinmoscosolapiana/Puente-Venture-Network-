@@ -1,27 +1,29 @@
 "use client";
 
-import { investors } from "@/lib/data";
 import { DEMO_INVESTOR_ID, type DemoView } from "@/lib/demo";
 import { useI18n } from "@/lib/i18n";
-import { demoStartup } from "./FounderView";
+import type { Directory } from "@/types";
+import { demoStartupOf } from "./FounderView";
 
-const demoInvestor = investors.find((i) => i.id === DEMO_INVESTOR_ID)!;
-
-export function DashboardHeader({ view, onView }: { view: DemoView; onView: (v: DemoView) => void }) {
+export function DashboardHeader({ directory, view, onView }: { directory: Directory; view: DemoView; onView: (v: DemoView) => void }) {
   const { t } = useI18n();
+  const startup = demoStartupOf(directory);
+  const investor = directory.investors.find((i) => i.id === DEMO_INVESTOR_ID)!;
+  const founder = startup.members.founders[0];
+
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {view === "founder" ? (
           <>
-            <h1 className="text-3xl font-semibold">{t("app.welcome", { name: demoStartup.founder.split(" ")[0] })}</h1>
-            <p className="mt-1 text-muted">{t("app.founderOf", { company: demoStartup.name, city: demoStartup.city })}</p>
+            <h1 className="text-3xl font-semibold">{t("app.welcome", { name: founder.name.split(" ")[0] })}</h1>
+            <p className="mt-1 text-muted">{t("app.founderOf", { company: startup.name, city: startup.city })}</p>
           </>
         ) : (
           <>
-            <h1 className="text-3xl font-semibold">{t("app.viewingAs", { name: demoInvestor.name })}</h1>
+            <h1 className="text-3xl font-semibold">{t("app.viewingAs", { name: investor.name })}</h1>
             <p className="mt-1 text-muted">
-              {t(`investorTypes.${demoInvestor.investorType}`)} · {demoInvestor.city}
+              {t(`investorKinds.${investor.kind}`)} · {investor.city}
             </p>
           </>
         )}

@@ -16,7 +16,7 @@ export function MapLegend({ gap }: { gap: boolean }) {
       <ul className="space-y-1.5">
         {dot("var(--clay)", t("types.startups"))}
         {dot("var(--green)", t("types.investors"))}
-        {dot("var(--ochre)", t("types.diasporaPlural"))}
+        {dot("var(--ochre)", t("types.incubators"))}
         <li className="flex items-center gap-2">
           <span className="ml-0.5 h-2.5 w-2.5 rotate-45 bg-ink" aria-hidden />
           {t("map.layerDeals")}

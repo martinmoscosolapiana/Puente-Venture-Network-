@@ -4,6 +4,10 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { SiteChrome } from "@/components/SiteChrome";
+import { publicDirectory } from "@/lib/server/projections";
+
+// Member data can change at runtime (admin approvals), so pages are rendered per request.
+export const dynamic = "force-dynamic";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT", "opsz"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -24,14 +28,15 @@ export const viewport: Viewport = {
 // Runs before paint so the page never flashes the wrong theme.
 const themeScript = `(function(){try{var t=localStorage.getItem('puente.theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`;
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const pub = await publicDirectory();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={`${fraunces.variable} ${inter.variable} min-h-dvh antialiased`}>
-        <Providers>
+        <Providers pub={pub}>
           <SiteChrome>{children}</SiteChrome>
         </Providers>
       </body>

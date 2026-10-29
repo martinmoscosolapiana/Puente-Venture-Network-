@@ -4,11 +4,12 @@ import { animate, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import MapGL, { Layer, Marker, NavigationControl, Popup, Source, type MapLayerMouseEvent, type MapRef } from "react-map-gl/maplibre";
 import { useTheme } from "@/components/ThemeToggle";
-import { memberCity, members, verifiedDeals } from "@/lib/data";
+import { memberCity, verifiedDeals } from "@/lib/data";
+import { useDirectory } from "@/lib/directory";
 import { compactUSD } from "@/lib/format";
-import { gapDistricts, linesAtProgress } from "@/lib/geo";
+import { coverageLines, gapDistricts, linesAtProgress } from "@/lib/geo";
 import { useI18n } from "@/lib/i18n";
-import type { Member, MemberType, Sector, Stage } from "@/types";
+import type { MemberPublic, MemberType, Sector, Stage } from "@/types";
 
 export interface Layers {
   deals: boolean;
@@ -42,23 +43,18 @@ const STYLES = {
 export const TYPE_COLOR: Record<MemberType, string> = {
   startup: "var(--clay)",
   investor: "var(--green)",
-  diaspora: "var(--ochre)",
+  incubator: "var(--ochre)",
 };
 
 export const DEFAULT_FILTERS: Filters = { type: "all", sector: "all", stage: "all", city: "all" };
 
-export function memberMatches(m: Member, f: Filters) {
+export function memberMatches(m: MemberPublic, f: Filters) {
   if (f.type !== "all" && m.type !== f.type) return false;
   if (f.city !== "all" && memberCity(m) !== f.city) return false;
-  if (f.sector !== "all") {
-    const sectors = m.type === "startup" ? [m.sector] : m.sectors;
-    if (!sectors.includes(f.sector)) return false;
-  }
-  if (f.stage !== "all") {
-    if (m.type === "startup" && m.stage !== f.stage) return false;
-    if (m.type === "investor" && !m.stages.includes(f.stage)) return false;
-    if (m.type === "diaspora") return false;
-  }
+  const sectors = m.type === "startup" ? [m.sector] : m.type === "investor" ? m.sectors : m.sectorFocus;
+  const stages = m.type === "startup" ? [m.stage] : m.type === "investor" ? m.stages : m.stageFocus;
+  if (f.sector !== "all" && !sectors.includes(f.sector)) return false;
+  if (f.stage !== "all" && !stages.includes(f.stage)) return false;
   return true;
 }
 
@@ -113,11 +109,13 @@ export default function MapView({ layers, filters = DEFAULT_FILTERS, selected, o
     map.flyTo({ center: [v.longitude, v.latitude], zoom: v.zoom, duration: reduce ? 0 : 2200, essential: true });
   }, [focus, loaded, reduce]);
 
+  const { pub, allPublic } = useDirectory();
   const progress = lineProgress ?? ownProgress;
-  const lines = useMemo(() => linesAtProgress(progress), [progress]);
-  const gap = useMemo(() => gapDistricts(), []);
+  const allLines = useMemo(() => coverageLines(pub.investors, pub.startups), [pub]);
+  const lines = useMemo(() => linesAtProgress(allLines, progress), [allLines, progress]);
+  const gap = useMemo(() => gapDistricts(pub.startups), [pub]);
 
-  const visibleMembers = useMemo(() => members.filter((m) => memberMatches(m, filters)), [filters]);
+  const visibleMembers = useMemo(() => allPublic.filter((m) => memberMatches(m, filters)), [allPublic, filters]);
   const memberOffsets = useMemo(() => fanOffsets(visibleMembers, memberCity, 12), [visibleMembers]);
   const dealOffsets = useMemo(() => fanOffsets(verifiedDeals, (d) => d.city, 16), []);
 

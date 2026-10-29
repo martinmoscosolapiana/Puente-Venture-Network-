@@ -9,7 +9,7 @@ import { useI18n } from "@/lib/i18n";
 const CARDS = [
   { tab: "startup", title: "home.cardStartupTitle", body: "home.cardStartupBody", dot: "bg-clay" },
   { tab: "investor", title: "home.cardInvestorTitle", body: "home.cardInvestorBody", dot: "bg-green" },
-  { tab: "diaspora", title: "home.cardDiasporaTitle", body: "home.cardDiasporaBody", dot: "bg-ochre" },
+  { tab: "incubator", title: "home.cardIncubatorTitle", body: "home.cardIncubatorBody", dot: "bg-ochre" },
 ];
 
 export default function Home() {

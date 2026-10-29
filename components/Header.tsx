@@ -16,6 +16,9 @@ const NAV = [
   { href: "/about", key: "nav.about" },
 ];
 
+/** Shown only to logged-in members. */
+const MEMBER_NAV = [{ href: "/members/startups", key: "nav.members" }];
+
 interface HeaderProps {
   /** Overrides the demo session. The tour uses this to show the logged-in state without logging in. */
   demoActive?: boolean;
@@ -31,10 +34,10 @@ export function Header({ demoActive, onTryDemo }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const active = demoActive ?? demo.active;
 
-  const tryDemo = () => {
+  const tryDemo = async () => {
     setOpen(false);
     if (onTryDemo) return onTryDemo();
-    demo.start("founder");
+    await demo.start("founder");
     router.push("/app");
   };
 
@@ -47,12 +50,12 @@ export function Header({ demoActive, onTryDemo }: HeaderProps) {
         </Link>
 
         <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Main">
-          {NAV.map((n) => (
+          {[...(active ? MEMBER_NAV : []), ...NAV].map((n) => (
             <Link
               key={n.href}
               href={n.href}
               className={`rounded-md px-2.5 py-1.5 text-sm transition-colors hover:text-ink ${
-                pathname === n.href ? "text-ink" : "text-muted"
+                pathname === n.href || (n.href.startsWith("/members") && pathname.startsWith("/members")) ? "text-ink" : "text-muted"
               }`}
             >
               {t(n.key)}
@@ -117,7 +120,7 @@ export function Header({ demoActive, onTryDemo }: HeaderProps) {
 
       {open && (
         <nav className="border-t border-line bg-paper px-4 pb-4 md:hidden" aria-label="Mobile">
-          {NAV.map((n) => (
+          {[...(active ? MEMBER_NAV : []), ...NAV].map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-3 text-base">
               {t(n.key)}
             </Link>

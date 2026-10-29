@@ -3,19 +3,20 @@
 import { motion } from "framer-motion";
 import { useMemo } from "react";
 import { SampleTag } from "@/components/SampleTag";
-import { investors } from "@/lib/data";
+import { Disclaimer, VerifiedBadge } from "@/components/Trust";
 import { DEMO_INVESTOR_ID } from "@/lib/demo";
 import { compactUSD } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
-import { startupsForInvestor } from "@/lib/matching";
+import { coverageRegions, startupsForInvestor } from "@/lib/matching";
+import type { Directory } from "@/types";
 import { MiniMap } from "./MiniMap";
 import { ReasonList } from "./Reason";
 
-/** The other side of the network: the demo fund sees verified startups outside its usual regions. */
-export function InvestorView({ lit = true }: { lit?: boolean }) {
+/** The other side of the network: the demo fund sees startups outside its usual regions. */
+export function InvestorView({ directory, lit = true }: { directory: Directory; lit?: boolean }) {
   const { t, pick, locale } = useI18n();
-  const inv = investors.find((i) => i.id === DEMO_INVESTOR_ID)!;
-  const list = useMemo(() => startupsForInvestor(inv), [inv]);
+  const inv = directory.investors.find((i) => i.id === DEMO_INVESTOR_ID)!;
+  const list = useMemo(() => startupsForInvestor(inv, directory.startups), [inv, directory]);
   const outside = list.filter((x) => x.outside);
 
   return (
@@ -26,7 +27,7 @@ export function InvestorView({ lit = true }: { lit?: boolean }) {
           <SampleTag />
         </div>
         <p className="mt-1 text-muted">
-          {t("app.investorLede", { name: inv.name, regions: inv.regions.map((r) => t(`regions.${r}`)).join(" & ") })}
+          {t("app.investorLede", { name: inv.name, regions: coverageRegions(inv).map((r) => t(`regions.${r}`)).join(" & ") })}
         </p>
         <p className="mt-6 text-xs font-medium uppercase tracking-wider text-clay">{t("app.investorOutside")}</p>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -48,16 +49,16 @@ export function InvestorView({ lit = true }: { lit?: boolean }) {
                 </div>
                 <SampleTag />
               </div>
+              <VerifiedBadge verifiedAt={s.verifiedAt} className="mt-2" />
               <p className="mt-2 text-sm">{pick(s.description)}</p>
               <p className="mt-2 text-xs text-muted">{pick(s.traction)}</p>
-              {s.raising.active && s.raising.targetUSD && (
-                <p className="mt-1 text-xs font-medium text-green">
-                  {t("app.raisingRange", { min: compactUSD(s.raising.targetUSD[0], locale), max: compactUSD(s.raising.targetUSD[1], locale) })}
-                </p>
+              {s.raising && s.members.roundSizeUSD && (
+                <p className="mt-1 text-xs font-medium text-green">{t("app.raisingRound", { amount: compactUSD(s.members.roundSizeUSD, locale) })}</p>
               )}
               <div className="mt-3 border-t border-line pt-3">
                 <ReasonList reasons={reasons} />
               </div>
+              <Disclaimer className="mt-3" />
             </motion.li>
           ))}
         </ul>

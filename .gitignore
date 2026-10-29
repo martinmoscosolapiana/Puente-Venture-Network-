@@ -42,3 +42,8 @@ next-env.d.ts
 
 # Intermediate downloads from scripts/fetch-districts.sh
 /scripts/raw/
+
+# Private: applications, vetting, contact details and uploads. Never commit.
+/private/
+.env*.local
+!.env.example

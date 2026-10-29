@@ -3,16 +3,18 @@
 import { AnimatePresence } from "framer-motion";
 import { useMemo } from "react";
 import { SampleTag } from "@/components/SampleTag";
-import { diaspora, memberById, startups } from "@/lib/data";
+import { Disclaimer, VerifiedBadge } from "@/components/Trust";
 import { DEMO_FOUNDER_STARTUP_ID } from "@/lib/demo";
+import { memberViewById, useDirectory } from "@/lib/directory";
 import { useI18n } from "@/lib/i18n";
 import { matchesForStartup } from "@/lib/matching";
+import type { Directory } from "@/types";
 import { DiasporaCard } from "./DiasporaCard";
 import { IntroModal } from "./IntroModal";
 import { IntroTimeline, type IntroStatus } from "./IntroTimeline";
 import { MatchList } from "./MatchList";
 
-export const demoStartup = startups.find((s) => s.id === DEMO_FOUNDER_STARTUP_ID)!;
+export const demoStartupOf = (d: Directory) => d.startups.find((s) => s.id === DEMO_FOUNDER_STARTUP_ID)!;
 
 export interface FounderState {
   expandedId: string | null;
@@ -23,6 +25,7 @@ export interface FounderState {
 }
 
 interface FounderViewProps {
+  directory: Directory;
   state: FounderState;
   onToggle: (id: string) => void;
   onRequest: (id: string) => void;
@@ -36,18 +39,21 @@ interface FounderViewProps {
   showMatches?: boolean;
 }
 
-export function FounderView({ state, onToggle, onRequest, onNote, onSend, onCancel, scripted, showDiaspora = true, showMatches = true }: FounderViewProps) {
+export function FounderView({ directory, state, onToggle, onRequest, onNote, onSend, onCancel, scripted, showDiaspora = true, showMatches = true }: FounderViewProps) {
   const { t, pick } = useI18n();
-  const matches = useMemo(() => matchesForStartup(demoStartup), []);
-  const modalMember = state.modalFor ? memberById(state.modalFor) : undefined;
+  const { members } = useDirectory();
+  const startup = demoStartupOf(directory);
+  const matches = useMemo(() => matchesForStartup(startup, directory.investors), [startup, directory]);
+  const modalMember = state.modalFor ? memberViewById(members ?? directory, state.modalFor) : undefined;
   const requestIds = Object.keys(state.requests);
+  const diaspora = directory.investors.filter((i) => i.diaspora);
 
   return (
     <>
       <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
         <section>
           <h2 className="text-2xl font-semibold">{t("app.matchesTitle")}</h2>
-          <p className="mt-1 text-muted">{t("app.matchesLede", { company: demoStartup.name })}</p>
+          <p className="mt-1 text-muted">{t("app.matchesLede", { company: startup.name })}</p>
           <div className="mt-5 min-h-[12rem]">
             {showMatches && <MatchList matches={matches} expandedId={state.expandedId} onToggle={onToggle} onRequest={onRequest} requested={requestIds} />}
           </div>
@@ -57,22 +63,17 @@ export function FounderView({ state, onToggle, onRequest, onNote, onSend, onCanc
         <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
           <div className="rounded-2xl border border-line bg-surface p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-semibold">{demoStartup.name}</p>
+              <p className="font-semibold">{startup.name}</p>
               <SampleTag />
             </div>
-            <p className="mt-1 text-sm text-muted">{pick(demoStartup.description)}</p>
+            <p className="mt-1 text-sm text-muted">{pick(startup.description)}</p>
             <p className="mt-2 text-xs text-muted">
-              {t(`sectors.${demoStartup.sector}`)} · {t(`stages.${demoStartup.stage}`)} · {demoStartup.city}
+              {t(`sectors.${startup.sector}`)} · {t(`stages.${startup.stage}`)} · {startup.city}
             </p>
-            <p className="mt-2 text-xs">
-              <span className="font-medium text-green">
-                {t("app.verifiedScore", { score: demoStartup.verification.team + demoStartup.verification.traction + demoStartup.verification.market })}
-              </span>{" "}
-              <span className="text-muted">· {t("app.verifiedScoreHint")}</span>
-            </p>
+            <VerifiedBadge verifiedAt={startup.verifiedAt} className="mt-2" />
           </div>
           {requestIds.map((id) => (
-            <IntroTimeline key={id} name={memberById(id)?.name ?? id} status={state.requests[id]} />
+            <IntroTimeline key={id} name={memberViewById(directory, id)?.name ?? id} status={state.requests[id]} />
           ))}
         </aside>
       </div>
@@ -86,6 +87,7 @@ export function FounderView({ state, onToggle, onRequest, onNote, onSend, onCanc
               <DiasporaCard key={d.id} member={d} />
             ))}
           </div>
+          <Disclaimer className="mt-4" />
         </section>
       )}
 

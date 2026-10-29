@@ -8,13 +8,12 @@ import { DealDetails } from "@/components/map/DealDetails";
 import { MapLegend } from "@/components/map/MapLegend";
 import { MemberDetails } from "@/components/map/MemberDetails";
 import { DEFAULT_FILTERS, type Filters, type Layers, type Selection } from "@/components/map/MapView";
-import { memberById, memberCities, verifiedDeals } from "@/lib/data";
+import { memberCity, SECTORS, STAGES, verifiedDeals } from "@/lib/data";
 import { useDemo } from "@/lib/demo";
+import { memberViewById, useDirectory } from "@/lib/directory";
 import { useI18n } from "@/lib/i18n";
 
 const MapView = dynamic(() => import("@/components/map/MapView"), { ssr: false, loading: () => <div className="h-full w-full bg-surface" /> });
-
-const SECTORS = ["agritech", "fintech", "logistics", "health", "edtech", "climate"] as const;
 
 function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: [string, string][] }) {
   return (
@@ -38,7 +37,9 @@ export default function MapPage() {
   const [selected, setSelected] = useState<Selection | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
 
-  const member = selected?.kind === "member" ? memberById(selected.id) : undefined;
+  const { allPublic, members } = useDirectory();
+  const memberCities = Array.from(new Set(allPublic.map(memberCity))).sort((a, b) => a.localeCompare(b, "es"));
+  const member = selected?.kind === "member" ? allPublic.find((m) => m.id === selected.id) : undefined;
   const deal = selected?.kind === "deal" ? verifiedDeals.find((d) => d.id === selected.id) : undefined;
   const setF = (k: keyof Filters) => (v: string) => setFilters((f) => ({ ...f, [k]: v }) as Filters);
 
@@ -106,10 +107,10 @@ export default function MapPage() {
             label={t("map.filterType")}
             value={filters.type}
             onChange={setF("type")}
-            options={[["all", t("map.all")], ["startup", t("types.startups")], ["investor", t("types.investors")], ["diaspora", t("types.diasporaPlural")]]}
+            options={[["all", t("map.all")], ["startup", t("types.startups")], ["investor", t("types.investors")], ["incubator", t("types.incubators")]]}
           />
           <Select label={t("map.filterSector")} value={filters.sector} onChange={setF("sector")} options={[["all", t("map.all")], ...SECTORS.map((s) => [s, t(`sectors.${s}`)] as [string, string])]} />
-          <Select label={t("map.filterStage")} value={filters.stage} onChange={setF("stage")} options={[["all", t("map.all")], ["pre-seed", t("stages.pre-seed")], ["seed", t("stages.seed")]]} />
+          <Select label={t("map.filterStage")} value={filters.stage} onChange={setF("stage")} options={[["all", t("map.all")], ...STAGES.map((s) => [s, t(`stages.${s}`)] as [string, string])]} />
           <Select label={t("map.filterCity")} value={filters.city} onChange={setF("city")} options={[["all", t("map.all")], ...memberCities.map((c) => [c, c] as [string, string])]} />
           <button type="button" onClick={() => setFilters(DEFAULT_FILTERS)} className="text-xs text-muted underline underline-offset-2 hover:text-ink">
             {t("map.reset")}
@@ -135,10 +136,10 @@ export default function MapPage() {
             {member && (
               <MemberDetails
                 member={member}
-                unlocked={demo.active}
+                view={memberViewById(members, member.id)}
                 onApply={() => router.push("/apply")}
-                onDemo={() => {
-                  demo.start("founder");
+                onDemo={async () => {
+                  await demo.start("founder");
                   router.push("/app");
                 }}
               />

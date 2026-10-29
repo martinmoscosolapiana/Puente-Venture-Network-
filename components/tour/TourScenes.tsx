@@ -7,8 +7,8 @@ import { Logo } from "@/components/Logo";
 import { MapLegend } from "@/components/map/MapLegend";
 import { StatBlock } from "@/components/StatBlock";
 import { Topography } from "@/components/Topography";
-import { diaspora } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
+import type { Directory } from "@/types";
 
 export function HomeScene() {
   const { t } = useI18n();
@@ -60,9 +60,9 @@ export function TourMapPanel({ gap }: { gap: boolean }) {
   );
 }
 
-export function DiasporaScene() {
+export function DiasporaScene({ directory }: { directory: Directory }) {
   const reduce = useReducedMotion();
-  const mariana = diaspora.find((d) => d.id === "mariana-pacheco")!;
+  const mariana = directory.investors.find((d) => d.id === "mariana-pacheco")!;
   return (
     <section className="relative flex h-full items-center overflow-hidden">
       <Topography />
@@ -79,7 +79,7 @@ export function DiasporaScene() {
             transition={{ duration: 2, delay: 0.4, ease: [0.4, 0, 0.2, 1] }}
           />
           <circle cx="80" cy="70" r="9" fill="var(--ochre)" />
-          <text x="80" y="104" textAnchor="middle" fontSize="20" fill="var(--ink)">{mariana.cityAbroad}</text>
+          <text x="80" y="104" textAnchor="middle" fontSize="20" fill="var(--ink)">{mariana.city}</text>
           <circle cx="520" cy="230" r="9" fill="var(--clay)" />
           <text x="520" y="268" textAnchor="middle" fontSize="20" fill="var(--ink)">{mariana.homeCity}</text>
         </svg>

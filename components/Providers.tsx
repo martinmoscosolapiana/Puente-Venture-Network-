@@ -3,9 +3,11 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 import { DemoProvider } from "@/lib/demo";
+import { DirectoryProvider } from "@/lib/directory";
+import type { PublicDirectory } from "@/types";
 import { I18nProvider } from "@/lib/i18n";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ pub, children }: { pub: PublicDirectory; children: React.ReactNode }) {
   // The inline script in layout.tsx sets the theme before paint; restore it if a client re-render dropped it.
   useEffect(() => {
     const root = document.documentElement;
@@ -24,7 +26,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <I18nProvider>
       <DemoProvider>
         {/* "user": framer-motion skips transform animations when the viewer prefers reduced motion. */}
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <DirectoryProvider pub={pub}>
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        </DirectoryProvider>
       </DemoProvider>
     </I18nProvider>
   );

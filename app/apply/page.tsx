@@ -3,51 +3,155 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { ApplicationForm } from "@/components/apply/ApplicationForm";
 import { Topography } from "@/components/Topography";
+import { Disclaimer } from "@/components/Trust";
 import { useI18n } from "@/lib/i18n";
+import { RULES } from "@/lib/vetting";
+import type { MemberType } from "@/types";
 
-type Tab = "startup" | "investor" | "diaspora";
-const TABS: Tab[] = ["startup", "investor", "diaspora"];
-const SECTORS = ["agritech", "fintech", "logistics", "health", "edtech", "climate"];
+const TABS: MemberType[] = ["startup", "investor", "incubator"];
 
-function Field({ label, name, type = "text", required, placeholder }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
+const ICONS = {
+  check: <path d="M4 10.5l3.5 3.5L16 5.5" />,
+  gauge: <path d="M3 14a7 7 0 0 1 14 0M10 14l3.5-4.5" />,
+  flag: <path d="M5 17V3.5M5 4h9l-2 3.5 2 3.5H5" />,
+  video: <path d="M3 6h9v8H3zM12 9l5-3v8l-5-3" />,
+};
+
+function Step({ n, icon, title, children, tone = "green" }: { n: number; icon: keyof typeof ICONS; title: string; children: React.ReactNode; tone?: "green" | "clay" }) {
   return (
-    <label className="block text-sm">
-      <span className="font-medium">{label}</span>
-      <input
-        name={name}
-        type={type}
-        required={required}
-        placeholder={placeholder}
-        className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm"
-      />
-    </label>
+    <li className="relative flex flex-col rounded-2xl border border-line bg-surface p-5">
+      <div className="flex items-center gap-3">
+        <span className={`flex h-9 w-9 items-center justify-center rounded-full ${tone === "green" ? "bg-green-soft text-green" : "bg-clay-soft text-clay"}`}>
+          <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            {ICONS[icon]}
+          </svg>
+        </span>
+        <span className="font-serif text-sm text-muted">0{n}</span>
+        <h3 className="text-lg font-semibold">{title}</h3>
+      </div>
+      <div className="mt-4 flex-1 text-sm">{children}</div>
+    </li>
   );
 }
 
-function SelectField({ label, name, options }: { label: string; name: string; options: [string, string][] }) {
+function Chips({ items, tone = "green" }: { items: string[]; tone?: "green" | "clay" }) {
   return (
-    <label className="block text-sm">
-      <span className="font-medium">{label}</span>
-      <select name={name} className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm">
-        {options.map(([v, l]) => (
-          <option key={v} value={v}>{l}</option>
-        ))}
-      </select>
-    </label>
+    <ul className="flex flex-wrap gap-1.5">
+      {items.map((x) => (
+        <li key={x} className={`rounded-full px-2.5 py-1 text-xs ${tone === "green" ? "bg-green-soft text-green" : "bg-clay-soft text-clay"}`}>
+          {x}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The vetting process at a glance: four steps, short labels. The full wording sits behind a toggle. */
+function HowWeVerify({ type }: { type: MemberType }) {
+  const { t } = useI18n();
+  const rules = RULES[type];
+  const [open, setOpen] = useState(false);
+  const max = rules.criteria.length * 5;
+
+  return (
+    <div>
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Step n={1} icon="check" title={t("apply.step1")}>
+          <p className="mb-3 text-muted">{t("apply.step1Body")}</p>
+          <Chips items={rules.mustPass.map((k) => t(`vetting.${type}.mustPassShort.${k}`))} />
+        </Step>
+
+        <Step n={2} icon="gauge" title={t("apply.step2")}>
+          {rules.admitAt != null ? (
+            <>
+              <p className="font-serif text-4xl font-semibold leading-none text-green">
+                {rules.admitAt}
+                <span className="text-xl text-muted">/{max}</span>
+              </p>
+              <p className="mt-1 text-xs text-muted">{t("apply.admitAt")}</p>
+              {/* One bar per criterion, filled to the admission threshold on average. */}
+              <div className="mt-4 flex h-10 items-end gap-1" aria-hidden>
+                {rules.criteria.map((c) => (
+                  <span key={c.key} className="relative flex-1 rounded-sm bg-line" style={{ height: "100%" }}>
+                    <span className={`absolute inset-x-0 bottom-0 rounded-sm ${c.min ? "bg-clay" : "bg-green"}`} style={{ height: `${((c.min ?? rules.admitAt! / rules.criteria.length) / 5) * 100}%` }} />
+                  </span>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted">{t(`apply.scoreRule.${type}`)}</p>
+            </>
+          ) : (
+            <p className="text-muted">{t("apply.noScore")}</p>
+          )}
+        </Step>
+
+        <Step n={3} icon="flag" title={t("apply.step3")} tone="clay">
+          <p className="mb-3 text-muted">{t("apply.step3Body")}</p>
+          <Chips items={rules.redFlags.map((k) => t(`vetting.${type}.redFlagsShort.${k}`))} tone="clay" />
+        </Step>
+
+        <Step n={4} icon="video" title={t("apply.step4")}>
+          <p className="font-serif text-4xl font-semibold leading-none text-green">
+            15<span className="ml-1 text-xl text-muted">{t("apply.minutes")}</span>
+          </p>
+          <p className="mt-3 text-muted">{t("apply.step4Body")}</p>
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-1 text-xs">
+            <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <path d="M4 10a6 6 0 1 0 2-4.5M4 4v3h3" />
+            </svg>
+            {t("apply.step4Reverify")}
+          </p>
+        </Step>
+      </ol>
+
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted underline-offset-2 hover:text-ink hover:underline">
+        {open ? t("apply.hideCriteria") : t("apply.fullCriteria")}
+        <svg viewBox="0 0 20 20" className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+          <path d="M5 8l5 5 5-5" />
+        </svg>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+            <div className="mt-3 grid gap-6 rounded-2xl border border-line bg-surface p-5 text-sm md:grid-cols-2">
+              <ul className="space-y-2">
+                {rules.mustPass.map((k) => (
+                  <li key={k} className="flex gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-green" />{t(`vetting.${type}.mustPass.${k}`)}</li>
+                ))}
+              </ul>
+              <div className="space-y-4">
+                {rules.criteria.length > 0 && (
+                  <ul className="space-y-1.5">
+                    {rules.criteria.map((c) => (
+                      <li key={c.key}>
+                        <span className="font-medium">{t(`vetting.${type}.criteria.${c.key}`)}</span>
+                        <span className="block text-xs text-muted">{t(`vetting.${type}.anchors.${c.key}`)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <ul className="space-y-1.5">
+                  {rules.redFlags.map((k) => (
+                    <li key={k} className="flex gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" />{t(`vetting.${type}.redFlags.${k}`)}</li>
+                  ))}
+                </ul>
+                <p className="text-muted">{t(`apply.callBody.${type}`)}</p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
 function ApplyInner() {
-  const { t, list } = useI18n();
+  const { t } = useI18n();
   const params = useSearchParams();
-  const initial = params.get("type");
-  const [tab, setTab] = useState<Tab>(TABS.includes(initial as Tab) ? (initial as Tab) : "startup");
-  const [done, setDone] = useState(false);
-
-  const criteria = list(`apply.${tab}Criteria`);
-  const tabLabel = { startup: t("apply.tabStartup"), investor: t("apply.tabInvestor"), diaspora: t("apply.tabDiaspora") };
-  const sectorOptions = SECTORS.map((s) => [s, t(`sectors.${s}`)] as [string, string]);
+  const initial = params.get("type") as MemberType | null;
+  const [tab, setTab] = useState<MemberType>(initial && TABS.includes(initial) ? initial : "startup");
+  const [done, setDone] = useState<{ stored: boolean } | null>(null);
 
   return (
     <>
@@ -65,31 +169,29 @@ function ApplyInner() {
                 aria-selected={tab === k}
                 onClick={() => {
                   setTab(k);
-                  setDone(false);
+                  setDone(null);
                 }}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${tab === k ? "bg-ink text-paper" : "border border-line bg-surface text-muted hover:text-ink"}`}
               >
-                {tabLabel[k]}
+                {t(`types.${k}`)}
               </button>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1fr_1.2fr]">
-        <div>
-          <h2 className="text-2xl font-semibold">{t("apply.criteriaTitle")}</h2>
-          <ol className="mt-5 space-y-4">
-            {criteria.map((c, i) => (
-              <li key={c} className="flex gap-3">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-soft text-xs font-semibold text-green">{i + 1}</span>
-                <span>{c}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <section className="mx-auto max-w-6xl px-4 pt-12">
+        <h2 className="text-2xl font-semibold">{t("apply.criteriaTitle")}</h2>
+        <p className="mt-1 text-muted">{t("apply.stepsLede")}</p>
+        <AnimatePresence mode="wait">
+          <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-6">
+            <HowWeVerify type={tab} />
+          </motion.div>
+        </AnimatePresence>
+      </section>
 
-        <div className="rounded-2xl border border-line bg-surface p-5 md:p-6">
+      <section className="mx-auto max-w-3xl px-4 py-12">
+        <div className="rounded-2xl border border-line bg-surface p-5 md:p-8">
           <AnimatePresence mode="wait">
             {done ? (
               <motion.div key="done" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="py-8 text-center">
@@ -98,80 +200,21 @@ function ApplyInner() {
                 </div>
                 <h2 className="mt-4 text-2xl font-semibold">{t("apply.doneTitle")}</h2>
                 <p className="mt-2 text-muted">{t("apply.doneBody")}</p>
-                <p className="mt-4 text-xs text-muted">{t("apply.doneDemoNote")}</p>
-                <button type="button" onClick={() => setDone(false)} className="mt-6 text-sm underline underline-offset-2">
+                <p className="mt-4 text-xs text-muted">{done.stored ? t("apply.doneStored") : t("apply.doneNotStored")}</p>
+                <button type="button" onClick={() => setDone(null)} className="mt-6 text-sm underline underline-offset-2">
                   {t("apply.doneAgain")}
                 </button>
               </motion.div>
             ) : (
-              <motion.form
-                key={tab}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setDone(true);
-                }}
-                className="space-y-4"
-              >
-                <div>
-                  <h2 className="text-xl font-semibold">{t("apply.formTitle")}</h2>
-                  <p className="text-xs text-muted">{t("apply.formNote")}</p>
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label={t("apply.name")} name="name" required />
-                  <Field label={t("apply.email")} name="email" type="email" required />
-                </div>
-                {tab === "startup" && (
-                  <>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Field label={t("apply.company")} name="company" required />
-                      <Field label={t("apply.website")} name="website" type="url" />
-                      <Field label={t("apply.city")} name="city" required />
-                      <SelectField label={t("apply.sector")} name="sector" options={sectorOptions} />
-                      <SelectField label={t("apply.stage")} name="stage" options={[["pre-seed", t("stages.pre-seed")], ["seed", t("stages.seed")]]} />
-                      <SelectField label={t("apply.raising")} name="raising" options={list("apply.raisingOptions").map((o) => [o, o] as [string, string])} />
-                    </div>
-                    <Field label={t("apply.traction")} name="traction" placeholder={t("apply.tractionPlaceholder")} required />
-                  </>
-                )}
-                {tab === "investor" && (
-                  <>
-                    <Field label={t("apply.fund")} name="fund" required />
-                    <Field label={t("apply.website")} name="website" type="url" />
-                    <Field label={t("apply.lastInvestment")} name="lastInvestment" required />
-                    <Field label={t("apply.chequeRange")} name="cheque" placeholder="25,000–250,000" />
-                  </>
-                )}
-                {tab === "diaspora" && (
-                  <>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Field label={t("apply.cityAbroad")} name="cityAbroad" required />
-                      <Field label={t("apply.linkedin")} name="linkedin" type="url" required />
-                    </div>
-                    <Field label={t("apply.connection")} name="connection" required />
-                    <Field label={t("apply.experience")} name="experience" required />
-                    <fieldset className="text-sm">
-                      <legend className="font-medium">{t("apply.offer")}</legend>
-                      <div className="mt-2 flex flex-wrap gap-4">
-                        {(["mentoring", "angel", "intros"] as const).map((o) => (
-                          <label key={o} className="flex items-center gap-2">
-                            <input type="checkbox" name="offer" value={o} className="h-4 w-4 accent-[var(--green)]" />
-                            {t(`offering.${o}`)}
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-                  </>
-                )}
-                <button type="submit" className="w-full rounded-full bg-green py-3 font-medium text-paper transition-opacity hover:opacity-90">
-                  {t("apply.submit")}
-                </button>
-              </motion.form>
+              <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <h2 className="text-2xl font-semibold">{t("apply.formTitle")}</h2>
+                <p className="mb-6 text-xs text-muted">{t("apply.formNote")}</p>
+                <ApplicationForm type={tab} onDone={setDone} />
+              </motion.div>
             )}
           </AnimatePresence>
         </div>
+        <Disclaimer className="mt-4 text-center text-xs" />
       </section>
     </>
   );

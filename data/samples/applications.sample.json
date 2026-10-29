@@ -1,0 +1,148 @@
+[
+  {
+    "id": "app-s1", "type": "startup", "status": "approved", "submittedAt": "2026-08-20", "memberId": "totumo-agro", "upload": null, "sample": true,
+    "payload": { "companyName": "Totumo Agro", "website": "https://totumo.example.com", "legalNumber": "NIT 900.000.001-0 (sample)", "founded": 2023, "city": "Barranquilla", "department": "Atlántico", "sector": "agritech", "businessModel": "marketplace", "stage": "seed", "contactName": "Laura Mendoza Charris", "email": "laura@totumo.example.com",
+      "character1": "In March 2024 our only cold room failed during the mango harvest. We lost 2.1 tonnes. I called every grower that night, paid them for the lost fruit from my savings, and we installed temperature alarms the next week.",
+      "character2": "I thought growers wanted a better price. They wanted to be paid within 48 hours. We changed our payment terms before changing anything else.",
+      "character3": "A buyer told us our grading was inconsistent. We were defensive for a month, then hired a quality lead and published our grading rules.",
+      "character4": "If after 18 months we can't reach positive unit economics on a cold room, I would stop and return what's left to investors." },
+    "vetting": {
+      "mustPass": { "registered": true, "operating": true, "colombianLink": true, "founderAuthorised": true, "companyEmail": true, "consent": true, "licensed": null },
+      "scores": {
+        "traction": { "score": 3, "reason": "Steady paying buyers; 18 contracts." },
+        "team": { "score": 4, "reason": "Two full-time co-founders, ops lead hired." },
+        "market": { "score": 3, "reason": "Real problem, regional market." },
+        "validation": { "score": 3, "reason": "Semillero Caribe incubator plus local angels." },
+        "momentum": { "score": 3, "reason": "Two hires and a port partnership in the last six months." },
+        "localImpact": { "score": 5, "reason": "Whole team and operations in Atlántico." },
+        "character": { "score": 4, "reason": "Specific, dated answers; owned the cold-room failure." }
+      },
+      "redFlags": { "guaranteedReturns": false, "retailSchemes": false, "noProduct": false, "factsMismatch": false, "anonymous": false, "negativeNews": false },
+      "redFlagNote": "",
+      "call": { "identity": true, "productShown": true, "customers": true, "teamLocation": true, "wants": true, "publicFields": true },
+      "callDate": "2026-09-14", "verifiedBy": "Martin (sample)", "tags": ["caribbean", "agritech"],
+      "notes": "Sample note: strong ops, wants investors and a logistics mentor.",
+      "decision": { "outcome": "admit", "reason": "25/35, all minimums met, no red flags.", "decidedAt": "2026-09-14", "decidedBy": "Martin (sample)" }
+    }
+  },
+  {
+    "id": "app-s2", "type": "startup", "status": "new", "submittedAt": "2026-10-26", "memberId": null, "upload": null, "sample": true,
+    "payload": { "companyName": "Trocha Logística", "website": "https://trocha.example.com", "legalNumber": "", "founded": 2025, "city": "Montería", "department": "Córdoba", "sector": "logistics", "businessModel": "b2b", "stage": "pre-seed", "contactName": "Sample Applicant One", "email": "trocha.founder@gmail.com",
+      "character1": "Our first truck broke down on the way to our first customer.", "character2": "That logistics is easy.", "character3": "A customer said we were late.", "character4": "If we run out of money." },
+    "vetting": {
+      "mustPass": { "registered": null, "operating": null, "colombianLink": true, "founderAuthorised": null, "companyEmail": false, "consent": true, "licensed": null },
+      "scores": { "traction": { "score": null, "reason": "" }, "team": { "score": null, "reason": "" }, "market": { "score": null, "reason": "" }, "validation": { "score": null, "reason": "" }, "momentum": { "score": null, "reason": "" }, "localImpact": { "score": null, "reason": "" }, "character": { "score": null, "reason": "" } },
+      "redFlags": { "guaranteedReturns": false, "retailSchemes": false, "noProduct": false, "factsMismatch": false, "anonymous": false, "negativeNews": false },
+      "redFlagNote": "", "call": { "identity": false, "productShown": false, "customers": false, "teamLocation": false, "wants": false, "publicFields": false },
+      "callDate": null, "verifiedBy": null, "tags": [], "notes": "Applied with a personal email; ask for a company address.",
+      "decision": { "outcome": null, "reason": "", "decidedAt": null, "decidedBy": null }
+    }
+  },
+  {
+    "id": "app-s3", "type": "startup", "status": "in_review", "submittedAt": "2026-10-19", "memberId": null, "upload": null, "sample": true,
+    "payload": { "companyName": "Ceiba Contable", "website": "https://ceiba.example.com", "legalNumber": "NIT 900.000.003-0 (sample)", "founded": 2024, "city": "Bucaramanga", "department": "Santander", "sector": "saas", "businessModel": "b2b", "stage": "seed", "contactName": "Sample Applicant Two", "email": "founder@ceiba.example.com",
+      "character1": "In 2025 the DIAN changed electronic invoicing rules three weeks before our launch. We rebuilt the module in 16 days and delayed launch by one week.", "character2": "I believed accountants would pay for automation. Small firms pay; solo accountants don't.", "character3": "An early investor said our churn was hidden by discounts. We removed discounts and churn rose to 6%, which we now report honestly.", "character4": "If churn stays above 5% a month for two quarters." },
+    "vetting": {
+      "mustPass": { "registered": true, "operating": true, "colombianLink": true, "founderAuthorised": null, "companyEmail": true, "consent": true, "licensed": null },
+      "scores": { "traction": { "score": 3, "reason": "140 paying firms." }, "team": { "score": 3, "reason": "Two full-time co-founders." }, "market": { "score": 3, "reason": "Sizeable SME market." }, "validation": { "score": null, "reason": "" }, "momentum": { "score": null, "reason": "" }, "localImpact": { "score": 4, "reason": "Team in Santander." }, "character": { "score": null, "reason": "" } },
+      "redFlags": { "guaranteedReturns": false, "retailSchemes": false, "noProduct": false, "factsMismatch": false, "anonymous": false, "negativeNews": false },
+      "redFlagNote": "", "call": { "identity": false, "productShown": false, "customers": false, "teamLocation": false, "wants": false, "publicFields": false },
+      "callDate": null, "verifiedBy": null, "tags": ["santanderes"], "notes": "",
+      "decision": { "outcome": null, "reason": "", "decidedAt": null, "decidedBy": null }
+    }
+  },
+  {
+    "id": "app-s4", "type": "startup", "status": "call_booked", "submittedAt": "2026-10-12", "memberId": null, "upload": null, "sample": true,
+    "payload": { "companyName": "Puerto Verde", "website": "https://puertoverde.example.com", "legalNumber": "NIT 900.000.004-0 (sample)", "founded": 2023, "city": "Santa Marta", "department": "Magdalena", "sector": "climate", "businessModel": "b2b", "stage": "seed", "contactName": "Sample Applicant Three", "email": "hola@puertoverde.example.com",
+      "character1": "We lost our anchor customer in month four.", "character2": "That ports would move fast on emissions.", "character3": "A port operator told us our data was not audit-ready.", "character4": "If no port signs a paid pilot by mid-2027." },
+    "vetting": {
+      "mustPass": { "registered": true, "operating": true, "colombianLink": true, "founderAuthorised": null, "companyEmail": true, "consent": true, "licensed": null },
+      "scores": { "traction": { "score": 2, "reason": "One paid pilot." }, "team": { "score": 3, "reason": "Full-time co-founders." }, "market": { "score": 4, "reason": "Regional ports market." }, "validation": { "score": 3, "reason": "Climate grant." }, "momentum": { "score": 3, "reason": "One hire, one partnership." }, "localImpact": { "score": 4, "reason": "Team in Magdalena." }, "character": { "score": null, "reason": "Score after the call." } },
+      "redFlags": { "guaranteedReturns": false, "retailSchemes": false, "noProduct": false, "factsMismatch": false, "anonymous": false, "negativeNews": false },
+      "redFlagNote": "", "call": { "identity": false, "productShown": false, "customers": false, "teamLocation": false, "wants": false, "publicFields": false },
+      "callDate": "2026-11-03", "verifiedBy": null, "tags": ["caribbean", "climate"], "notes": "",
+      "decision": { "outcome": null, "reason": "", "decidedAt": null, "decidedBy": null }
+    }
+  },
+  {
+    "id": "app-s5", "type": "startup", "status": "rejected", "submittedAt": "2026-10-02", "memberId": null, "upload": null, "sample": true,
+    "payload": { "companyName": "Cuota Dorada (sample)", "website": "https://cuotadorada.example.com", "legalNumber": "", "founded": 2026, "city": "Bogotá", "department": "Bogotá D.C.", "sector": "fintech", "businessModel": "b2c", "stage": "pre-seed", "contactName": "Sample Applicant Four", "email": "info@cuotadorada.example.com",
+      "character1": "We have never had a hard moment.", "character2": "Nothing.", "character3": "Investors love us.", "character4": "Never." },
+    "vetting": {
+      "mustPass": { "registered": false, "operating": false, "colombianLink": true, "founderAuthorised": null, "companyEmail": true, "consent": true, "licensed": false },
+      "scores": { "traction": { "score": 0, "reason": "No product." }, "team": { "score": 1, "reason": "" }, "market": { "score": 1, "reason": "" }, "validation": { "score": 0, "reason": "" }, "momentum": { "score": 0, "reason": "" }, "localImpact": { "score": 2, "reason": "" }, "character": { "score": 0, "reason": "Evasive answers." } },
+      "redFlags": { "guaranteedReturns": true, "retailSchemes": true, "noProduct": true, "factsMismatch": false, "anonymous": false, "negativeNews": false },
+      "redFlagNote": "Website promises 3% monthly returns to retail savers. Not authorised to take deposits.",
+      "call": { "identity": false, "productShown": false, "customers": false, "teamLocation": false, "wants": false, "publicFields": false },
+      "callDate": null, "verifiedBy": null, "tags": [], "notes": "",
+      "decision": { "outcome": "reject", "reason": "Red flags: guaranteed returns to retail investors; not licensed.", "decidedAt": "2026-10-04", "decidedBy": "Martin (sample)" }
+    }
+  },
+  {
+    "id": "app-s6", "type": "startup", "status": "approved", "submittedAt": "2025-08-10", "memberId": "paramo-carbono", "upload": null, "sample": true,
+    "payload": { "companyName": "Páramo Carbono", "website": "https://paramo.example.com", "legalNumber": "NIT 900.000.008-0 (sample)", "founded": 2022, "city": "Bogotá", "department": "Bogotá D.C.", "sector": "climate", "businessModel": "b2b", "stage": "seed", "contactName": "Mateo Rincón Salgado", "email": "mateo@paramo.example.com" },
+    "vetting": {
+      "mustPass": { "registered": true, "operating": true, "colombianLink": true, "founderAuthorised": true, "companyEmail": true, "consent": true, "licensed": null },
+      "scores": { "traction": { "score": 3, "reason": "Two corporate buyers." }, "team": { "score": 4, "reason": "Experienced founders." }, "market": { "score": 4, "reason": "Regional carbon market." }, "validation": { "score": 3, "reason": "Grant and angels." }, "momentum": { "score": 3, "reason": "" }, "localImpact": { "score": 4, "reason": "80% of team in Colombia." }, "character": { "score": 3, "reason": "Honest about delays." } },
+      "redFlags": { "guaranteedReturns": false, "retailSchemes": false, "noProduct": false, "factsMismatch": false, "anonymous": false, "negativeNews": false },
+      "redFlagNote": "", "call": { "identity": true, "productShown": true, "customers": true, "teamLocation": true, "wants": true, "publicFields": true },
+      "callDate": "2025-09-02", "verifiedBy": "Martin (sample)", "tags": ["climate"], "notes": "",
+      "decision": { "outcome": "admit", "reason": "24/35.", "decidedAt": "2025-09-02", "decidedBy": "Martin (sample)" }
+    }
+  },
+  {
+    "id": "app-i1", "type": "investor", "status": "approved", "submittedAt": "2026-06-20", "memberId": "sabanero-ventures", "upload": null, "sample": true,
+    "payload": { "name": "Sample contact at Sabanero Ventures", "organisation": "Grupo Sabanero (fictional)", "website": "https://sabanero.example.com", "kind": "corporate_vc", "invests": true, "mentors": false, "diaspora": false, "email": "ventures@sabanero.example.com",
+      "character1": "We backed a dairy startup that scaled before fixing collection logistics; we now ask for unit economics by route.", "character2": "We open our farms for pilots and extend runway with bridge notes when milestones are close." },
+    "vetting": {
+      "mustPass": { "identity": true, "trackOrFund": true, "chequeStated": true, "consent": true },
+      "scores": { "trackRecord": { "score": 3, "reason": "Six seed investments." }, "relevance": { "score": 4, "reason": "Caribbean focus." }, "valueAdd": { "score": 4, "reason": "Pilots with group farms." }, "character": { "score": 3, "reason": "Candid about a failed investment." } },
+      "redFlags": { "unauthorisedRaising": false, "feesForFunding": false, "inconsistentRecord": false }, "redFlagNote": "",
+      "call": { "identity": true, "publicFields": true }, "callDate": "2026-07-09", "verifiedBy": "Martin (sample)", "tags": ["caribbean"], "notes": "",
+      "decision": { "outcome": "admit", "reason": "14/20.", "decidedAt": "2026-07-09", "decidedBy": "Martin (sample)" }
+    }
+  },
+  {
+    "id": "app-i2", "type": "investor", "status": "in_review", "submittedAt": "2026-10-21", "memberId": null, "upload": null, "sample": true,
+    "payload": { "name": "Sample Applicant Five", "organisation": "Ángeles del Sinú", "website": "https://sinu.example.com", "kind": "angel_network", "invests": true, "mentors": true, "diaspora": false, "email": "red@sinu.example.com",
+      "character1": "We pushed a founder to expand too early.", "character2": "We meet monthly and help with bridge financing." },
+    "vetting": {
+      "mustPass": { "identity": null, "trackOrFund": true, "chequeStated": true, "consent": true },
+      "scores": { "trackRecord": { "score": 2, "reason": "Three investments." }, "relevance": { "score": 4, "reason": "Córdoba and Sucre." }, "valueAdd": { "score": null, "reason": "" }, "character": { "score": null, "reason": "" } },
+      "redFlags": { "unauthorisedRaising": false, "feesForFunding": false, "inconsistentRecord": false }, "redFlagNote": "",
+      "call": { "identity": false, "publicFields": false }, "callDate": null, "verifiedBy": null, "tags": [], "notes": "",
+      "decision": { "outcome": null, "reason": "", "decidedAt": null, "decidedBy": null }
+    }
+  },
+  {
+    "id": "app-i3", "type": "investor", "status": "rejected", "submittedAt": "2026-09-28", "memberId": null, "upload": null, "sample": true,
+    "payload": { "name": "Sample Applicant Six", "organisation": "Capital Exprés Founders (sample)", "website": "https://capitalexpres.example.com", "kind": "vc_fund", "invests": true, "mentors": false, "diaspora": false, "email": "fondo@capitalexpres.example.com" },
+    "vetting": {
+      "mustPass": { "identity": true, "trackOrFund": false, "chequeStated": true, "consent": true },
+      "scores": { "trackRecord": { "score": 0, "reason": "No verifiable investments." }, "relevance": { "score": 2, "reason": "" }, "valueAdd": { "score": 1, "reason": "" }, "character": { "score": 1, "reason": "" } },
+      "redFlags": { "unauthorisedRaising": false, "feesForFunding": true, "inconsistentRecord": true }, "redFlagNote": "Charges founders a 'due diligence fee' before any investment.",
+      "call": { "identity": true, "publicFields": false }, "callDate": "2026-10-01", "verifiedBy": "Martin (sample)", "tags": [], "notes": "",
+      "decision": { "outcome": "reject", "reason": "Red flag: fees in exchange for funding.", "decidedAt": "2026-10-01", "decidedBy": "Martin (sample)" }
+    }
+  },
+  {
+    "id": "app-c1", "type": "incubator", "status": "approved", "submittedAt": "2026-05-01", "memberId": "cantera-labs", "upload": null, "sample": true,
+    "payload": { "name": "Cantera Labs", "website": "https://cantera.example.org", "city": "Medellín", "programmeType": "accelerator", "email": "hola@cantera.example.org" },
+    "vetting": {
+      "mustPass": { "legalEntity": true, "completedCohort": true, "termsStated": true, "consent": true },
+      "scores": {}, "redFlags": { "feesNoTrackRecord": false }, "redFlagNote": "",
+      "call": { "identity": true, "publicFields": true }, "callDate": "2026-05-12", "verifiedBy": "Martin (sample)", "tags": [], "notes": "",
+      "decision": { "outcome": "admit", "reason": "All must-pass met.", "decidedAt": "2026-05-12", "decidedBy": "Martin (sample)" }
+    }
+  },
+  {
+    "id": "app-c2", "type": "incubator", "status": "new", "submittedAt": "2026-10-25", "memberId": null, "upload": null, "sample": true,
+    "payload": { "name": "Impulso Llanero", "website": "https://llanero.example.org", "city": "Villavicencio", "programmeType": "incubator", "email": "hola@llanero.example.org" },
+    "vetting": {
+      "mustPass": { "legalEntity": null, "completedCohort": null, "termsStated": true, "consent": true },
+      "scores": {}, "redFlags": { "feesNoTrackRecord": false }, "redFlagNote": "",
+      "call": { "identity": false, "publicFields": false }, "callDate": null, "verifiedBy": null, "tags": [], "notes": "",
+      "decision": { "outcome": null, "reason": "", "decidedAt": null, "decidedBy": null }
+    }
+  }
+]

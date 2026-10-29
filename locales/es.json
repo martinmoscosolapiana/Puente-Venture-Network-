@@ -1,7 +1,7 @@
 {
   "meta": {
     "tagline": "Un puente entre el talento y el capital.",
-    "description": "Una red verificada que conecta startups colombianas, inversionistas y ángeles y mentores de la diáspora en un mapa."
+    "description": "Una comunidad verificada que conecta startups colombianas con inversionistas, mentores, incubadoras y aceleradoras."
   },
   "nav": {
     "map": "Mapa",
@@ -17,7 +17,9 @@
     "language": "English",
     "languageShort": "EN",
     "themeLight": "Cambiar a modo claro",
-    "themeDark": "Cambiar a modo oscuro"
+    "themeDark": "Cambiar a modo oscuro",
+    "members": "Miembros",
+    "privacy": "Privacidad"
   },
   "demoBanner": "Cuenta demo con datos de ejemplo",
   "sampleTag": "Perfil de ejemplo",
@@ -28,21 +30,22 @@
     "close": "Cerrar",
     "back": "Volver",
     "planned": "Planeado",
-    "publishingFrom": "Publicamos desde 2027"
+    "publishingFrom": "Publicamos desde 2027",
+    "yes": "Sí",
+    "no": "No",
+    "none": "Ninguno",
+    "free": "Gratis"
   },
   "types": {
     "startup": "Startup",
-    "investor": "Inversionista",
-    "diaspora": "Ángel o mentor de la diáspora",
+    "investor": "Inversionista y mentor",
     "startups": "Startups",
-    "investors": "Inversionistas",
-    "diasporaPlural": "Ángeles y mentores de la diáspora"
-  },
-  "investorTypes": {
-    "seed_fund": "Fondo semilla",
-    "angel_syndicate": "Sindicato de ángeles",
-    "corporate_vc": "Fondo corporativo",
-    "angel": "Ángel"
+    "investors": "Inversionistas y mentores",
+    "incubator": "Incubadora / aceleradora",
+    "incubators": "Incubadoras y aceleradoras",
+    "startupPlural": "Startups",
+    "investorPlural": "Inversionistas y mentores",
+    "incubatorPlural": "Incubadoras"
   },
   "sectors": {
     "agritech": "Agritech",
@@ -50,11 +53,15 @@
     "logistics": "Logística",
     "health": "Salud",
     "edtech": "Edtech",
-    "climate": "Clima"
+    "climate": "Clima",
+    "saas": "SaaS",
+    "ecommerce": "E-commerce"
   },
   "stages": {
     "pre-seed": "Pre-semilla",
-    "seed": "Semilla"
+    "seed": "Semilla",
+    "series-a": "Serie A",
+    "series-b-plus": "Serie B+"
   },
   "regions": {
     "caribbean": "Caribe",
@@ -73,7 +80,7 @@
   "home": {
     "eyebrow": "Puente Venture Network",
     "title": "Un puente entre el talento y el capital.",
-    "lede": "Una red verificada donde startups colombianas, inversionistas y ángeles de la diáspora se encuentran en un mapa público, reciben recomendaciones con sus razones y piden presentaciones.",
+    "lede": "Una comunidad verificada donde startups colombianas, inversionistas, mentores e incubadoras se encuentran en un mapa público, reciben coincidencias con sus razones y piden presentaciones.",
     "ctaMap": "Explorar el mapa",
     "ctaApply": "Aplicar a la red",
     "statLead": "Medellín y Antioquia crean",
@@ -89,21 +96,21 @@
     "typesLede": "Cada miembro se verifica antes de poder contactar a alguien.",
     "cardStartupTitle": "Startups",
     "cardStartupBody": "Producto en el mercado, usuarios reales, levantando capital en los próximos 18 meses. Conéctate con inversionistas y mentores que ya apoyan empresas como la tuya.",
-    "cardInvestorTitle": "Inversionistas",
-    "cardInvestorBody": "Fondos y ángeles activos. Descubre fundadores verificados fuera de la red habitual, en regiones que aún no cubres.",
-    "cardDiasporaTitle": "Ángeles y mentores de la diáspora",
-    "cardDiasporaBody": "Colombianos en el exterior con experiencia en tecnología, finanzas o negocios. Mentorea, invierte y abre puertas en casa.",
+    "cardInvestorTitle": "Inversionistas y mentores",
+    "cardInvestorBody": "Fondos, fondos corporativos, ángeles, redes de ángeles, family offices y mentores, también colombianos en el exterior. Descubre fundadores verificados fuera de la red habitual.",
     "howTitle": "Cómo funciona",
     "how1Title": "Aplica",
     "how1Body": "Cuéntanos sobre tu empresa, fondo o experiencia. Toma diez minutos.",
     "how2Title": "Verifica",
     "how2Body": "Una llamada de 15 minutos con criterios publicados. Quien no es admitido recibe una línea sobre qué cambiaría la respuesta.",
     "how3Title": "Conecta",
-    "how3Body": "Las recomendaciones van ordenadas y cada puntaje muestra sus razones, para que sepas por qué alguien está en tu lista.",
+    "how3Body": "Las coincidencias van ordenadas y cada puntaje muestra sus razones, para que sepas por qué alguien está en tu lista.",
     "how4Title": "Reúnete",
     "how4Body": "Pide una presentación con una nota corta. La otra parte acepta o declina; nadie recibe spam.",
     "mapNoteTitle": "Cualquiera puede ver el mapa.",
-    "mapNoteBody": "Solo los miembros verificados con sesión iniciada ven los datos de contacto."
+    "mapNoteBody": "Solo los miembros verificados con sesión iniciada ven los datos de contacto.",
+    "cardIncubatorTitle": "Incubadoras y aceleradoras",
+    "cardIncubatorBody": "Programas con al menos una cohorte completada y condiciones publicadas. Llega a fundadores verificados de todo el país."
   },
   "map": {
     "title": "Mapa de la red",
@@ -163,63 +170,43 @@
   },
   "apply": {
     "title": "Aplica a Puente",
-    "lede": "La membresía es gratuita. Publicamos nuestros criterios para que sepas exactamente cómo decidimos.",
-    "tabStartup": "Startup",
-    "tabInvestor": "Inversionista",
-    "tabDiaspora": "Ángel o mentor de la diáspora",
-    "criteriaTitle": "Criterios de verificación",
-    "startupCriteria": [
-      "Un fundador colombiano, o una empresa registrada en Colombia",
-      "Un producto en el mercado, con usuarios o ingresos reales",
-      "Al menos un fundador de tiempo completo",
-      "Planea levantar capital en los próximos 18 meses",
-      "Una llamada de 15 minutos, con puntaje de 1 a 3 en equipo, tracción y mercado. Se admite con 6 o más. Todo fundador no admitido recibe una línea sobre qué cambiaría la respuesta."
-    ],
-    "investorCriteria": [
-      "Un fondo, o un ángel que haya invertido en al menos una startup en los últimos 2 años",
-      "Se verifica con el sitio web del fondo o una empresa del portafolio, más una llamada"
-    ],
-    "diasporaCriteria": [
-      "Colombiano, o con un vínculo genuino con Colombia",
-      "Experiencia relevante en tecnología, finanzas o negocios",
-      "Se verifica con LinkedIn, más una llamada"
-    ],
+    "lede": "La membresía es gratuita. Publicamos los criterios para que sepas exactamente cómo decidimos.",
+    "criteriaTitle": "Cómo verificamos",
     "formTitle": "Tu aplicación",
-    "formNote": "Este formulario de demostración todavía no envía nada.",
-    "name": "Tu nombre",
-    "email": "Correo electrónico",
-    "company": "Nombre de la empresa",
-    "website": "Sitio web",
-    "city": "Ciudad",
-    "sector": "Sector",
-    "stage": "Etapa",
-    "traction": "Tracción en una línea",
-    "tractionPlaceholder": "Por ejemplo: 1.200 usuarios pagando",
-    "raising": "¿Cuándo planeas levantar capital?",
-    "raisingOptions": [
-      "Ahora",
-      "En 6 meses",
-      "En 6–18 meses",
-      "No lo planeo"
-    ],
-    "fund": "Nombre del fondo o del ángel",
-    "lastInvestment": "Una startup en la que invertiste en los últimos 2 años",
-    "chequeRange": "Tamaño típico de cheque (USD)",
-    "cityAbroad": "Ciudad donde vives",
-    "linkedin": "Perfil de LinkedIn",
-    "connection": "Tu vínculo con Colombia",
-    "experience": "Experiencia relevante",
-    "offer": "Lo que te gustaría ofrecer",
+    "formNote": "Los campos con * son obligatorios.",
     "submit": "Enviar aplicación",
-    "required": "Obligatorio",
     "doneTitle": "Gracias. Recibimos tu aplicación.",
-    "doneBody": "El siguiente paso es una llamada de 15 minutos. Te escribiremos para agendarla.",
-    "doneDemoNote": "Esto es una demo: no se envió ni se guardó nada.",
-    "doneAgain": "Empezar otra aplicación"
+    "doneBody": "Revisaremos los requisitos y, si se cumplen, te escribiremos para agendar una llamada de 15 minutos.",
+    "doneAgain": "Empezar otra aplicación",
+    "callBody": {
+      "startup": "Una videollamada de 15 minutos: confirmamos identidad, vemos el producto (2 minutos de pantalla compartida), hablamos de clientes, de dónde está el equipo y de qué buscas en Puente, y confirmamos qué datos serán públicos.",
+      "investor": "Una videollamada corta para confirmar identidad con LinkedIn, tu historial y qué datos serán públicos.",
+      "incubator": "Una videollamada corta para confirmar la entidad, las condiciones del programa y qué datos serán públicos."
+    },
+    "doneStored": "Guardada de forma privada.",
+    "doneNotStored": "Modo demo: este servidor no puede guardar archivos, así que no se guardó nada.",
+    "stepsLede": "Cuatro pasos, los mismos para todos. Los puntajes individuales nunca se publican.",
+    "step1": "Requisitos",
+    "step1Body": "Todos obligatorios.",
+    "step2": "Evaluación",
+    "step3": "Señales de alerta",
+    "step3Body": "Cualquiera implica rechazo o pausa.",
+    "step4": "Llamada",
+    "step4Body": "Videollamada para confirmar identidad, producto y datos públicos.",
+    "step4Reverify": "Reverificación cada 12 meses",
+    "scoreRule": {
+      "startup": "7 criterios de 0 a 5. Tracción, equipo y carácter ≥ 2.",
+      "investor": "4 criterios de 0 a 5."
+    },
+    "noScore": "Sin puntaje: requisitos y señales de alerta.",
+    "admitAt": "para admitir",
+    "minutes": "min",
+    "fullCriteria": "Ver criterios completos",
+    "hideCriteria": "Ocultar criterios completos"
   },
   "app": {
     "notLoggedTitle": "La cuenta demo",
-    "notLoggedBody": "Entra a una cuenta demo con perfiles de ejemplo para ver las recomendaciones, las presentaciones y la vista de inversionista.",
+    "notLoggedBody": "Entra a una cuenta demo con perfiles de ejemplo para ver las coincidencias, las presentaciones y la vista de inversionista.",
     "start": "Probar la cuenta demo",
     "welcome": "Hola de nuevo, {name}",
     "founderOf": "Fundadora de {company} · {city}",
@@ -227,10 +214,10 @@
     "viewAs": "Ver como",
     "viewFounder": "Fundadora",
     "viewInvestor": "Inversionista",
-    "matchesTitle": "Tus recomendaciones",
-    "matchesLede": "Inversionistas y mentores de la diáspora ordenados para {company}. Cada puntaje muestra sus razones.",
+    "matchesTitle": "Tus coincidencias",
+    "matchesLede": "Inversionistas y mentores ordenados para {company}. Cada puntaje muestra sus razones.",
     "matchScore": "Afinidad",
-    "whyMatch": "Por qué esta recomendación",
+    "whyMatch": "Por qué esta coincidencia",
     "showReasons": "Ver razones",
     "hideReasons": "Ocultar razones",
     "scoringNote": "En esta demo, los puntajes vienen de un modelo simple basado en reglas sobre perfiles de ejemplo.",
@@ -253,10 +240,7 @@
     "investorOutside": "Startups verificadas fuera de tus regiones habituales",
     "investorOutsideShort": "Fuera de tus regiones",
     "investorInside": "En tus regiones",
-    "verifiedScore": "Verificada {score}/9",
-    "verifiedScoreHint": "Equipo, tracción y mercado, cada uno de 1 a 3",
-    "raisingRange": "Levantando US${min}–{max}",
-    "diasporaTitle": "Mentores de la diáspora",
+    "diasporaTitle": "Mentores e inversionistas de la diáspora",
     "diasporaLede": "Colombianos en el exterior que mentorean, invierten y abren puertas en casa.",
     "reasons": {
       "trackRecord": "Ha invertido en {n} empresas de {sector} en {stage}",
@@ -265,17 +249,18 @@
       "stageFit": "Invierte en {stage}",
       "regionCover": "Cubre la región {region}",
       "chequeFit": "Su cheque (US${min}–{max}) encaja con tu ronda",
-      "mentorHome": "Mentora de {city}, tu ciudad",
+      "mentorHome": "De {city}, tu ciudad",
       "mentorRegion": "De la región {region}",
       "mentorExpertise": "Experiencia: {expertise}",
       "offersAngel": "También hace cheques ángel",
       "offersMentoring": "Ofrece mentoría, {availability}",
       "outsideRegion": "Fuera de tus regiones habituales: {region}",
       "sectorCore": "{sector}, uno de tus sectores principales",
-      "stageMatch": "{stage}, una etapa en la que inviertes",
-      "verified": "Verificada {score}/9 en equipo, tracción y mercado",
-      "raisingNow": "Levantando ahora: US${min}–{max}"
-    }
+      "stageMatch": "{stage}, una etapa en la que inviertes"
+    },
+    "loading": "Cargando datos de miembros…",
+    "onRequest": "a convenir",
+    "raisingRound": "Levantando US${amount}"
   },
   "events": {
     "title": "Eventos",
@@ -321,7 +306,7 @@
       "Puente muestra a dónde va el capital, y a dónde no.",
       "Cualquiera puede ver la red. Solo los miembros verificados pueden contactarse.",
       "Con sesión iniciada como una fundadora de ejemplo en Barranquilla.",
-      "Recomendaciones con IA, mostrando sus razones.",
+      "Coincidencias con IA, mostrando sus razones.",
       "Las presentaciones se piden, nunca se imponen.",
       "Los inversionistas descubren startups verificadas más allá de su red habitual.",
       "Colombianos en el exterior invierten y mentorean en casa.",
@@ -336,5 +321,503 @@
     "keys": "Espacio para pausar · flechas para avanzar",
     "builtBy": "Hecho por Martin Moscoso Lapiana",
     "endSamples": "Los perfiles mostrados son ejemplos ficticios."
+  },
+  "trust": {
+    "disclaimer": "Puente verifica que los miembros sean reales y estén activos. No recomienda, avala ni asesora sobre ninguna inversión.",
+    "verified": "Verificado en {when}"
+  },
+  "investorKinds": {
+    "vc_fund": "Fondo de VC",
+    "corporate_vc": "Fondo corporativo",
+    "angel": "Ángel",
+    "angel_network": "Red de ángeles",
+    "family_office": "Family office",
+    "mentor_only": "Solo mentor"
+  },
+  "programmeTypes": {
+    "incubator": "Incubadora",
+    "accelerator": "Aceleradora",
+    "venture_studio": "Venture studio"
+  },
+  "formats": {
+    "remote": "Remota",
+    "in_person": "Presencial",
+    "hybrid": "Híbrida"
+  },
+  "businessModels": {
+    "b2b": "B2B",
+    "b2c": "B2C",
+    "b2b2c": "B2B2C",
+    "marketplace": "Marketplace"
+  },
+  "markets": {
+    "colombia": "Colombia",
+    "latam": "Latinoamérica",
+    "us": "EE. UU.",
+    "europe": "Europa",
+    "global": "Global"
+  },
+  "revenueBands": {
+    "none": "Sin ingresos",
+    "lt100k": "< US$100k",
+    "100k-1m": "US$100k–1M",
+    "1m-5m": "US$1M–5M",
+    "5m-plus": "US$5M+"
+  },
+  "fundingSources": {
+    "local": "Local",
+    "regional": "Regional",
+    "foreign": "Extranjero",
+    "none": "Ninguno"
+  },
+  "wants": {
+    "investors": "Inversionistas",
+    "mentors": "Mentores",
+    "hires": "Contrataciones",
+    "customers": "Clientes",
+    "accelerator": "Aceleradora"
+  },
+  "leadFollow": {
+    "lead": "Lidera",
+    "follow": "Acompaña",
+    "both": "Ambos"
+  },
+  "equityBuckets": {
+    "none": "Sin equity",
+    "lte5": "≤ 5%",
+    "gt5": "> 5%"
+  },
+  "languages": {
+    "es": "Español",
+    "en": "Inglés",
+    "fr": "Francés",
+    "pt": "Portugués"
+  },
+  "fields": {
+    "sector": "Sector",
+    "sectors": "Sectores",
+    "stage": "Etapa",
+    "stages": "Etapas",
+    "city": "Ciudad",
+    "businessModel": "Modelo de negocio",
+    "traction": "Tracción",
+    "founded": "Fundada",
+    "team": "Equipo",
+    "raising": "Levantando capital",
+    "basedIn": "Vive en",
+    "from": "De",
+    "role": "Rol",
+    "invests": "Invierte",
+    "mentors": "Mentorea",
+    "diaspora": "Diáspora",
+    "mentoringAreas": "Áreas de mentoría",
+    "format": "Formato",
+    "terms": "Condiciones",
+    "termsLine": "{equity}% de equity · financiación: {funding} · costo: {cost}",
+    "nextDeadline": "Próximo cierre",
+    "rolling": "Abierta todo el año",
+    "outcome": "Resultado",
+    "offers": "Ofrece",
+    "cheque": "Cheque",
+    "availability": "Disponibilidad",
+    "revenueBand": "Ingresos",
+    "inColombia": "{pct}% en Colombia",
+    "fundingFrom": "Capital de",
+    "founders": "Fundadores",
+    "alumni": "Programas",
+    "leadFollow": "Lidera / acompaña",
+    "languages": "Idiomas",
+    "equity": "Equity",
+    "funding": "Financiación",
+    "cost": "Costo para fundadores",
+    "cohorts": "Cohortes completadas",
+    "alumniList": "Ver lista de egresados"
+  },
+  "form": {
+    "choose": "Elige…",
+    "sending": "Enviando…",
+    "serverError": "No pudimos enviar la aplicación. Inténtalo de nuevo.",
+    "words": "{n}/{max} palabras",
+    "characterHelp": "Responde con hechos concretos: fechas, números, lo que cambiaste. Máximo {max} palabras por respuesta.",
+    "uploadHint": "PDF, PNG o JPG, máximo 5 MB. Se guarda en privado.",
+    "founderName": "Nombre",
+    "founderRole": "Rol",
+    "fullTime": "Tiempo completo",
+    "founderDiaspora": "Vive fuera de Colombia",
+    "addFounder": "Agregar fundador",
+    "remove": "Quitar",
+    "consentPolicy": "Autorizo el tratamiento de mis datos personales según la política de Puente, conforme a la Ley 1581 de 2012.",
+    "policyLink": "Leer la política de datos",
+    "publicFieldsTitle": "Campos opcionales que quieres mostrar en tu perfil público",
+    "publicFieldsHelp": "El nombre, la ciudad, el sector, la etapa, el modelo de negocio y los mercados siempre son públicos. Los datos de contacto nunca lo son.",
+    "publicField": {
+      "website": "Sitio web",
+      "description": "Descripción",
+      "traction": "Tracción",
+      "teamSize": "Tamaño del equipo",
+      "founded": "Año de fundación",
+      "raising": "Si estás levantando capital",
+      "acceleratorAlumni": "Programas de aceleración"
+    },
+    "consentPublic": {
+      "startup": "Entiendo que, si soy admitido, los campos públicos de arriba aparecerán en el mapa y que los miembros verificados verán mis datos de contacto.",
+      "investor": "Entiendo que, si soy admitido, mi nombre, tipo, sectores, etapas y ubicación serán públicos, y que los miembros verificados verán mi cheque y mis datos de contacto.",
+      "incubator": "Entiendo que, si somos admitidos, el programa y sus condiciones serán públicos, y que los miembros verificados verán nuestros datos de contacto."
+    },
+    "sections": {
+      "company": "La empresa",
+      "traction": "Tracción y financiación",
+      "team": "Equipo y contacto",
+      "character": "Preguntas de carácter",
+      "about": "Sobre ti",
+      "investing": "Si inviertes",
+      "mentoring": "Si mentoreas",
+      "programme": "El programa",
+      "terms": "Condiciones",
+      "trackRecord": "Historial",
+      "consent": "Consentimiento"
+    },
+    "fields": {
+      "companyName": "Nombre de la empresa",
+      "website": "Sitio web",
+      "legalNumber": "NIT o número de matrícula mercantil",
+      "legalUpload": "Certificado de Existencia y Representación Legal (opcional)",
+      "founded": "Año de fundación",
+      "city": "Ciudad",
+      "department": "Departamento",
+      "hqCountry": "País de la sede, si no es Colombia",
+      "sector": "Sector",
+      "businessModel": "Modelo de negocio",
+      "stage": "Etapa",
+      "focusMarkets": "Mercados foco",
+      "regulated": "¿Captas depósitos u otorgas crédito?",
+      "teamSize": "Tamaño del equipo",
+      "teamInColombiaPct": "% del equipo en Colombia",
+      "revenueBand": "Ingresos anuales",
+      "monthlyUsers": "Usuarios mensuales (si aplica)",
+      "fundingRaisedUSD": "Capital levantado hasta hoy (USD)",
+      "fundingFrom": "¿De dónde vino ese capital?",
+      "raising": "¿Estás levantando capital?",
+      "roundSizeUSD": "Tamaño de la ronda (USD)",
+      "useOfFunds": "Uso de los fondos",
+      "accelerators": "Incubadoras o aceleradoras en las que participaste",
+      "contactName": "Tu nombre",
+      "email": "Correo de la empresa",
+      "founders": "Fundadores",
+      "womenLed": "¿La empresa es liderada por mujeres? (voluntario)",
+      "wants": "¿Qué buscas en Puente?",
+      "name": "Nombre",
+      "organisation": "Organización",
+      "linkedin": "Perfil de LinkedIn",
+      "kind": "Tipo",
+      "invests": "¿Inviertes?",
+      "mentors": "¿Mentoreas?",
+      "diaspora": "¿Eres colombiano y vives en el exterior?",
+      "country": "País",
+      "chequeCurrency": "Moneda del cheque",
+      "chequeMin": "Cheque mínimo",
+      "chequeMax": "Cheque máximo",
+      "stages": "Etapas",
+      "sectors": "Sectores",
+      "leadFollow": "¿Lideras o acompañas rondas?",
+      "currentlyInvesting": "¿Estás invirtiendo ahora?",
+      "investmentsCount": "Número de inversiones hasta hoy",
+      "examples": "Dos o tres ejemplos de inversiones",
+      "mentoringAreas": "Áreas de experiencia",
+      "hoursPerMonth": "Horas al mes disponibles",
+      "languages": "Idiomas",
+      "helpBeyondMoney": "¿Cómo ayudas a los fundadores además del dinero?",
+      "programmeType": "Tipo de programa",
+      "sectorFocus": "Sectores foco",
+      "stageFocus": "Etapas foco",
+      "format": "Formato",
+      "equityPct": "Equity que toman (%)",
+      "fundingUSD": "Financiación que dan (USD)",
+      "costToFoundersUSD": "Costo para los fundadores (USD)",
+      "cohortSize": "Tamaño de la cohorte",
+      "nextDeadline": "Próximo cierre (AAAA-MM-DD)",
+      "programmeDates": "Fechas del programa",
+      "cohortsCompleted": "Cohortes completadas",
+      "alumniUrl": "Enlace a la lista pública de egresados",
+      "outcomeStat": "Un dato de resultados (p. ej., % de egresados que levantó capital)"
+    },
+    "questions": {
+      "startup": {
+        "character1": "Describe el momento más difícil construyendo esta empresa y exactamente qué hiciste.",
+        "character2": "¿Qué creías al empezar que ahora piensas que es incorrecto?",
+        "character3": "Cuéntanos una vez que un cliente o inversionista te dijo algo que no querías oír. ¿Qué cambió?",
+        "character4": "¿Qué te haría decidir cerrar la empresa?"
+      },
+      "investor": {
+        "character1": "Cuéntanos de una inversión o un consejo que salió mal. ¿Qué aprendiste?",
+        "character2": "¿Cómo actúas cuando una empresa que apoyas está en dificultades?"
+      }
+    },
+    "errors": {
+      "required": "Obligatorio.",
+      "email": "Revisa el correo.",
+      "url": "Revisa el enlace.",
+      "number": "Escribe un número.",
+      "tooLong": "Máximo 150 palabras.",
+      "founders": "Agrega al menos un fundador con nombre, rol y LinkedIn.",
+      "range": "El máximo debe ser mayor que el mínimo.",
+      "cohort": "Se necesita al menos una cohorte completada.",
+      "consent": "Necesitamos tu consentimiento para continuar.",
+      "upload": "Sube un PDF, PNG o JPG de máximo 5 MB."
+    },
+    "warnings": {
+      "personalEmail": "Usa un correo con el dominio de tu empresa. Los correos personales no cumplen el requisito."
+    }
+  },
+  "vetting": {
+    "startup": {
+      "mustPass": {
+        "registered": "Empresa legalmente constituida: Certificado de Existencia y Representación Legal (Cámara de Comercio) o NIT. Si la matriz es extranjera (p. ej., Delaware), prueba de operación en Colombia.",
+        "operating": "En operación, no una idea: producto en el mercado con clientes que pagan o usuarios activos.",
+        "colombianLink": "Vínculo con Colombia: sede, equipo o un fundador en Colombia (los fundadores de la diáspora cuentan).",
+        "founderAuthorised": "Quien aplica es fundador o está autorizado: LinkedIn coincide y se confirma en la llamada.",
+        "companyEmail": "Correo con el dominio de la empresa, no uno personal.",
+        "consent": "Consentimiento a la política de datos y a lo que será público.",
+        "licensed": "Licencia si la actividad es regulada: las fintech que captan depósitos u otorgan crédito se revisan en el registro y la lista de advertencias de la Superintendencia Financiera."
+      },
+      "criteria": {
+        "traction": "Tracción",
+        "team": "Equipo",
+        "market": "Problema y mercado",
+        "validation": "Validación",
+        "momentum": "Impulso (últimos 6 meses)",
+        "localImpact": "Impacto local",
+        "character": "Carácter del fundador"
+      },
+      "anchors": {
+        "traction": "0 sin ingresos ni usuarios · 1 unos pocos usuarios · 3 clientes que pagan de forma constante · 5 ingresos o usuarios fuertes y en rápido crecimiento",
+        "team": "0 un fundador a tiempo parcial · 1 fundador solo a tiempo completo · 3 cofundadores a tiempo completo · 5 equipo experimentado, roles clave cubiertos",
+        "market": "0 problema poco claro · 1 problema real, mercado pequeño · 3 problema real, mercado amplio · 5 problema urgente, mercado grande o regional",
+        "validation": "0 ninguna · 1 dinero de amigos y familia · 3 ángel, subvención o aceleradora · 5 VC institucional o aceleradora de primer nivel",
+        "momentum": "0 nada · 1 algo de actividad · 3 contrataciones o alianzas · 5 contrataciones, alianzas y prensa",
+        "localImpact": "0 equipo mayormente fuera · 1 algunos cargos en Colombia · 3 la mayoría del equipo en Colombia · 5 equipo y operación en Colombia, contratando localmente",
+        "character": "0 evasivo o inconsistente · 1 respuestas genéricas · 3 honesto, específico, reflexivo · 5 honestidad, aprendizaje y resiliencia excepcionales"
+      },
+      "redFlags": {
+        "guaranteedReturns": "Promete rendimientos garantizados a inversionistas",
+        "retailSchemes": "Esquemas cripto o de inversión que captan a pequeños inversionistas; modelos piramidales",
+        "noProduct": "No puede mostrar el producto o rechaza la llamada",
+        "factsMismatch": "Los datos no coinciden (LinkedIn, sitio web y aplicación)",
+        "anonymous": "Fundadores anónimos o empresa imposible de rastrear",
+        "negativeNews": "Noticias negativas: demandas, advertencias del regulador, salarios sin pagar"
+      },
+      "mustPassShort": {
+        "registered": "Empresa registrada",
+        "operating": "Producto en el mercado",
+        "colombianLink": "Vínculo con Colombia",
+        "founderAuthorised": "Fundador o autorizado",
+        "companyEmail": "Correo de la empresa",
+        "consent": "Consentimiento",
+        "licensed": "Licencia si es regulada"
+      },
+      "redFlagsShort": {
+        "guaranteedReturns": "Rendimientos garantizados",
+        "retailSchemes": "Esquemas piramidales",
+        "noProduct": "Sin producto o sin llamada",
+        "factsMismatch": "Datos que no coinciden",
+        "anonymous": "Fundadores anónimos",
+        "negativeNews": "Noticias negativas"
+      }
+    },
+    "investor": {
+      "mustPass": {
+        "identity": "Identidad verificada (LinkedIn y videollamada)",
+        "trackOrFund": "Si inviertes: al menos una inversión previa o un fondo registrado (nombre y sitio web)",
+        "chequeStated": "Tamaño de cheque y etapas declarados",
+        "consent": "Consentimiento a la política de datos"
+      },
+      "criteria": {
+        "trackRecord": "Historial",
+        "relevance": "Relevancia para Colombia y Latinoamérica",
+        "valueAdd": "Valor para los fundadores",
+        "character": "Carácter"
+      },
+      "anchors": {
+        "trackRecord": "0 ninguno · 3 varias inversiones verificables · 5 historial sólido y público",
+        "relevance": "0 sin vínculo · 3 invierte o mentorea en la región · 5 foco claro en Colombia",
+        "valueAdd": "0 solo dinero · 3 ayuda concreta (clientes, contratación) · 5 apoyo práctico y comprobado",
+        "character": "0 evasivo · 3 honesto y específico · 5 excepcionalmente franco sobre sus errores"
+      },
+      "redFlags": {
+        "unauthorisedRaising": "Capta dinero del público sin autorización",
+        "feesForFunding": "Promete financiación a cambio de comisiones",
+        "inconsistentRecord": "Historial inconsistente"
+      },
+      "mustPassShort": {
+        "identity": "Identidad verificada",
+        "trackOrFund": "Historial o fondo registrado",
+        "chequeStated": "Cheque y etapas",
+        "consent": "Consentimiento"
+      },
+      "redFlagsShort": {
+        "unauthorisedRaising": "Captación sin autorización",
+        "feesForFunding": "Cobros a cambio de inversión",
+        "inconsistentRecord": "Historial inconsistente"
+      }
+    },
+    "incubator": {
+      "mustPass": {
+        "legalEntity": "Entidad legal con sitio web",
+        "completedCohort": "Al menos una cohorte completada, con lista pública de egresados",
+        "termsStated": "Condiciones publicadas: equity, financiación y costo para fundadores",
+        "consent": "Consentimiento a la política de datos"
+      },
+      "redFlags": {
+        "feesNoTrackRecord": "Cobra cuotas altas a fundadores sin historial"
+      },
+      "mustPassShort": {
+        "legalEntity": "Entidad legal y sitio web",
+        "completedCohort": "Una cohorte completada",
+        "termsStated": "Condiciones publicadas",
+        "consent": "Consentimiento"
+      },
+      "redFlagsShort": {
+        "feesNoTrackRecord": "Cuotas altas sin historial"
+      }
+    },
+    "call": {
+      "identity": "Identidad confirmada, cámara encendida, coincide con LinkedIn",
+      "productShown": "Producto mostrado (2 minutos de pantalla compartida)",
+      "customers": "Clientes: quiénes y cuántos",
+      "teamLocation": "Dónde está el equipo",
+      "wants": "Qué busca en Puente (inversión, mentores, contrataciones, clientes)",
+      "publicFields": "Confirmados los datos públicos y los de solo miembros"
+    }
+  },
+  "search": {
+    "title": "Directorio de miembros",
+    "tabStartups": "Startups",
+    "tabInvestors": "Inversionistas y mentores",
+    "tabIncubators": "Incubadoras y aceleradoras",
+    "startupsTitle": "Encuentra startups",
+    "investorsTitle": "Encuentra inversionistas y mentores",
+    "incubatorsTitle": "Encuentra incubadoras y aceleradoras",
+    "membersOnlyTitle": "Solo para miembros",
+    "membersOnlyBody": "La búsqueda con filtros es para miembros verificados con sesión iniciada.",
+    "results": "{n} de {total} miembros",
+    "filters": "Filtros",
+    "reset": "Quitar filtros",
+    "any": "Todos",
+    "copyLink": "Copiar enlace",
+    "empty": "Ningún miembro cumple todos los filtros.",
+    "howFiltersWork": "Los filtros se combinan (todos deben cumplirse); dentro de un filtro basta con una opción. El enlace guarda tu búsqueda, y la recordamos en este navegador.",
+    "within": "En los próximos {n} días",
+    "f": {
+      "fresh": "Verificación",
+      "freshHint": "Solo verificados en los últimos 12 meses",
+      "city": "Ciudad / departamento",
+      "sector": "Sector",
+      "stage": "Etapa",
+      "model": "Modelo de negocio",
+      "markets": "Mercados foco",
+      "raising": "Levantando capital",
+      "round": "Tamaño de la ronda",
+      "revenue": "Ingresos",
+      "team": "Tamaño del equipo",
+      "founded": "Año de fundación",
+      "from": "Capital levantado de",
+      "alumni": "Egresada de aceleradora",
+      "programme": "¿Cuál programa?",
+      "women": "Liderada por mujeres",
+      "diaspora": "Fundador de la diáspora",
+      "kind": "Tipo",
+      "invests": "Invierte",
+      "mentors": "Mentorea",
+      "cheque": "Cheque promedio",
+      "location": "Ubicación",
+      "leadFollow": "Lidera / acompaña",
+      "currentlyInvesting": "Invirtiendo ahora",
+      "diasporaInvestor": "Diáspora",
+      "areas": "Áreas de mentoría",
+      "languages": "Idiomas",
+      "sectorFocus": "Sectores foco",
+      "stageFocus": "Etapas foco",
+      "format": "Remota / presencial",
+      "equity": "Equity que toman",
+      "fundingOffered": "Ofrece financiación",
+      "deadline": "Próximo cierre"
+    }
+  },
+  "admin": {
+    "private": "Privado · solo el equipo de revisión",
+    "queueTitle": "Aplicaciones",
+    "export": "Exportar aprobados",
+    "logout": "Salir",
+    "allTypes": "Todos los tipos",
+    "allStatuses": "Todos",
+    "applicant": "Aplicante",
+    "type": "Tipo",
+    "submitted": "Enviada",
+    "score": "Puntaje",
+    "statusLabel": "Estado",
+    "sample": "ejemplo",
+    "emptyQueue": "No hay aplicaciones con estos filtros.",
+    "status": {
+      "new": "Nueva",
+      "in_review": "En revisión",
+      "call_booked": "Llamada agendada",
+      "approved": "Aprobada",
+      "rejected": "Rechazada",
+      "paused": "En pausa",
+      "reverify_due": "Reverificar"
+    },
+    "backToQueue": "Volver a la lista",
+    "verifiedOn": "verificado el {date}, reverificar antes del {due}",
+    "application": "Aplicación",
+    "upload": "Documento",
+    "characterAnswers": "Respuestas de carácter",
+    "characterGuide": "Premia respuestas específicas y honestas, con números, fechas y evidencia de cambio de rumbo. Penaliza respuestas vagas, genéricas o que culpan a otros.",
+    "mustPass": "Requisitos obligatorios",
+    "pending": "Pendiente",
+    "ifApplicable": "si aplica",
+    "scores": "Puntajes (0–5)",
+    "scoreAnchors": "0 = nada o muy débil · 1 = mínimo · 3 = sólido · 5 = excepcional. 2 y 4 quedan entre los anclajes.",
+    "minimum": "Mínimo {n}",
+    "reasonPlaceholder": "Razón en una línea",
+    "redFlags": "Señales de alerta",
+    "redFlagNote": "Detalle de la señal de alerta",
+    "call": "Llamada de verificación (15 min)",
+    "callDate": "Fecha de verificación",
+    "verifiedBy": "Verificado por",
+    "tags": "Etiquetas (separadas por comas)",
+    "notes": "Notas privadas",
+    "total": "Total",
+    "noScore": "Este tipo no lleva puntaje: requisitos y señales de alerta.",
+    "rule": {
+      "startup": "Se admite con 21/35 o más, con tracción, equipo y carácter ≥ 2.",
+      "investor": "Se admite con 10/20 o más.",
+      "incubator": "Se admite si cumple todos los requisitos y no hay señales de alerta."
+    },
+    "suggestAdmit": "Cumple la regla de admisión",
+    "suggestReject": "No cumple la regla",
+    "suggestIncomplete": "Faltan datos para decidir",
+    "belowMin": "{name} por debajo del mínimo",
+    "pendingCount": "{n} requisitos pendientes",
+    "unscored": "{n} criterios sin puntaje",
+    "decisionReason": "Razón de la decisión (para el aplicante si es rechazo)",
+    "closed": "La empresa cerró: quitar del directorio",
+    "decided": "{outcome} el {date} por {by}",
+    "outcome": {
+      "admit": "Admitido",
+      "reject": "Rechazado",
+      "pause": "En pausa"
+    },
+    "admit": "Admitir",
+    "pause": "Pausar",
+    "reject": "Rechazar",
+    "saveDraft": "Guardar sin decidir",
+    "admitDisabled": "La regla de admisión no se cumple todavía",
+    "saveState": {
+      "saving": "Guardando…",
+      "saved": "Guardado.",
+      "notStored": "Modo demo: este servidor no puede guardar archivos.",
+      "error": "No se pudo guardar.",
+      "rule": "La regla de admisión no se cumple."
+    }
   }
 }

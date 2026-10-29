@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { SampleTag } from "@/components/SampleTag";
+import { Disclaimer, VerifiedBadge } from "@/components/Trust";
 import { useI18n } from "@/lib/i18n";
 import type { Match } from "@/types";
 import { ReasonList } from "./Reason";
@@ -15,9 +16,8 @@ interface MatchListProps {
 }
 
 function subtitle(m: Match["member"], t: (k: string) => string) {
-  if (m.type === "investor") return `${t(`investorTypes.${m.investorType}`)} · ${m.city}`;
-  if (m.type === "diaspora") return `${m.cityAbroad} · ${t("map.from")} ${m.homeCity}`;
-  return m.city;
+  if (m.diaspora && m.homeCity) return `${m.city} · ${t("fields.from")} ${m.homeCity}`;
+  return `${t(`investorKinds.${m.kind}`)} · ${m.city}`;
 }
 
 export function MatchList({ matches, expandedId, onToggle, onRequest, requested }: MatchListProps) {
@@ -46,6 +46,7 @@ export function MatchList({ matches, expandedId, onToggle, onRequest, requested 
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold">{m.name}</span>
                   <SampleTag />
+                  <VerifiedBadge verifiedAt={m.verifiedAt} />
                 </div>
                 <p className="truncate text-sm text-muted">{subtitle(m, t)}</p>
               </div>
@@ -75,6 +76,7 @@ export function MatchList({ matches, expandedId, onToggle, onRequest, requested 
                     >
                       {isRequested ? `✓ ${t("app.introRequested")}` : t("app.requestIntro")}
                     </button>
+                    <Disclaimer className="mt-3" />
                   </div>
                 </motion.div>
               )}
