@@ -17,7 +17,7 @@ export function Pipeline() {
   const startups = useStartups();
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-3" data-demo="pipeline">
       {COLS.map((col, ci) => {
         const items = startups.filter((s) => store.pipeline[s.id] === col);
         return (

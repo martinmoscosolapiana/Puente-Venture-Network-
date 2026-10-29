@@ -3,8 +3,10 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useGuidedTour } from "@/components/demo/GuidedTour";
 import { Logo } from "@/components/Logo";
+import { PlayIcon } from "@/components/PlayIcon";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useDemo } from "@/lib/demo";
 import { DEMO_INVESTOR_ID } from "@/lib/demo-ids";
@@ -101,6 +103,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </label>
           )}
           <div className="ml-auto flex items-center gap-1">
+            <TourButton />
             <button type="button" onClick={() => setLocale(locale === "en" ? "es" : "en")} className="rounded-md px-2 py-1.5 text-xs font-semibold tracking-wider text-muted hover:text-ink" aria-label={t("nav.language")}>
               {t("nav.languageShort")}
             </button>
@@ -125,18 +128,87 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
       </header>
+      <NewHereCard />
       <AnimatePresence mode="wait">
         <motion.main
           key={routeRole ?? store.role}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
           className="mx-auto max-w-7xl px-4 py-6 md:py-8"
         >
           {children}
         </motion.main>
       </AnimatePresence>
     </div>
+  );
+}
+
+/** The prominent "Try the demo" button inside the app: starts the guided tour. */
+function TourButton() {
+  const { t } = useI18n();
+  const tour = useGuidedTour();
+  return (
+    <button
+      type="button"
+      onClick={() => tour.start(0)}
+      className="mr-1 inline-flex items-center gap-1.5 rounded-full bg-maiz px-3 py-1.5 text-sm font-bold text-[#1b1a17] shadow-sm ring-1 ring-[#1b1a17]/10 transition hover:-translate-y-0.5 sm:px-4"
+    >
+      <PlayIcon className="h-3.5 w-3.5" />
+      <span className="hidden sm:inline">{t("platform.takeTour")}</span>
+      <span className="sm:hidden">{t("demo.tour")}</span>
+    </button>
+  );
+}
+
+const NEW_HERE_KEY = "puente.newHereDismissed";
+
+/** "New here? Take the tour." Shown in the app when the tour isn't running, until dismissed. */
+function NewHereCard() {
+  const { t } = useI18n();
+  const tour = useGuidedTour();
+  const [dismissed, setDismissed] = useState(true);
+  useEffect(() => {
+    try {
+      setDismissed(localStorage.getItem(NEW_HERE_KEY) === "1");
+    } catch {
+      setDismissed(false);
+    }
+  }, []);
+  const dismiss = () => {
+    setDismissed(true);
+    try {
+      localStorage.setItem(NEW_HERE_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  };
+  if (dismissed || tour.active) return null;
+  return (
+    <motion.div
+      role="status"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="fixed bottom-4 left-4 z-[60] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-2xl border border-line bg-surface p-3 pr-2 shadow-xl sm:max-w-sm"
+    >
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-maiz text-[#1b1a17]" aria-hidden>
+        <PlayIcon className="h-4 w-4" />
+      </span>
+      <p className="text-sm font-medium">{t("platform.newHere")}</p>
+      <button
+        type="button"
+        onClick={() => {
+          dismiss();
+          tour.start(0);
+        }}
+        className="shrink-0 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-paper"
+      >
+        {t("platform.newHereCta")}
+      </button>
+      <button type="button" onClick={dismiss} aria-label={t("common.close")} className="shrink-0 rounded-full p-1.5 text-muted hover:text-ink">
+        <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    </motion.div>
   );
 }

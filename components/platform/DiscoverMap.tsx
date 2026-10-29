@@ -1,10 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useRef, useState } from "react";
-import MapGL, { Marker, NavigationControl, type MapRef } from "react-map-gl/maplibre";
+import { AnimatePresence, motion } from "framer-motion";
+import { useMemo, useState } from "react";
+import MapGL, { Marker, NavigationControl } from "react-map-gl/maplibre";
 import { SECTOR_COLOR, SectorIcon } from "@/components/brand/Brand";
 import { useTheme } from "@/components/ThemeToggle";
+import { fanOffsets } from "@/lib/fan";
 import { useI18n } from "@/lib/i18n";
 import type { StartupMemberView } from "@/types";
 import { StartupCard } from "./StartupCard";
@@ -19,17 +20,14 @@ export default function DiscoverMap({ startups }: { startups: StartupMemberView[
   const { t } = useI18n();
   const theme = useTheme();
   const [selected, setSelected] = useState<string | null>(null);
-  const reduce = useReducedMotion();
-  const mapRef = useRef<MapRef>(null);
   const s = startups.find((x) => x.id === selected);
+  const offsets = useMemo(() => fanOffsets(startups, (x) => x.city), [startups]);
   const sectors = Array.from(new Set(startups.map((x) => x.sector)));
 
   return (
     <div className="relative h-[28rem] overflow-hidden rounded-3xl border border-line sm:h-[34rem]" data-demo="discover-map">
       <MapGL
-        ref={mapRef}
-        initialViewState={reduce ? { longitude: -74.6, latitude: 6.4, zoom: 4.9 } : { longitude: -72, latitude: 2, zoom: 3.2 }}
-        onLoad={() => !reduce && mapRef.current?.flyTo({ center: [-74.6, 6.4], zoom: 4.9, duration: 1400, essential: true })}
+        initialViewState={{ longitude: -74.6, latitude: 6.4, zoom: 4.9 }}
         mapStyle={STYLES[theme]}
         style={{ width: "100%", height: "100%" }}
         dragRotate={false}
@@ -37,8 +35,8 @@ export default function DiscoverMap({ startups }: { startups: StartupMemberView[
         onClick={() => setSelected(null)}
       >
         <NavigationControl position="bottom-right" showCompass={false} />
-        {startups.map((x, i) => (
-          <Marker key={x.id} longitude={x.lng} latitude={x.lat} anchor="center" offset={[((i % 3) - 1) * 6, ((i % 2) - 0.5) * 6]}>
+        {startups.map((x) => (
+          <Marker key={x.id} longitude={x.lng} latitude={x.lat} anchor="center" offset={offsets.get(x)}>
             <button
               type="button"
               aria-label={`${x.name}, ${t(`sectors.${x.sector}`)}`}
@@ -55,7 +53,7 @@ export default function DiscoverMap({ startups }: { startups: StartupMemberView[
         ))}
       </MapGL>
 
-      <ul className="absolute left-3 top-3 flex max-w-[60%] flex-wrap gap-1.5 rounded-2xl bg-surface/90 p-2 text-[11px] shadow backdrop-blur">
+      <ul className="pointer-events-none absolute bottom-3 left-3 flex max-w-[calc(100%-5rem)] flex-wrap gap-1.5 rounded-2xl bg-surface/90 p-2 text-[11px] shadow backdrop-blur">
         {sectors.map((sec) => (
           <li key={sec} className="flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: SECTOR_COLOR[sec] }} aria-hidden />

@@ -1,8 +1,8 @@
 "use client";
 
-import { MapPreview } from "@/components/site/Sections";
+import { NetworkMapSection } from "@/components/site/NetworkMapSection";
 
-/** The public map is anonymised: the named map is inside the app, for verified members. */
+/** The public network map (sample data, public fields only). */
 export default function MapPage() {
-  return <MapPreview />;
+  return <NetworkMapSection />;
 }

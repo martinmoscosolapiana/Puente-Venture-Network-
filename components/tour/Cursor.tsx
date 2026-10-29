@@ -1,54 +1,85 @@
 "use client";
 
-import { AnimatePresence, motion, useSpring } from "framer-motion";
+import { animate, AnimatePresence, motion, useMotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
+const APPROACH = { dx: 26, dy: 20 }; // where the cursor appears, just beside its next target
+const MOVE_S = 0.5;
+
 /**
- * The fake cursor. It glides to the element marked data-tour={target}, re-measuring every
- * frame so it follows things that move (a map flying, a list expanding). With reduced motion
- * it fades to each target instead of travelling.
+ * The recorded tour's cursor. It stays close to what it's about to click: when the next
+ * target is far away it reappears just beside it, then makes a short, direct move (0.5 s).
+ * After arriving it follows the element if the page shifts. With reduced motion it simply
+ * appears on the target.
  */
 export function Cursor({ target, clickKey, reduce }: { target: string | null; clickKey: number | null; reduce: boolean }) {
-  const x = useSpring(typeof window === "undefined" ? 0 : window.innerWidth / 2, { stiffness: 70, damping: 18, mass: 0.9 });
-  const y = useSpring(typeof window === "undefined" ? 0 : window.innerHeight / 2, { stiffness: 70, damping: 18, mass: 0.9 });
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
   const [visible, setVisible] = useState(false);
+  const visibleRef = useRef(false);
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
-  const scrolledFor = useRef<string | null>(null);
 
   useEffect(() => {
+    if (!target) {
+      visibleRef.current = false;
+      setVisible(false);
+      return;
+    }
     let raf = 0;
+    let started = false;
+    let arrived = false;
+    let scrolled = false;
+    const moves: { stop: () => void }[] = [];
     const tick = () => {
-      const el = target ? document.querySelector<HTMLElement>(`[data-tour="${target}"]`) : null;
+      const el = document.querySelector<HTMLElement>(`[data-tour="${target}"]`);
       if (el) {
-        if (scrolledFor.current !== target) {
-          scrolledFor.current = target;
-          el.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+        let r = el.getBoundingClientRect();
+        // Scroll only if the element is off screen, and only as far as needed.
+        if (!scrolled) {
+          scrolled = true;
+          if (r.top < 64 || r.bottom > window.innerHeight - 120) {
+            el.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+            r = el.getBoundingClientRect();
+          }
         }
-        const r = el.getBoundingClientRect();
         const tx = r.left + Math.min(r.width / 2, 60);
         const ty = r.top + Math.min(r.height / 2, 28);
-        if (reduce) {
-          x.jump(tx);
-          y.jump(ty);
-        } else {
+        if (!started) {
+          started = true;
+          if (reduce) {
+            x.set(tx);
+            y.set(ty);
+            arrived = true;
+          } else {
+            const far = Math.hypot(tx - x.get(), ty - y.get()) > 80;
+            if (far || !visibleRef.current) {
+              x.set(tx + APPROACH.dx);
+              y.set(ty + APPROACH.dy);
+            }
+            moves.push(animate(x, tx, { duration: MOVE_S, ease: "easeOut" }));
+            moves.push(animate(y, ty, { duration: MOVE_S, ease: "easeOut", onComplete: () => (arrived = true) }));
+          }
+          visibleRef.current = true;
+          setVisible(true);
+        } else if (arrived) {
           x.set(tx);
           y.set(ty);
         }
-        setVisible(true);
-      } else if (!target) {
-        setVisible(false);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      moves.forEach((m) => m.stop());
+    };
   }, [target, reduce, x, y]);
 
   useEffect(() => {
     if (clickKey == null) return;
     const id = clickKey;
     setRipples((r) => [...r, { id, x: x.get(), y: y.get() }]);
-    const timer = setTimeout(() => setRipples((r) => r.filter((p) => p.id !== id)), 700);
+    const timer = setTimeout(() => setRipples((r) => r.filter((p) => p.id !== id)), 500);
     return () => clearTimeout(timer);
   }, [clickKey, x, y]);
 
@@ -58,22 +89,22 @@ export function Cursor({ target, clickKey, reduce }: { target: string | null; cl
         {ripples.map((p) => (
           <motion.span
             key={p.id}
-            className="absolute h-10 w-10 rounded-full border-2 border-clay bg-clay/20"
-            style={{ left: p.x - 20, top: p.y - 20 }}
-            initial={{ scale: 0.3, opacity: 0.9 }}
-            animate={{ scale: 1.6, opacity: 0 }}
+            className="absolute h-7 w-7 rounded-full border border-clay/60 bg-clay/10"
+            style={{ left: p.x - 14, top: p.y - 14 }}
+            initial={{ scale: 0.6, opacity: 0.5 }}
+            animate={{ scale: 1.3, opacity: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
           />
         ))}
       </AnimatePresence>
       <motion.div
         className="absolute left-0 top-0"
         style={{ x, y }}
-        animate={{ opacity: visible ? 1 : 0, scale: clickKey != null && ripples.length ? 0.88 : 1 }}
-        transition={{ duration: reduce ? 0.4 : 0.2 }}
+        animate={{ opacity: visible ? 1 : 0, scale: ripples.length ? 0.94 : 1 }}
+        transition={{ duration: 0.2 }}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" className="-translate-x-[3px] -translate-y-[2px] drop-shadow-md">
+        <svg width="22" height="22" viewBox="0 0 24 24" className="-translate-x-[3px] -translate-y-[2px] drop-shadow">
           <path d="M4 2.5l15 9.2-6.6 1.4 3.8 7.2-2.7 1.4-3.8-7.2L4.6 19z" fill="#1b1a17" stroke="#fbf8f1" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
       </motion.div>

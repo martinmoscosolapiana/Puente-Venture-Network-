@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useDemo } from "@/lib/demo";
 import { useI18n } from "@/lib/i18n";
 import { Logo } from "./Logo";
+import { PlayIcon } from "./PlayIcon";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
@@ -30,20 +31,29 @@ export function Header({ demoActive, onTryDemo }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const active = demoActive ?? demo.active;
 
+  const label = (
+    <>
+      <PlayIcon className="h-3.5 w-3.5" />
+      <span className="hidden sm:inline">{active ? t("nav.openApp") : t("nav.tryDemo")}</span>
+      <span className="sm:hidden">{active ? t("nav.openAppShort") : t("nav.tryDemoShort")}</span>
+    </>
+  );
   const appButton = (cls: string) =>
     onTryDemo ? (
       active ? (
-        <span className={cls}>{t("nav.openApp")}</span>
+        <span className={cls}>{label}</span>
       ) : (
         <button type="button" onClick={onTryDemo} data-tour="try-demo" className={cls}>
-          {t("nav.viewApp")}
+          {label}
         </button>
       )
     ) : (
       <Link href={active ? "/app" : "/demo"} onClick={() => setOpen(false)} data-tour="try-demo" className={cls}>
-        {active ? t("nav.openApp") : t("nav.viewApp")}
+        {label}
       </Link>
     );
+  const demoBtn =
+    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-maiz px-3 py-2 text-sm font-bold text-[#1b1a17] shadow-sm ring-1 ring-[#1b1a17]/10 transition hover:-translate-y-0.5 hover:shadow-md sm:px-4 sm:text-[15px]";
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
@@ -71,7 +81,7 @@ export function Header({ demoActive, onTryDemo }: HeaderProps) {
             {t("nav.languageShort")}
           </button>
           <ThemeToggle />
-          {appButton("hidden rounded-full bg-ink px-3.5 py-1.5 text-sm font-medium text-paper transition-opacity hover:opacity-90 sm:block")}
+          {appButton(demoBtn)}
           <button
             type="button"
             className="rounded-md p-2 text-ink lg:hidden"
@@ -93,7 +103,7 @@ export function Header({ demoActive, onTryDemo }: HeaderProps) {
               {t(n.key)}
             </Link>
           ))}
-          {appButton("mt-3 block w-full rounded-full bg-ink py-2.5 text-center text-sm font-medium text-paper")}
+          {appButton(`${demoBtn} mt-3 w-full justify-center`)}
         </nav>
       )}
     </header>

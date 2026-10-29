@@ -40,6 +40,7 @@ export function StartupProfile({ s, preview = false }: { s: StartupMemberView; p
         {s.raising && <span className="absolute right-0 top-4 rounded-l-full bg-maiz py-1.5 pl-4 pr-3 text-xs font-bold uppercase tracking-wider text-[#1b1a17] shadow">{t("platform.raisingNow")}</span>}
       </div>
       <div className="px-5 pb-6 sm:px-8">
+        <div data-demo="profile-overview">
         <div className="relative z-10 -mt-10 flex flex-wrap items-end justify-between gap-4" data-demo="profile-header">
           <StartupLogo name={s.name} brand={s.brand} size={88} className="ring-4 ring-surface" />
           {!preview && (
@@ -81,6 +82,7 @@ export function StartupProfile({ s, preview = false }: { s: StartupMemberView; p
             </li>
           ))}
         </ul>
+        </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem]">
           <div className="space-y-8">

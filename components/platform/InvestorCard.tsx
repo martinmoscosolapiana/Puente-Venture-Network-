@@ -7,7 +7,7 @@ import { VerifiedBadge } from "@/components/Trust";
 import { toUSD } from "@/lib/config";
 import { compactUSD } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
-import type { InvestorMemberView } from "@/types";
+import type { InvestorMemberView, InvestorPublic } from "@/types";
 
 /** The "Demo profile – not a member" tag for the a16z profile. */
 export function DemoProfileTag({ className = "" }: { className?: string }) {
@@ -27,7 +27,7 @@ const initials = (name: string) =>
     .map((w) => w[0])
     .join("");
 
-export function InvestorAvatar({ inv, size = 48 }: { inv: InvestorMemberView; size?: number }) {
+export function InvestorAvatar({ inv, size = 48 }: { inv: InvestorPublic; size?: number }) {
   if (inv.demoProfile) return <TextBadge text={inv.badgeText ?? ""} size={size} />;
   const color = SECTOR_COLOR[inv.sectors[0] ?? "saas"];
   return (

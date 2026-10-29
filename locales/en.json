@@ -9,7 +9,7 @@
     "events": "Events",
     "impact": "Impact",
     "about": "About",
-    "tryDemo": "Try the demo account",
+    "tryDemo": "Try the demo",
     "openDemo": "Open demo",
     "exitDemo": "Exit demo",
     "menu": "Menu",
@@ -25,7 +25,9 @@
     "trust": "Trust",
     "faq": "FAQ",
     "viewApp": "View the app",
-    "openApp": "Open the app"
+    "openApp": "Open the app",
+    "tryDemoShort": "Demo",
+    "openAppShort": "App"
   },
   "demoBanner": "Demo account with sample data",
   "sampleTag": "Sample profile",
@@ -913,13 +915,6 @@
       "badgeExample": "Verified September 2026",
       "badgeNote": "This is how it looks on every profile. We never say \"recommended\"."
     },
-    "map": {
-      "eyebrow": "The map",
-      "title": "See who's building where, once you're verified.",
-      "body": "Verified members see the full map: startups by sector, and investors in Colombia and abroad.",
-      "cta": "Apply to be on the map",
-      "aria": "Map of Colombia with dots by city, no names"
-    },
     "ecosystem": {
       "title": "Ecosystem"
     },
@@ -953,6 +948,25 @@
     "final": {
       "title": "Let's build the bridge.",
       "body": "Apply today. If you meet the requirements, we'll email you to book the call."
+    },
+    "network": {
+      "sampleLabel": "Sample data – preview of the network",
+      "title": "Explore the network",
+      "body": "Startups by sector, investors, diaspora mentors and verified public deals. Tap a pin to see name, sector, city and stage.",
+      "cta": "Explore the network",
+      "footnote": "Members on the map are fictional sample profiles.",
+      "promptTitle": "See Puente from the inside",
+      "promptBody": "Take the guided tour of the app with sample data, or apply to join the network.",
+      "tour": "Take the 2-minute tour",
+      "apply": "Apply to join",
+      "urgency": "Applications open for the founding cohort: 50 startups, verified by call.",
+      "toggle": "Show the network",
+      "legendDiaspora": "Diaspora angels & mentors",
+      "legendDeals": "Verified public deals",
+      "lock": "Join Puente to see contact details and request introductions",
+      "tryDemoAccount": "Try the demo account",
+      "noDeals": "Public deals only appear once verified against their source; there are none yet.",
+      "dealsNote": "Public deals are real announcements, with their source."
     }
   },
   "demo": {
@@ -961,27 +975,79 @@
     "exit": "Exit"
   },
   "demoTour": {
-    "captions": {
-      "welcome": "Verified Colombian startups, connected with investors and the diaspora.",
-      "investorMap": "Investor view: verified startups on the map, by sector.",
-      "filters": "Filters: seed, fintech, raising now, Medellín.",
-      "profile": "Every startup looks different. Opening its profile.",
-      "inbox": "Startups that wrote to you. Accepting an intro.",
-      "firm": "Your firm on the map: a16z demo profile, not a member.",
-      "close": "Diaspora capital, a verified community, Colombia first."
+    "steps": {
+      "intro": {
+        "title": "Welcome to Puente",
+        "body": "Puente is a verified network connecting investors, in Colombia and abroad, including the diaspora, with Colombian startups. Capital and contacts are concentrated and hard to reach; Puente verifies every member and makes the connections visible."
+      },
+      "how": {
+        "title": "How it works",
+        "body": "Three steps, the same for startups, investors and accelerators."
+      },
+      "roles": {
+        "title": "Two sides of the network",
+        "body": "The app has two views. As an investor you discover startups, work your inbox and keep a pipeline. As a startup you find investors and track your application.",
+        "try": "Try it: tap \"Investor\"."
+      },
+      "map": {
+        "title": "The map",
+        "body": "Who's building where. Each pin is a verified startup, coloured by sector. On the right, investors abroad with an arc to Colombia."
+      },
+      "filters": {
+        "title": "Filters",
+        "body": "Narrow by sector, stage, city, raising now, round size (in USD or COP) and more. We've applied seed, fintech and raising now. Filters live in the link, so a search can be shared.",
+        "try": "Try it: tap \"Medellín (Antioquia)\" in the filters. On a phone, open \"Filters\" first."
+      },
+      "cards": {
+        "title": "Startup cards",
+        "body": "Every startup looks different so you can tell them apart at a glance: its own logo and colours, one standout number, \"Raising now\" when a round is open, and \"Verified\" with the month of its last check.",
+        "try": "Try it: open the card."
+      },
+      "profile": {
+        "title": "The profile",
+        "body": "Key metrics, team, traction timeline and round details. From here you request an intro or send a message; the data room opens if the startup accepts."
+      },
+      "inbox": {
+        "title": "The inbox",
+        "body": "Messages from startups that wrote to you. An intro request is accepted or declined: accepting opens the conversation, declining closes it politely. Nobody gets spammed.",
+        "try": "Try it: tap \"Accept\"."
+      },
+      "pipeline": {
+        "title": "Pipeline",
+        "body": "The startups you save, in three columns: Watching, Talking and Passed. Move them along with the arrows as things progress."
+      },
+      "startup": {
+        "title": "The founder's side",
+        "body": "Founders find investors with filters (cheque in USD or COP, stage, sector, diaspora) and see why each one fits. Under \"Status\" they track their application: applied, in review, call, verified."
+      },
+      "firm": {
+        "title": "Your firm on the map",
+        "body": "You're now seeing Puente as the a16z demo profile, which is not a member. Its card sits among the investors abroad, with an arc from the US to Colombia, and its inbox holds messages from fictional startups."
+      },
+      "close": {
+        "title": "Colombia first, then the region",
+        "body": "Diaspora and regional capital, a verified community, and fair connections for talent from across the country."
+      }
     },
-    "titles": {
-      "welcome": "Puente Venture Network",
-      "close": "Colombia first, then the region"
+    "how": {
+      "apply": "Apply",
+      "applyBody": "10 minutes",
+      "verified": "Verified",
+      "verifiedBody": "Checks and a call",
+      "connect": "Connect",
+      "connectBody": "Filters and intros"
     },
+    "stepOf": "Step {n} of {total}",
+    "autoplay": "Autoplay",
+    "next": "Next",
+    "back": "Back",
+    "doIt": "Do it for me",
+    "tryDone": "Done! Moving on…",
+    "firmInbox": "Open a16z's inbox →",
     "skip": "Skip tour",
     "replay": "Replay tour",
     "explore": "Explore the app",
     "apply": "Apply",
-    "pause": "Pause",
-    "play": "Play",
-    "back": "Back",
-    "next": "Next",
     "progress": "Tour progress",
     "goTo": "Go to step {n}"
   },
@@ -1081,6 +1147,9 @@
     "reverifyOn": "Next re-verification due by {date}.",
     "scoresPrivate": "Vetting scores are internal and never shown.",
     "abroadTitle": "Investors abroad",
-    "abroadLede": "Colombians and funds outside the country, each with an arc to Colombia."
+    "abroadLede": "Colombians and funds outside the country, each with an arc to Colombia.",
+    "takeTour": "Take the tour",
+    "newHere": "New here? Take the tour.",
+    "newHereCta": "Start"
   }
 }

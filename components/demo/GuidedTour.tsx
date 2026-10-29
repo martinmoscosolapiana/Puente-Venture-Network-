@@ -3,18 +3,19 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { createContext, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, Suspense, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { useDemo } from "@/lib/demo";
 import { DEMO_INVESTOR_ID } from "@/lib/demo-ids";
 import { useDemoStore } from "@/lib/demo-store";
-import { EXPLORE_URL, TOUR_STEPS, type Target, type TourCtx } from "@/lib/guided-tour";
+import { AUTOPLAY_MS, EXPLORE_URL, TOUR_STEPS, type Target, type TourCtx } from "@/lib/guided-tour";
 import { useI18n } from "@/lib/i18n";
 
 /*
- * The demo tour: auto-playing, about 35 seconds, skippable at any moment. Each step opens a
- * page, moves a cursor to an element, "clicks" it, and the app reacts. Clicking anywhere in the
- * app pauses it. Lives at the root so it survives page changes.
+ * The demo tour. Step-by-step by default (Next or →), with an optional Autoplay. Each step
+ * spotlights a real element of the live app (the rest of the page is dimmed and blurred) and
+ * explains it in a card placed beside it. "Try it" steps wait for the viewer to click; Next
+ * does it for them. Lives at the root so it survives page changes.
  */
 
 interface TourValue {
@@ -31,8 +32,8 @@ export function useGuidedTour() {
   return ctx;
 }
 
-const CLICK_DELAY = 450; // cursor travel (300 ms) plus a beat before the click
 const FIND_TIMEOUT = 1000;
+const ADVANCE_AFTER_TRY = 900;
 
 export function GuidedTourProvider({ children }: { children: React.ReactNode }) {
   const [active, setActive] = useState(false);
@@ -96,149 +97,166 @@ const find = (target: Target) => {
   return null;
 };
 
+type Box = { x: number; y: number; w: number; h: number };
+
+function useViewport() {
+  const [vp, setVp] = useState({ w: 1280, h: 800 });
+  useLayoutEffect(() => {
+    const on = () => setVp({ w: window.innerWidth, h: window.innerHeight });
+    on();
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  return vp;
+}
+
 function Tour({ from, onEnd }: { from: number; onEnd: () => void }) {
   const { t } = useI18n();
   const store = useDemoStore();
   const router = useRouter();
   const pathname = usePathname();
-  const search = useSearchParams().toString();
+  const params = useSearchParams();
+  const search = params.toString();
   const reduce = !!useReducedMotion();
+  const vp = useViewport();
+  const mobile = vp.w < 640;
 
   const [step, setStep] = useState(from);
-  const [playing, setPlaying] = useState(true);
+  const [autoplay, setAutoplay] = useState(false);
   const [ready, setReady] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [target, setTarget] = useState<Target | null>(null);
-  const [clickKey, setClickKey] = useState(0);
-  const [rect, setRect] = useState<DOMRect | null>(null);
-  const elapsed = useRef(0);
-  const fired = useRef<Set<number>>(new Set());
+  const [rect, setRect] = useState<Box | null>(null);
+  const [cardH, setCardH] = useState(260);
+  const [triedOnce, setTriedOnce] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
   const s = TOUR_STEPS[step];
   const last = step === TOUR_STEPS.length - 1;
+  const total = TOUR_STEPS.length;
 
   const ctx: TourCtx = useMemo(
-    () => ({
-      go: (url) => router.push(url, { scroll: false }),
-      setRole: store.setRole,
-      setInvestor: store.setInvestor,
-      setIntro: store.setIntro,
-    }),
+    () => ({ go: (url) => router.push(url, { scroll: false }), setRole: store.setRole, setInvestor: store.setInvestor, setIntro: store.setIntro }),
     [router, store.setRole, store.setInvestor, store.setIntro],
   );
   const ctxRef = useRef(ctx);
-  ctxRef.current = ctx;
+  useEffect(() => {
+    ctxRef.current = ctx;
+  }, [ctx]);
 
   // Warm up every page the tour visits.
   useEffect(() => {
     for (const st of TOUR_STEPS) if (st.route) router.prefetch(st.route);
-    ["/app/investor/startups/telar-finanzas", "/app/investor/inbox?c=c-a16z-nomina", "/app/investor?view=map&fresh=1"].forEach((r) => router.prefetch(r));
   }, [router]);
 
-  // Enter a step: reset its clock, set the scene, open its page.
+  const goTo = useCallback((n: number) => setStep(Math.max(0, Math.min(total - 1, n))), [total]);
+
+  // Enter a step: set the scene and open its page.
   useEffect(() => {
-    elapsed.current = 0;
-    fired.current = new Set();
-    setProgress(0);
-    setTarget(null);
     setReady(false);
+    setRect(null);
+    setTriedOnce(false);
     const c = ctxRef.current;
     if (s.setup?.role) c.setRole(s.setup.role);
     if (s.setup?.investorId) c.setInvestor(s.setup.investorId);
     s.setup?.reset?.(c);
     if (s.route && !sameRoute(s.route, window.location.pathname, window.location.search.slice(1))) {
-      if (window.location.pathname === "/demo") router.replace(s.route, { scroll: false });
-      else router.push(s.route, { scroll: false });
+      if (window.location.pathname === "/demo") router.replace(s.route);
+      else router.push(s.route);
     }
-    window.scrollTo({ top: 0, behavior: "auto" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
-  // The step's clock starts once its page is showing.
   useEffect(() => {
     if (!ready && (!s.route || sameRoute(s.route, pathname, search))) setReady(true);
   }, [pathname, search, s.route, ready]);
 
-  const goTo = useCallback((n: number) => setStep(Math.max(0, Math.min(TOUR_STEPS.length - 1, n))), []);
-  const next = useCallback(() => !last && goTo(step + 1), [goTo, last, step]);
+  // "Try it": has it been done? (Only checked once the step's own page is showing.)
+  const tryDone = !!s.tryIt && ready && s.tryIt.done({ pathname, params, conversations: store.conversations });
+  useEffect(() => {
+    if (tryDone) setTriedOnce(true);
+  }, [tryDone]);
+  const waiting = !!s.tryIt && ready && !triedOnce;
+  const spotTarget: Target | undefined = s.tryIt && waiting ? s.tryIt.target : s.target;
+
+  const next = useCallback(() => {
+    if (s.tryIt && waiting) return s.tryIt.doIt(ctxRef.current); // the step moves on once it's done
+    if (!last) goTo(step + 1);
+  }, [s, waiting, last, goTo, step]);
   const back = useCallback(() => goTo(step - 1), [goTo, step]);
 
-  // If the step's key element doesn't show up within 1 s, skip the step rather than freeze.
-  // Seeing it once is enough: the step's own clicks may navigate away from it.
-  const nextRef = useRef(next);
-  nextRef.current = next;
+  // Once a "Try it" is done (by the viewer, by Next or by Autoplay), move on after a beat.
   useEffect(() => {
-    if (!ready || !s.mustFind) return;
+    if (!triedOnce || last) return;
+    const id = setTimeout(() => goTo(step + 1), ADVANCE_AFTER_TRY);
+    return () => clearTimeout(id);
+  }, [triedOnce, last, goTo, step]);
+
+  // Autoplay: do the "Try it" halfway through; otherwise move on at the end.
+  const conversationsRef = useRef(store.conversations);
+  useEffect(() => {
+    conversationsRef.current = store.conversations;
+  }, [store.conversations]);
+  useEffect(() => {
+    if (!autoplay || !ready || last) return;
+    const half = setTimeout(() => {
+      const st = { pathname: window.location.pathname, params: new URLSearchParams(window.location.search), conversations: conversationsRef.current };
+      if (s.tryIt && !s.tryIt.done(st)) s.tryIt.doIt(ctxRef.current);
+    }, AUTOPLAY_MS / 2);
+    const end = setTimeout(() => !s.tryIt && goTo(step + 1), AUTOPLAY_MS);
+    return () => {
+      clearTimeout(half);
+      clearTimeout(end);
+    };
+  }, [autoplay, ready, step, s, last, goTo]);
+
+  // A missing target skips the step instead of freezing.
+  useEffect(() => {
+    if (!ready || !s.target) return;
     const t0 = performance.now();
     const id = setInterval(() => {
-      if (find(s.mustFind!)) clearInterval(id);
+      if (find(s.target!) || (s.tryIt && find(s.tryIt.target))) clearInterval(id);
       else if (performance.now() - t0 > FIND_TIMEOUT) {
         clearInterval(id);
-        nextRef.current();
+        if (!last) goTo(step + 1);
       }
     }, 100);
     return () => clearInterval(id);
-  }, [ready, s]);
+  }, [ready, s, step, last, goTo]);
 
-  // The clock: runs beats at their time and moves on when the step is over.
+  // Follow the spotlighted element; bring it into view first.
+  const spotKey = spotTarget && ready ? JSON.stringify(spotTarget) : null;
   useEffect(() => {
-    if (!ready || !playing) return;
+    if (!spotKey) {
+      setRect(null);
+      return;
+    }
+    const target = JSON.parse(spotKey) as Target;
     let raf = 0;
-    let prev = performance.now();
-    let lastPaint = 0;
-    const tick = (now: number) => {
-      elapsed.current += now - prev;
-      prev = now;
-      const e = elapsed.current;
-      s.beats.forEach((b, i) => {
-        if (b.target && e >= b.at && !fired.current.has(i * 2)) {
-          fired.current.add(i * 2);
-          setTarget(b.target);
-        }
-        const runAt = b.click ? b.at + CLICK_DELAY : b.at;
-        if (e >= runAt && !fired.current.has(i * 2 + 1)) {
-          fired.current.add(i * 2 + 1);
-          if (b.click) setClickKey((k) => k + 1);
-          b.run?.(ctxRef.current);
-        }
-      });
-      if (s.duration && now - lastPaint > 80) {
-        lastPaint = now;
-        setProgress(Math.min(1, e / s.duration));
-      }
-      if (s.duration && e >= s.duration) {
-        next();
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [ready, playing, s, next]);
-
-  // Follow the highlighted element as the page loads, scrolls or resizes.
-  const targetKey = target ? JSON.stringify(target) : null;
-  useEffect(() => {
-    setRect(null);
-    if (!targetKey) return;
-    const target = JSON.parse(targetKey) as Target;
-    let raf = 0;
-    let scrolled = false;
+    let scrolledFor: Element | null = null;
     const tick = () => {
       const el = find(target);
       if (el) {
-        if (!scrolled) {
-          scrolled = true;
+        if (scrolledFor !== el) {
+          scrolledFor = el;
           const r = el.getBoundingClientRect();
-          if (r.top < 80 || r.bottom > window.innerHeight - 140) el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+          // Visible area: below the sticky header, and above the bottom sheet on phones.
+          const top = 76;
+          const bottom = mobile ? window.innerHeight * 0.52 : window.innerHeight - 24;
+          const delta = r.top < top ? r.top - top : r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - top) : 0;
+          if (delta !== 0) window.scrollBy({ top: delta, behavior: reduce ? "auto" : "smooth" });
         }
         const r = el.getBoundingClientRect();
-        setRect((p) => (p && Math.abs(p.x - r.x) < 1 && Math.abs(p.y - r.y) < 1 && Math.abs(p.width - r.width) < 1 && Math.abs(p.height - r.height) < 1 ? p : r));
-      } else setRect(null);
+        setRect((p) => (p && Math.abs(p.x - r.left) < 1 && Math.abs(p.y - r.top) < 1 && Math.abs(p.w - r.width) < 1 && Math.abs(p.h - r.height) < 1 ? p : { x: r.left, y: r.top, w: r.width, h: r.height }));
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [targetKey, reduce]);
+  }, [spotKey, mobile, reduce]);
+
+  // Measure the card so it can sit beside the element without covering it.
+  useLayoutEffect(() => {
+    const h = cardRef.current?.offsetHeight;
+    if (h && Math.abs(h - cardH) > 2) setCardH(h);
+  }, [step, mobile, triedOnce, rect, cardH]);
 
   const skip = useCallback(() => {
     store.setRole("investor");
@@ -247,10 +265,10 @@ function Tour({ from, onEnd }: { from: number; onEnd: () => void }) {
     onEnd();
   }, [store, router, onEnd]);
 
-  // Clicking anywhere in the app pauses the tour, so it never fights the viewer.
+  // Clicking in the app (outside the tour) stops Autoplay so it never fights the viewer.
   useEffect(() => {
     const onDown = (e: PointerEvent) => {
-      if (!(e.target as HTMLElement).closest("[data-tour-ui]")) setPlaying(false);
+      if (!(e.target as HTMLElement).closest("[data-tour-ui]")) setAutoplay(false);
     };
     document.addEventListener("pointerdown", onDown, true);
     return () => document.removeEventListener("pointerdown", onDown, true);
@@ -258,93 +276,158 @@ function Tour({ from, onEnd }: { from: number; onEnd: () => void }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const typing = (e.target as HTMLElement).closest("input, textarea, select");
-      if (e.key === "Escape") skip();
-      else if (typing) return;
-      else if (e.key === "ArrowRight") next();
+      if (e.key === "Escape") return skip();
+      if ((e.target as HTMLElement).closest("input, textarea, select")) return;
+      if (e.key === "ArrowRight") next();
       else if (e.key === "ArrowLeft") back();
-      else if (e.key === " ") {
-        e.preventDefault();
-        setPlaying((p) => !p);
-      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [next, back, skip]);
 
-  const pad = 6;
-  const cursorAt = rect ? { x: rect.left + Math.min(rect.width / 2, 70), y: rect.top + Math.min(rect.height / 2, 26) } : null;
-  const fade = { duration: reduce ? 0.2 : 0.25 };
+  // Spotlight hole, a little larger than the element and kept inside the screen.
+  const pad = 8;
+  const hole =
+    rect && !s.card
+      ? (() => {
+          const x = Math.max(4, rect.x - pad);
+          const y = Math.max(4, rect.y - pad);
+          return { x, y, w: Math.min(vp.w - 4, rect.x + rect.w + pad) - x, h: Math.min(vp.h - 4, rect.y + rect.h + pad) - y };
+        })()
+      : null;
+
+  // Card beside the element: right, below, left or above, whichever fits (narrowing to 280 px
+  // if that's what it takes); a bottom sheet on phones.
+  const place = (() => {
+    if (!hole || mobile) return null;
+    const g = 16;
+    const W = 360;
+    const MIN = 280;
+    const fitsY = (top: number) => Math.min(Math.max(g, top), vp.h - cardH - g);
+    const fitsX = (left: number, w: number) => Math.min(Math.max(g, left), vp.w - w - g);
+    const rightRoom = vp.w - g - (hole.x + hole.w + g);
+    const leftRoom = hole.x - 2 * g;
+    if (rightRoom >= W) return { x: hole.x + hole.w + g, y: fitsY(hole.y), w: W };
+    if (hole.y + hole.h + g + cardH <= vp.h - g) return { x: fitsX(hole.x, W), y: hole.y + hole.h + g, w: W };
+    if (leftRoom >= W) return { x: hole.x - g - W, y: fitsY(hole.y), w: W };
+    if (hole.y - g - cardH >= g) return { x: fitsX(hole.x, W), y: hole.y - g - cardH, w: W };
+    if (rightRoom >= MIN) return { x: hole.x + hole.w + g, y: fitsY(hole.y), w: rightRoom };
+    if (leftRoom >= MIN) return { x: g, y: fitsY(hole.y), w: leftRoom };
+    return { x: vp.w - W - g, y: vp.h - cardH - g, w: W };
+  })();
+
+  const veil = "bg-[rgba(17,20,15,0.5)] backdrop-blur-[3px]";
+  const fade = { duration: 0.25 };
+
+  const body = (
+    <>
+      <div className="flex items-center gap-2 pr-1">
+        <span className="text-xs font-semibold text-muted">{t("demoTour.stepOf", { n: step + 1, total })}</span>
+        <span className="ml-auto inline-flex items-center gap-2 text-xs text-muted">
+          <span id="autoplay-label">{t("demoTour.autoplay")}</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={autoplay}
+            aria-labelledby="autoplay-label"
+            onClick={() => setAutoplay((a) => !a)}
+            className={`relative h-5 w-9 rounded-full transition-colors ${autoplay ? "bg-green" : "bg-line"}`}
+          >
+            <span className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${autoplay ? "translate-x-4" : ""}`} />
+          </button>
+        </span>
+      </div>
+      <h2 id="tour-title" className={`mt-2 font-semibold leading-tight ${s.card ? "text-2xl sm:text-3xl" : "text-xl"}`}>{t(`demoTour.steps.${s.id}.title`)}</h2>
+      <p className="mt-2 text-sm text-muted">{t(`demoTour.steps.${s.id}.body`)}</p>
+      {s.card === "how" && (
+        <ol className="mt-5 grid grid-cols-3 gap-2 text-center">
+          {(["apply", "verified", "connect"] as const).map((k, i) => (
+            <li key={k} className="relative">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-maiz text-[#1b1a17]">
+                <svg viewBox="0 0 20 20" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  {k === "apply" && <path d="M6 3h6l3 3v11H6zM12 3v3h3M8.5 10h4M8.5 13h4" />}
+                  {k === "verified" && <path d="M10 2.5l6 2.5v4.5c0 4-2.7 6.7-6 8-3.3-1.3-6-4-6-8V5zM7 10l2.2 2.2L13.5 8" />}
+                  {k === "connect" && <path d="M7 7a3 3 0 1 0 0 .01M13 13a3 3 0 1 0 0 .01M9.2 8.8l1.6 2.4" />}
+                </svg>
+              </span>
+              <p className="mt-2 text-sm font-semibold">{t(`demoTour.how.${k}`)}</p>
+              <p className="text-xs text-muted">{t(`demoTour.how.${k}Body`)}</p>
+              {i < 2 && <span className="absolute -right-2 top-4 text-lg text-muted" aria-hidden>→</span>}
+            </li>
+          ))}
+        </ol>
+      )}
+      {s.tryIt && (
+        <p className={`mt-3 flex items-start gap-2 rounded-xl px-3 py-2 text-sm ${triedOnce ? "bg-green-soft text-green" : "bg-maiz/20"}`}>
+          <span aria-hidden>{triedOnce ? "✓" : "👆"}</span>
+          {triedOnce ? t("demoTour.tryDone") : t(`demoTour.steps.${s.id}.try`)}
+        </p>
+      )}
+      {s.link && (
+        <Link href={s.link.href} className="mt-3 inline-block text-sm font-medium text-caribe underline underline-offset-2">
+          {t(s.link.labelKey)}
+        </Link>
+      )}
+      {s.card === "close" && (
+        <div className="mt-5 flex flex-wrap gap-2">
+          <button type="button" onClick={skip} className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper">{t("demoTour.explore")}</button>
+          <Link href="/apply" onClick={onEnd} className="rounded-full bg-maiz px-5 py-2.5 text-sm font-medium text-[#1b1a17]">{t("demoTour.apply")}</Link>
+        </div>
+      )}
+      <div className="mt-4">
+        <ol className="flex gap-1" aria-label={t("demoTour.progress")}>
+          {TOUR_STEPS.map((st, i) => (
+            <li key={st.id} className="flex-1">
+              <button type="button" onClick={() => goTo(i)} aria-label={t("demoTour.goTo", { n: i + 1 })} aria-current={i === step ? "step" : undefined} className="block w-full py-1.5">
+                <span className={`block h-1.5 rounded-full transition-colors ${i <= step ? "bg-maiz" : "bg-line hover:bg-muted/40"}`} />
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <button type="button" onClick={back} disabled={step === 0} className="rounded-full border border-line px-4 py-2 text-sm disabled:opacity-30">
+            {t("demoTour.back")}
+          </button>
+          {!last && (
+            <button type="button" onClick={next} className="rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper">
+              {waiting ? t("demoTour.doIt") : t("demoTour.next")} →
+            </button>
+          )}
+        </div>
+      </div>
+    </>
+  );
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[85]" aria-live="polite">
-      {/* Spotlight */}
-      {s.card ? (
-        <motion.div key="dim" className="absolute inset-0 bg-[rgba(17,20,15,0.5)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade} />
-      ) : (
-        rect && (
+      {/* Dim and blur everything except the spotlighted element. */}
+      {hole ? (
+        <>
+          <div className={`absolute left-0 right-0 top-0 ${veil}`} style={{ height: hole.y }} />
+          <div className={`absolute bottom-0 left-0 right-0 ${veil}`} style={{ top: hole.y + hole.h }} />
+          <div className={`absolute left-0 ${veil}`} style={{ top: hole.y, height: hole.h, width: hole.x }} />
+          <div className={`absolute right-0 ${veil}`} style={{ top: hole.y, height: hole.h, left: hole.x + hole.w }} />
           <motion.div
-            key="spotlight"
-            className="absolute left-0 top-0 rounded-2xl ring-[3px] ring-maiz"
-            initial={false}
-            animate={{ x: rect.left - pad, y: rect.top - pad, opacity: 1 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.25, ease: "easeOut" }}
-            style={{ width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 9999px rgba(17, 20, 15, 0.32)" }}
-          />
-        )
-      )}
-
-      {/* Cursor */}
-      {cursorAt && !s.card && (
-        <motion.div
-          className="absolute left-0 top-0"
-          initial={false}
-          animate={{ x: cursorAt.x, y: cursorAt.y, opacity: 1 }}
-          transition={reduce ? { duration: 0 } : { duration: 0.3, ease: "easeOut" }}
-        >
-          <AnimatePresence>
-            {clickKey > 0 && (
+            key={`ring-${spotKey}`}
+            className="absolute left-0 top-0 rounded-2xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={fade}
+            style={{ transform: `translate(${hole.x}px, ${hole.y}px)`, width: hole.w, height: hole.h, boxShadow: "0 0 0 2px var(--maiz), 0 0 18px 4px rgba(242, 184, 7, 0.45)" }}
+          >
+            {!reduce && (
               <motion.span
-                key={clickKey}
-                className="absolute -left-4 -top-4 h-8 w-8 rounded-full border-2 border-maiz bg-maiz/30"
-                initial={{ scale: 0.3, opacity: 0.9 }}
-                animate={{ scale: 1.6, opacity: 0 }}
-                transition={{ duration: 0.5 }}
+                className="absolute inset-0 rounded-2xl"
+                style={{ boxShadow: "0 0 0 2px var(--maiz)" }}
+                animate={{ opacity: [0.7, 0.15, 0.7] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
               />
             )}
-          </AnimatePresence>
-          <svg width="22" height="22" viewBox="0 0 24 24" className="-translate-x-[3px] -translate-y-[2px] drop-shadow-md" aria-hidden>
-            <path d="M4 2.5l15 9.2-6.6 1.4 3.8 7.2-2.7 1.4-3.8-7.2L4.6 19z" fill="#1b1a17" stroke="#fbf8f1" strokeWidth="1.5" strokeLinejoin="round" />
-          </svg>
-        </motion.div>
-      )}
-
-      {/* Welcome and closing cards */}
-      <AnimatePresence>
-        {s.card && (
-          <motion.div
-            key={s.id}
-            data-tour-ui
-            role="dialog"
-            aria-labelledby="tour-card-title"
-            initial={{ opacity: 0, scale: reduce ? 1 : 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={fade}
-            className="pointer-events-auto absolute left-1/2 top-1/2 w-[min(30rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-line bg-surface p-6 text-center shadow-2xl"
-          >
-            <Logo className="mx-auto h-10 w-10 text-green" />
-            <h2 id="tour-card-title" className="mt-3 text-2xl font-semibold">{t(`demoTour.titles.${s.id}`)}</h2>
-            <p className="mt-2 text-muted">{t(`demoTour.captions.${s.id}`)}</p>
-            {last && (
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
-                <button type="button" onClick={skip} className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper">{t("demoTour.explore")}</button>
-                <Link href="/apply" onClick={onEnd} className="rounded-full bg-maiz px-5 py-2.5 text-sm font-medium text-[#1b1a17]">{t("demoTour.apply")}</Link>
-              </div>
-            )}
           </motion.div>
-        )}
-      </AnimatePresence>
+        </>
+      ) : (
+        <motion.div key="veil" className={`absolute inset-0 ${veil}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade} />
+      )}
 
       {/* Skip, always top-right */}
       <button
@@ -356,64 +439,57 @@ function Tour({ from, onEnd }: { from: number; onEnd: () => void }) {
         {t("demoTour.skip")} <span className="hidden opacity-60 sm:inline">· Esc</span>
       </button>
 
-      {/* Caption and controls */}
-      <div
-        data-tour-ui
-        className="pointer-events-auto absolute inset-x-3 bottom-3 rounded-2xl border border-line bg-surface/95 p-3 shadow-2xl backdrop-blur sm:inset-x-auto sm:left-1/2 sm:w-[min(42rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:p-4"
-      >
-        {!s.card && (
-          <AnimatePresence mode="wait">
-            <motion.p key={s.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="font-serif text-base leading-snug sm:text-lg">
-              {t(`demoTour.captions.${s.id}`)}
-            </motion.p>
-          </AnimatePresence>
+      {/* Explanation card */}
+      <AnimatePresence mode="wait">
+        {!hole ? (
+          <motion.div
+            key={`card-${s.id}`}
+            ref={cardRef}
+            data-tour-ui
+            role="dialog"
+            aria-labelledby="tour-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={fade}
+            className="pointer-events-auto absolute left-1/2 top-1/2 max-h-[calc(100dvh-5rem)] w-[min(32rem,calc(100vw-1.5rem))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-2xl"
+          >
+            {s.card && <Logo className="mb-2 h-9 w-9 text-green" />}
+            {body}
+          </motion.div>
+        ) : mobile ? (
+          <motion.div
+            key={`sheet-${s.id}`}
+            ref={cardRef}
+            data-tour-ui
+            role="dialog"
+            aria-labelledby="tour-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={fade}
+            className="pointer-events-auto absolute inset-x-2 bottom-2 max-h-[46dvh] overflow-y-auto rounded-3xl border border-line bg-surface p-4 shadow-2xl"
+          >
+            {body}
+          </motion.div>
+        ) : (
+          <motion.div
+            key={`tip-${s.id}`}
+            ref={cardRef}
+            data-tour-ui
+            role="dialog"
+            aria-labelledby="tour-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={fade}
+            className="pointer-events-auto absolute left-0 top-0 rounded-3xl border border-line bg-surface p-5 shadow-2xl"
+            style={{ transform: `translate(${place!.x}px, ${place!.y}px)`, width: place!.w }}
+          >
+            {body}
+          </motion.div>
         )}
-        <div className={`flex items-center gap-2 ${s.card ? "" : "mt-2.5"}`}>
-          <ol className="flex flex-1 items-center gap-1" aria-label={t("demoTour.progress")}>
-            {TOUR_STEPS.map((st, i) => (
-              <li key={st.id} className="flex-1">
-                <button
-                  type="button"
-                  onClick={() => goTo(i)}
-                  aria-label={t("demoTour.goTo", { n: i + 1 })}
-                  aria-current={i === step ? "step" : undefined}
-                  className="group block w-full py-2"
-                >
-                  <span className="block h-1.5 overflow-hidden rounded-full bg-line transition-colors group-hover:bg-muted/40">
-                    <span
-                      className="block h-full origin-left rounded-full bg-maiz"
-                      style={{ transform: `scaleX(${i < step ? 1 : i > step ? 0 : st.duration ? progress : 1})` }}
-                    />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <span className="w-9 text-center text-xs tabular-nums text-muted">{step + 1}/{TOUR_STEPS.length}</span>
-          <div className="flex items-center gap-0.5">
-            <IconButton label={t("demoTour.back")} onClick={back} disabled={step === 0} d="M12 5l-5 5 5 5" />
-            <IconButton label={playing ? t("demoTour.pause") : t("demoTour.play")} onClick={() => setPlaying((p) => !p)} d={playing ? "M7 5v10M13 5v10" : "M7 5l8 5-8 5z"} strong />
-            <IconButton label={t("demoTour.next")} onClick={next} disabled={last} d="M8 5l5 5-5 5" />
-          </div>
-        </div>
-      </div>
+      </AnimatePresence>
     </div>
-  );
-}
-
-function IconButton({ label, onClick, d, disabled, strong }: { label: string; onClick: () => void; d: string; disabled?: boolean; strong?: boolean }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      title={label}
-      className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors disabled:opacity-30 ${strong ? "bg-ink text-paper" : "hover:bg-paper"}`}
-    >
-      <svg viewBox="0 0 20 20" className="h-4 w-4" fill={strong && d.includes("z") ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden>
-        <path d={d} />
-      </svg>
-    </button>
   );
 }

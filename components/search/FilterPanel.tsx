@@ -106,6 +106,7 @@ export function FilterPanel<T>({
                 <button
                   key={o.value}
                   type="button"
+                  data-demo={`filter-${spec.key}-${o.value}`}
                   aria-pressed={on}
                   onClick={() => update({ [spec.key]: (on ? sel.filter((x) => x !== o.value) : [...sel, o.value]).join(",") })}
                   className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${on ? "border-green bg-green-soft text-green" : "border-line hover:border-ink/30"}`}

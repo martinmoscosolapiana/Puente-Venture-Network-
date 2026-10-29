@@ -106,7 +106,7 @@ export default function MapView({ layers, filters = DEFAULT_FILTERS, selected, o
     const map = mapRef.current;
     if (!map || !loaded) return;
     const v = VIEWS[focus];
-    map.flyTo({ center: [v.longitude, v.latitude], zoom: v.zoom, duration: reduce ? 0 : 2200, essential: true });
+    map.jumpTo({ center: [v.longitude, v.latitude], zoom: v.zoom });
   }, [focus, loaded, reduce]);
 
   const { pub, allPublic } = useDirectory();

@@ -1,18 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { HeroMap } from "@/components/HeroMap";
 import { Topography } from "@/components/Topography";
 import { Disclaimer } from "@/components/Trust";
 import { PARTNERS } from "@/content/partners";
 import { PROBLEM_STATS } from "@/content/stats";
-import { COLOMBIA_PATH, OUTLINE_VIEWBOX, project } from "@/lib/colombia-outline";
 import { SHOW_PARTNERS } from "@/lib/config";
-import { CITY_POINTS, memberCity } from "@/lib/data";
-import { useDirectory } from "@/lib/directory";
 import { useI18n } from "@/lib/i18n";
 
 const Section = ({ id, children, className = "" }: { id?: string; children: React.ReactNode; className?: string }) => (
@@ -182,52 +179,6 @@ export function TrustSection() {
             </li>
           ))}
         </ol>
-      </div>
-    </Section>
-  );
-}
-
-/** Anonymised: one glowing dot per city, sized by how many members are there. No names. */
-export function MapPreview() {
-  const { t } = useI18n();
-  const reduce = useReducedMotion();
-  const { allPublic } = useDirectory();
-  const dots = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const m of allPublic) {
-      const c = memberCity(m);
-      if (CITY_POINTS[c]) counts.set(c, (counts.get(c) ?? 0) + 1);
-    }
-    return [...counts.entries()].map(([city, n]) => ({ city, n, xy: project(...CITY_POINTS[city]) }));
-  }, [allPublic]);
-
-  return (
-    <Section id="mapa" className="overflow-hidden bg-[#11140f] text-[#ece6da]">
-      <div className="grid items-center gap-10 md:grid-cols-[1fr_1fr]">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-maiz">{t("site.map.eyebrow")}</p>
-          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{t("site.map.title")}</h2>
-          <p className="mt-4 text-[#a39d90]">{t("site.map.body")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/apply" className="rounded-full bg-maiz px-5 py-2.5 font-medium text-[#1b1a17]">{t("site.map.cta")}</Link>
-            <Link href="/demo" className="rounded-full border border-[#ece6da]/30 px-5 py-2.5 font-medium">{t("nav.viewApp")}</Link>
-          </div>
-        </div>
-        <svg viewBox={OUTLINE_VIEWBOX} className="mx-auto w-full max-w-[360px]" role="img" aria-label={t("site.map.aria")}>
-          <path d={COLOMBIA_PATH} fill="#191d16" stroke="#74ad8e" strokeOpacity="0.5" strokeWidth="1.5" />
-          {dots.map((d, i) => {
-            const r = 6 + Math.sqrt(d.n) * 4;
-            return (
-              <g key={d.city}>
-                {!reduce && (
-                  <motion.circle cx={d.xy[0]} cy={d.xy[1]} r={r} fill="#f2c230" initial={{ opacity: 0.5, scale: 1 }} animate={{ opacity: [0.45, 0], scale: [1, 2.6] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.35 }} style={{ transformOrigin: `${d.xy[0]}px ${d.xy[1]}px` }} />
-                )}
-                <circle cx={d.xy[0]} cy={d.xy[1]} r={r * 1.8} fill="#f2c230" opacity="0.15" />
-                <circle cx={d.xy[0]} cy={d.xy[1]} r={r * 0.55} fill="#f2c230" />
-              </g>
-            );
-          })}
-        </svg>
       </div>
     </Section>
   );

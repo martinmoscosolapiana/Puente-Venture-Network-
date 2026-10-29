@@ -10,7 +10,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   if (pathname === "/tour") return <>{children}</>;
   // The App view draws its own header (role switcher, app navigation).
-  if (pathname.startsWith("/app")) {
+  // Match /app and /app/… only: a bare prefix check would also catch /apply.
+  if (pathname === "/app" || pathname.startsWith("/app/")) {
     return (
       <>
         <DemoBanner />

@@ -42,7 +42,7 @@ Until those files exist, the site reads the fictional samples in `data/samples/`
 
 | Experience | Routes | Notes |
 |---|---|---|
-| **Website** (public) | `/`, `/apply`, `/privacidad`, `/map` (anonymised), `/events`, `/impact`, `/about` | Sales-led landing page. No private information. |
+| **Website** (public) | `/`, `/apply`, `/privacidad`, `/map`, `/events`, `/impact`, `/about` | Sales-led landing page. Straight after the hero: the founding-cohort line ("Applications open for the founding cohort: 50 startups, verified by call."), a **Mostrar la red / Show the network** switch, and the same interactive map as the app, built from **sample data** and labelled as such. It shows startup pins by sector, investors, diaspora angels and mentors, and *verified* public deals (real companies, sourced; none until checked). Clicking a member shows name, sector, city and stage, with contact details and "Request intro" blurred behind a lock ("Join Puente to see contact details and request introductions", with Apply and Try the demo account). The map engine loads only when the section scrolls into view. The a16z demo profile never appears on the website. |
 | **App view** | `/app/investor` (Discover: map and feed), `/app/investor/startups/[id]`, `/app/investor/inbox`, `/app/investor/pipeline`, `/app/startup` (profile preview and edit), `/app/startup/investors`, `/app/startup/investors/[id]`, `/app/startup/inbox`, `/app/startup/status` | Role switcher (Investor ⇄ Startup) in the app header. The address decides the role. Without demo mode, `/app` shows a "members only" page. |
 | **Demo mode** | `/demo` | Turns demo mode on, resets it and starts the guided tour. |
 | Admin | `/admin`, `/admin/review/[id]` | Needs `PUENTE_ADMIN_PASSWORD` (below). |
@@ -50,20 +50,27 @@ Until those files exist, the site reads the fictional samples in `data/samples/`
 
 ## Demo mode
 
-- **Start it:** click **Ver la app / View the app** in the website header, or open `/demo`. The tour starts by itself.
-- **The banner** says "Demo – all companies and people shown are fictional sample data" and has three buttons: **Reiniciar demo / Reset demo** (restores every inbox, intro, pipeline and profile edit), **Tour** (restarts the guided tour) and **Salir / Exit**.
-- **No backend.** Demo state lives in memory in the browser (`lib/demo-store.tsx`). Nothing is saved, so a page reload also starts fresh, except that the demo itself stays on for the browser tab.
-- **The tour** (`lib/guided-tour.ts`, `components/demo/GuidedTour.tsx`) plays by itself: 7 steps, about 35 seconds. Each step does something in the live app while an animated cursor moves and "clicks":
-  1. Welcome
-  2. Switch to the Investor view, with the map zooming in to Colombia
-  3. Apply the filters "Seed · Fintech · Raising now · Medellín"
-  4. Open a startup's profile
-  5. Accept an intro request in the inbox
-  6. The a16z demo profile: its card, its inbox and its arc from the US
-  7. The closing card, with **Explore the app** and **Apply**
-- **Controls:** **Skip tour** (top right) or **Esc** drops you into the Investor view. Use **Pause/Play** or **Space**, **Back/Next** or the **arrow keys**, and the progress dots to jump to any step. Clicking anywhere in the app pauses the tour. Afterwards, a **Replay tour** button stays in the corner.
-- **Resilient:** if a step's key element hasn't appeared within 1 second of its page loading, that step is skipped instead of freezing. With `prefers-reduced-motion`, the cursor and spotlight jump and fade instead of moving.
-- Captions (12 words or fewer) are under `demoTour.captions` in `locales/*.json`. Step timings and actions are in `lib/guided-tour.ts`.
+- **Start it:** click the yellow **▶ Probar la demo / Try the demo** button in the website header, open `/demo`, or pick "Take the 2-minute tour" in the website map's prompt. Inside the app, the yellow **▶ Ver el tour / Take the tour** button restarts it, and a small "New here? Take the tour" card appears until it's dismissed (remembered in the browser).
+- **The banner** says "Demo – all companies and people shown are fictional sample data" and has three buttons: **Reiniciar demo / Reset demo** (restores every inbox, intro, pipeline and profile edit), **Tour** and **Salir / Exit**.
+- **No backend.** Demo state lives in memory in the browser (`lib/demo-store.tsx`). Nothing is saved.
+- **The tour** (`lib/guided-tour.ts`, `components/demo/GuidedTour.tsx`): 12 steps on the live app, about 2–3 minutes at a reading pace.
+  1. Who we are
+  2. How it works
+  3. The two sides (role switcher)
+  4. The map
+  5. Filters
+  6. Startup cards
+  7. Startup profile
+  8. Inbox
+  9. Pipeline
+  10. The founder's side
+  11. Your firm on the map (the a16z demo profile)
+  12. Close, with "Explore the app" and "Apply"
+- **How each step looks:** the rest of the page is dimmed and blurred, and the highlighted element has a softly pulsing outline. An explanation card sits beside it, never on top of it (a bottom sheet on phones). Nothing sweeps across the screen: the outline and card fade in where they're needed. The map doesn't zoom, and the page only scrolls when the next element is off screen (smoothly, and only as far as needed).
+- **Moving through it:** **Next** or **→** moves on; **Back** or **←** goes back; the progress bar shows "Step 4 of 12" and its segments jump to any step. **Autoplay** (7 seconds a step) is optional. **Skip tour** (top right) or **Esc** drops you into the Investor view, and **Replay tour** stays in the corner.
+- **"Try it" steps (3, 5, 6, 8)** ask the viewer to click the real button and wait for them: the role switcher, the "Medellín" filter (on a phone, open "Filtros" first), the startup card, and "Accept". **Next** ("Do it for me") or Autoplay does it for them.
+- **Resilient:** a step whose element hasn't appeared within 1 second is skipped. With `prefers-reduced-motion`, nothing moves or pulses.
+- **Editing it:** the text is under `demoTour.steps` in `locales/*.json`; the order, targets and "Try it" actions are in `lib/guided-tour.ts`.
 - **The a16z profile** (`data/samples/demo-a16z.json`) is tagged "Demo profile – not a member". It uses only public facts: the name, Menlo Park, CA, and an early-to-growth description. It has no logo (a text badge instead), no cheque size, no portfolio, no partners and no "Verified" badge. It appears only in demo mode. Delete the file and its two references in `lib/sample-data.ts` to remove it.
 
 ## Sample data, and how to swap it for real data
@@ -88,13 +95,14 @@ Logos are generated, not stored: `components/brand/Brand.tsx` draws each startup
 
 ## Before showing it live: 1-minute checklist
 
-1. Run `npm run build && npm run start` and use **http://localhost:3000**. The production build is faster and smoother than `npm run dev`, which compiles each page on its first visit. Or use the deployed link.
-2. Open **/demo** once and let it play through. This loads the map tiles and every page.
-3. Pick the language (**EN** / **ES** in the header) and the light or dark theme now. Both are remembered.
-4. Press **Reiniciar demo** in the yellow banner, then open **/demo** again: the tour starts within a second.
-5. Phone: check one run at phone width (Chrome DevTools → device toolbar, 390 px), or on your phone on the same Wi-Fi at `http://<your-computer's-IP>:3000/demo`.
-6. Know the controls: **Space** pauses, **← / →** step, **Esc** skips to the app, and **Replay tour** is in the bottom-right corner.
-7. Say that every company and person shown is fictional sample data, and that the a16z profile is a demo profile, not a member.
+1. Run `npm run build && npm run start` and use **http://localhost:3000**. It's smoother than `npm run dev`. Or use the deployed link.
+2. Open the home page and scroll to the map once, then open `/demo` and click through it once. This loads the map tiles and every page.
+3. Pick the language (**EN / ES**) and the light or dark theme. Both are remembered.
+4. Press **Reiniciar demo** in the yellow banner. Start from the home page and click **▶ Probar la demo / Try the demo**.
+5. Decide how you'll drive it: **Next** / **→** at your own pace (recommended when you're talking), or switch on **Autoplay** in the tour card. At the "Try it" steps, let them click the real button, or press **Do it for me**.
+6. Phone: check one run at 390 px (Chrome DevTools device toolbar), or on your phone on the same Wi-Fi at `http://<your-computer's-IP>:3000`.
+7. Know your exits: **Esc** or **Skip tour** goes to the app; **Replay tour** is in the corner.
+8. Say that every company and person shown is fictional sample data, and that the a16z profile is a demo profile, not a member.
 
 ## Member types and field visibility
 

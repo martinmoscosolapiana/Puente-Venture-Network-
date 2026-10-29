@@ -58,7 +58,7 @@ function Discover() {
         <FilterPanel specs={specs} state={state} update={update} reset={reset} className={`${panelOpen ? "block" : "hidden"} lg:block lg:self-start`} />
         <div>
           {view === "map" ? (
-            <div className="grid gap-4 xl:grid-cols-[1fr_19rem]">
+            <div className="grid gap-4 xl:grid-cols-[1fr_19rem]" data-demo="map-area">
               <DiscoverMap startups={results} />
               <InvestorsAbroad investors={investors} highlight={store.investorId} />
             </div>

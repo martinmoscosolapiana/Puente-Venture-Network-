@@ -1,11 +1,12 @@
+import type { Conversation } from "./sample-data";
 import { DEMO_INVESTOR_ID } from "./demo-ids";
 import type { Role } from "./demo-store";
 
 /*
- * The demo tour, as data: 7 short steps that each *do* something in the live app.
- * A step's clock starts once its page is showing. Each beat moves the cursor to an element
- * (data-demo="…"), optionally "clicks" it, and runs an action. Captions are under
- * demoTour.captions in the locale files (12 words or fewer).
+ * The demo tour, as data: 12 steps, moved on with Next by default (Autoplay optional).
+ * Each step opens a page, spotlights one element (data-demo="…") and explains it. "Try it"
+ * steps wait for the viewer to do the action themselves; Next (or Autoplay) does it for them.
+ * Copy is under demoTour.steps.<id> in the locale files.
  */
 
 export interface TourCtx {
@@ -15,102 +16,103 @@ export interface TourCtx {
   setIntro: (conversationId: string, status: "pending" | "accepted") => void;
 }
 
-/** One element (data-demo="…"), or alternatives tried in order (e.g. a panel that is collapsed on phones). */
-export type Target = string | string[];
-
-export interface Beat {
-  /** ms after the step's page is ready */
-  at: number;
-  target?: Target;
-  /** Show a click ripple on arrival; the action runs on the click. */
-  click?: boolean;
-  run?: (c: TourCtx) => void;
+/** What a "Try it" step can check to know the viewer has done it. */
+export interface TourState {
+  pathname: string;
+  params: URLSearchParams;
+  conversations: Conversation[];
 }
+
+/** One element, or alternatives tried in order (e.g. a filter that sits in a collapsed panel on phones). */
+export type Target = string | string[];
 
 export interface TourStep {
   id: string;
-  /** ms; null = the last step, which waits for the viewer */
-  duration: number | null;
-  /** Page to open when the step starts (null: stay where we are). */
+  /** Page to open when the step starts (null: stay). */
   route: string | null;
   setup?: { role?: Role; investorId?: string; reset?: (c: TourCtx) => void };
-  /** If this element isn't seen within 1 s of the page being ready, the step is skipped. */
-  mustFind?: Target;
-  beats: Beat[];
-  /** Centred card instead of a spotlight. */
-  card?: boolean;
+  /** Element to spotlight. None: a full-screen card. */
+  target?: Target;
+  /** Full-screen card layout ("how" shows the three-step diagram). */
+  card?: "intro" | "how" | "close";
+  tryIt?: {
+    /** The element the viewer should click (spotlighted while waiting). */
+    target: Target;
+    done: (s: TourState) => boolean;
+    /** What Next / Autoplay does instead of the viewer. */
+    doIt: (c: TourCtx) => void;
+  };
+  /** Optional link inside the card. */
+  link?: { href: string; labelKey: string };
 }
 
-const FILTERED = "/app/investor?view=feed&stage=seed&sector=fintech&raising=yes&city=Medell%C3%ADn";
+export const FILTERED = "/app/investor?view=feed&stage=seed&sector=fintech&raising=yes&city=Medell%C3%ADn";
+const PRE_FILTERED = "/app/investor?view=feed&stage=seed&sector=fintech&raising=yes&fresh=1";
+const ladera = { role: "investor" as const, investorId: DEMO_INVESTOR_ID };
 
 export const TOUR_STEPS: TourStep[] = [
-  { id: "welcome", duration: 3000, route: "/", card: true, beats: [] },
+  { id: "intro", route: "/", card: "intro" },
+  { id: "how", route: "/", card: "how" },
   {
-    id: "investorMap",
-    duration: 6000,
+    id: "roles",
     route: "/app/startup/investors",
     setup: { role: "startup", investorId: DEMO_INVESTOR_ID },
-    mustFind: "role-investor",
-    beats: [
-      { at: 300, target: "role-investor", click: true, run: (c) => (c.setRole("investor"), c.go("/app/investor?view=map&fresh=1")) },
-      { at: 1600, target: "discover-map" },
-    ],
+    target: "role-switcher",
+    tryIt: {
+      target: "role-investor",
+      done: (s) => s.pathname.startsWith("/app/investor"),
+      doIt: (c) => (c.setRole("investor"), c.go("/app/investor?view=feed&fresh=1")),
+    },
   },
+  { id: "map", route: "/app/investor?view=map&fresh=1", setup: ladera, target: "map-area" },
   {
     id: "filters",
-    duration: 6000,
-    route: "/app/investor?view=feed&fresh=1",
-    setup: { role: "investor", investorId: DEMO_INVESTOR_ID },
-    mustFind: "feed-results",
-    beats: [
-      { at: 300, target: ["filter-sector", "filters-toggle"] },
-      { at: 1300, target: ["filter-sector", "filters-toggle"], click: true, run: (c) => c.go(FILTERED) },
-      { at: 3000, target: "feed-results" },
-    ],
+    route: PRE_FILTERED,
+    setup: ladera,
+    target: ["filter-city", "filters-toggle"],
+    tryIt: {
+      target: ["filter-city-Medellín", "filters-toggle"],
+      done: (s) => s.params.get("city") === "Medellín",
+      doIt: (c) => c.go(FILTERED),
+    },
   },
   {
-    id: "profile",
-    duration: 6000,
+    id: "cards",
     route: FILTERED,
-    setup: { role: "investor", investorId: DEMO_INVESTOR_ID },
-    mustFind: "card-telar-finanzas",
-    beats: [
-      { at: 300, target: "card-telar-finanzas", click: true, run: (c) => c.go("/app/investor/startups/telar-finanzas") },
-      { at: 2200, target: "profile-metrics" },
-      { at: 4200, target: "profile-round" },
-    ],
+    setup: ladera,
+    target: "card-telar-finanzas",
+    tryIt: {
+      target: "card-telar-finanzas",
+      done: (s) => s.pathname === "/app/investor/startups/telar-finanzas",
+      doIt: (c) => c.go("/app/investor/startups/telar-finanzas"),
+    },
   },
+  { id: "profile", route: "/app/investor/startups/telar-finanzas", setup: ladera, target: "profile-overview" },
   {
     id: "inbox",
-    duration: 6000,
     route: "/app/investor/inbox?c=c-ladera-telar",
-    setup: { role: "investor", investorId: DEMO_INVESTOR_ID, reset: (c) => c.setIntro("c-ladera-telar", "pending") },
-    mustFind: "intro-actions",
-    beats: [
-      { at: 300, target: "inbox-list" },
-      { at: 1500, target: "intro-accept", click: true, run: (c) => c.setIntro("c-ladera-telar", "accepted") },
-      { at: 3200, target: "intro-actions" },
-    ],
+    setup: { ...ladera, reset: (c) => c.setIntro("c-ladera-telar", "pending") },
+    target: "intro-actions",
+    tryIt: {
+      target: "intro-accept",
+      done: (s) => s.conversations.find((x) => x.id === "c-ladera-telar")?.intro?.status === "accepted",
+      doIt: (c) => c.setIntro("c-ladera-telar", "accepted"),
+    },
   },
+  { id: "pipeline", route: "/app/investor/pipeline", setup: ladera, target: "pipeline" },
+  { id: "startup", route: "/app/startup/investors", setup: { role: "startup" }, target: "investor-list" },
   {
     id: "firm",
-    duration: 6000,
-    route: "/app/startup/investors/a16z",
-    setup: { role: "startup", investorId: DEMO_INVESTOR_ID },
-    mustFind: "profile-header",
-    beats: [
-      { at: 200, target: "profile-header" },
-      { at: 1900, run: (c) => (c.setRole("investor"), c.setInvestor("a16z"), c.go("/app/investor/inbox?c=c-a16z-nomina")) },
-      { at: 2200, target: "inbox-list" },
-      { at: 3900, run: (c) => c.go("/app/investor?view=map&fresh=1") },
-      { at: 4200, target: "abroad" },
-    ],
+    route: "/app/investor?view=map&fresh=1",
+    setup: { role: "investor", investorId: "a16z" },
+    target: "abroad",
+    link: { href: "/app/investor/inbox?c=c-a16z-nomina", labelKey: "demoTour.firmInbox" },
   },
-  { id: "close", duration: null, route: null, card: true, beats: [] },
+  { id: "close", route: null, card: "close" },
 ];
 
 /** Where "Skip" and "Explore the app" land: the Investor view, free to explore. */
 export const EXPLORE_URL = "/app/investor?view=feed&fresh=1";
 
-/** Total running time of the timed steps (the last step waits for the viewer). */
-export const TOUR_LENGTH_MS = TOUR_STEPS.reduce((n, s) => n + (s.duration ?? 0), 0);
+/** Time per step in Autoplay. */
+export const AUTOPLAY_MS = 7000;
