@@ -1,0 +1,572 @@
+{
+  "_note": "Fictional sample investors and mentors for the demo. Names were checked by web search on 2026-10-28/29 and did not match an existing Colombian company, fund or programme. Contact details are deliberately fake.",
+  "investors": [
+    {
+      "id": "ladera-ventures",
+      "type": "investor",
+      "sample": true,
+      "name": "Ladera Ventures",
+      "organisation": "Ladera Ventures",
+      "website": "https://ladera.example.com",
+      "kind": "vc_fund",
+      "invests": true,
+      "mentors": false,
+      "diaspora": false,
+      "city": "Bogotá",
+      "country": "Colombia",
+      "homeCity": null,
+      "region": "bogota",
+      "lat": 4.6675,
+      "lng": -74.0525,
+      "thesis": {
+        "en": "Pre-seed and seed B2B software, fintech and logistics, mostly in Bogotá and Medellín.",
+        "es": "Software B2B, fintech y logística en pre-semilla y semilla, sobre todo en Bogotá y Medellín."
+      },
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "fintech",
+        "logistics",
+        "climate",
+        "saas"
+      ],
+      "focusMarkets": [
+        "colombia",
+        "latam"
+      ],
+      "mentoringAreas": [],
+      "languages": [
+        "es",
+        "en"
+      ],
+      "verifiedAt": "2026-06-05",
+      "closed": false,
+      "members": {
+        "cheque": {
+          "min": 100000,
+          "max": 400000,
+          "currency": "USD"
+        },
+        "leadFollow": "lead",
+        "currentlyInvesting": true,
+        "investmentsCount": 14,
+        "examples": [
+          {
+            "name": "Cuadra Fiscal",
+            "sector": "fintech",
+            "stage": "seed",
+            "region": "bogota"
+          },
+          {
+            "name": "Bodega Norte",
+            "sector": "logistics",
+            "stage": "seed",
+            "region": "bogota"
+          },
+          {
+            "name": "Ruta Ladrillo",
+            "sector": "logistics",
+            "stage": "pre-seed",
+            "region": "antioquia"
+          }
+        ],
+        "hoursPerMonth": null,
+        "availability": null,
+        "helpBeyondMoney": {
+          "en": "Hiring support and introductions to corporate buyers.",
+          "es": "Apoyo en contratación y presentaciones con compradores corporativos."
+        }
+      },
+      "contact": {
+        "email": "deals@ladera.example.com",
+        "linkedin": "linkedin.com/company/example-ladera"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-05-20",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "corriente-ventures",
+      "type": "investor",
+      "sample": true,
+      "name": "Corriente Ventures",
+      "organisation": "Corriente Ventures",
+      "website": "https://corriente.example.com",
+      "kind": "vc_fund",
+      "invests": true,
+      "mentors": false,
+      "diaspora": false,
+      "city": "Ciudad de México",
+      "country": "México",
+      "homeCity": null,
+      "region": "abroad",
+      "lat": 19.4326,
+      "lng": -99.1332,
+      "thesis": {
+        "en": "Regional seed and Series A fund for B2B fintech and software in the Andean region and Mexico.",
+        "es": "Fondo regional de semilla y Serie A para fintech B2B y software en la región andina y México."
+      },
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "fintech",
+        "saas",
+        "industrial_ai"
+      ],
+      "focusMarkets": [
+        "latam",
+        "colombia"
+      ],
+      "mentoringAreas": [],
+      "languages": [
+        "es",
+        "en"
+      ],
+      "verifiedAt": "2026-05-28",
+      "closed": false,
+      "members": {
+        "cheque": {
+          "min": 500000,
+          "max": 2000000,
+          "currency": "USD"
+        },
+        "leadFollow": "lead",
+        "currentlyInvesting": true,
+        "investmentsCount": 22,
+        "examples": [
+          {
+            "name": "Recaudo Norte",
+            "sector": "fintech",
+            "stage": "series-a",
+            "region": "bogota"
+          },
+          {
+            "name": "Planta Clara",
+            "sector": "industrial_ai",
+            "stage": "seed",
+            "region": "antioquia"
+          }
+        ],
+        "hoursPerMonth": null,
+        "availability": null,
+        "helpBeyondMoney": {
+          "en": "Expansion to Mexico and introductions to US co-investors.",
+          "es": "Expansión a México y presentaciones con coinversionistas en EE. UU."
+        }
+      },
+      "contact": {
+        "email": "deals@corriente.example.com"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-05-10",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "sabanero-ventures",
+      "type": "investor",
+      "sample": true,
+      "name": "Sabanero Ventures",
+      "organisation": "Grupo Sabanero (fictional)",
+      "website": "https://sabanero.example.com",
+      "kind": "corporate_vc",
+      "invests": true,
+      "mentors": false,
+      "diaspora": false,
+      "city": "Barranquilla",
+      "country": "Colombia",
+      "homeCity": null,
+      "region": "caribbean",
+      "lat": 10.9965,
+      "lng": -74.8025,
+      "thesis": {
+        "en": "Venture arm of a (fictional) Caribbean agro-industrial group. Backs agritech, logistics and climate at seed.",
+        "es": "Brazo de inversión de un grupo agroindustrial caribeño (ficticio). Invierte en agritech, logística y clima en semilla."
+      },
+      "stages": [
+        "seed"
+      ],
+      "sectors": [
+        "agritech",
+        "logistics",
+        "climate"
+      ],
+      "focusMarkets": [
+        "colombia"
+      ],
+      "mentoringAreas": [],
+      "languages": [
+        "es",
+        "en"
+      ],
+      "verifiedAt": "2026-07-09",
+      "closed": false,
+      "members": {
+        "cheque": {
+          "min": 150000,
+          "max": 500000,
+          "currency": "USD"
+        },
+        "leadFollow": "both",
+        "currentlyInvesting": true,
+        "investmentsCount": 6,
+        "examples": [
+          {
+            "name": "Semilla Salina",
+            "sector": "agritech",
+            "stage": "seed",
+            "region": "caribbean"
+          },
+          {
+            "name": "Corral Digital",
+            "sector": "agritech",
+            "stage": "seed",
+            "region": "caribbean"
+          },
+          {
+            "name": "Agua de Ciénaga",
+            "sector": "agritech",
+            "stage": "seed",
+            "region": "caribbean"
+          }
+        ],
+        "hoursPerMonth": null,
+        "availability": null,
+        "helpBeyondMoney": {
+          "en": "Pilots with the group's farms and port operations.",
+          "es": "Pilotos con las fincas y la operación portuaria del grupo."
+        }
+      },
+      "contact": {
+        "email": "ventures@sabanero.example.com"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-06-20",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "sindicato-cafetal",
+      "type": "investor",
+      "sample": true,
+      "name": "Sindicato Cafetal",
+      "organisation": "Sindicato Cafetal",
+      "website": "https://cafetal.example.com",
+      "kind": "angel_network",
+      "invests": true,
+      "mentors": true,
+      "diaspora": false,
+      "city": "Pereira",
+      "country": "Colombia",
+      "homeCity": null,
+      "region": "coffee",
+      "lat": 4.8085,
+      "lng": -75.6905,
+      "thesis": {
+        "en": "Thirty angels from the coffee region backing agritech, climate and health founders outside the big cities.",
+        "es": "Treinta ángeles del Eje Cafetero que apoyan a fundadores de agritech, clima y salud fuera de las grandes ciudades."
+      },
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "agritech",
+        "climate",
+        "health"
+      ],
+      "focusMarkets": [
+        "colombia"
+      ],
+      "mentoringAreas": [
+        "agribusiness",
+        "sales"
+      ],
+      "languages": [
+        "es"
+      ],
+      "verifiedAt": "2026-04-18",
+      "closed": false,
+      "members": {
+        "cheque": {
+          "min": 100000000,
+          "max": 600000000,
+          "currency": "COP"
+        },
+        "leadFollow": "both",
+        "currentlyInvesting": true,
+        "investmentsCount": 9,
+        "examples": [
+          {
+            "name": "Grano Medido",
+            "sector": "agritech",
+            "stage": "pre-seed",
+            "region": "coffee"
+          },
+          {
+            "name": "Riego Claro",
+            "sector": "agritech",
+            "stage": "seed",
+            "region": "andean"
+          },
+          {
+            "name": "Pulso Rural",
+            "sector": "health",
+            "stage": "seed",
+            "region": "coffee"
+          }
+        ],
+        "hoursPerMonth": 6,
+        "availability": {
+          "en": "Monthly pitch evening",
+          "es": "Noche de pitch mensual"
+        },
+        "helpBeyondMoney": {
+          "en": "Introductions to cooperatives and regional buyers.",
+          "es": "Presentaciones con cooperativas y compradores regionales."
+        }
+      },
+      "contact": {
+        "email": "syndicate@cafetal.example.com"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-04-01",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "mariana-pacheco",
+      "type": "investor",
+      "sample": true,
+      "name": "Mariana Pacheco Lleras",
+      "organisation": null,
+      "website": null,
+      "kind": "angel",
+      "invests": true,
+      "mentors": true,
+      "diaspora": true,
+      "city": "London",
+      "country": "United Kingdom",
+      "homeCity": "Barranquilla",
+      "region": "caribbean",
+      "lat": 10.9685,
+      "lng": -74.7813,
+      "thesis": {
+        "en": "Twelve years in supply chain at a global shipping company, now an angel investor.",
+        "es": "Doce años en cadena de suministro en una naviera global; hoy inversionista ángel."
+      },
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "logistics",
+        "agritech"
+      ],
+      "focusMarkets": [
+        "colombia",
+        "europe"
+      ],
+      "mentoringAreas": [
+        "supply chain",
+        "cold logistics"
+      ],
+      "languages": [
+        "es",
+        "en"
+      ],
+      "verifiedAt": "2026-08-02",
+      "closed": false,
+      "members": {
+        "cheque": {
+          "min": 10000,
+          "max": 40000,
+          "currency": "USD"
+        },
+        "leadFollow": "follow",
+        "currentlyInvesting": true,
+        "investmentsCount": 2,
+        "examples": [
+          {
+            "name": "Puerto Frío",
+            "sector": "logistics",
+            "stage": "seed",
+            "region": "caribbean"
+          }
+        ],
+        "hoursPerMonth": 3,
+        "availability": {
+          "en": "2 calls a month",
+          "es": "2 llamadas al mes"
+        },
+        "helpBeyondMoney": {
+          "en": "Port and cold-chain operations; introductions in Europe.",
+          "es": "Operación portuaria y de cadena de frío; contactos en Europa."
+        }
+      },
+      "contact": {
+        "email": "mariana@example.com",
+        "linkedin": "linkedin.com/in/example-mariana"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-07-15",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "julian-arteaga",
+      "type": "investor",
+      "sample": true,
+      "name": "Julián Arteaga Vélez",
+      "organisation": null,
+      "website": null,
+      "kind": "angel",
+      "invests": true,
+      "mentors": false,
+      "diaspora": true,
+      "city": "Miami",
+      "country": "United States",
+      "homeCity": "Cali",
+      "region": "pacific",
+      "lat": 3.4516,
+      "lng": -76.532,
+      "thesis": {
+        "en": "Payments product lead at a US bank; has angel-invested in four Latin American fintechs.",
+        "es": "Líder de producto de pagos en un banco estadounidense; ha invertido como ángel en cuatro fintech latinoamericanas."
+      },
+      "stages": [
+        "seed",
+        "series-a"
+      ],
+      "sectors": [
+        "fintech"
+      ],
+      "focusMarkets": [
+        "colombia",
+        "latam",
+        "us"
+      ],
+      "mentoringAreas": [],
+      "languages": [
+        "es",
+        "en"
+      ],
+      "verifiedAt": "2026-06-21",
+      "closed": false,
+      "members": {
+        "cheque": {
+          "min": 25000,
+          "max": 75000,
+          "currency": "USD"
+        },
+        "leadFollow": "follow",
+        "currentlyInvesting": true,
+        "investmentsCount": 4,
+        "examples": [
+          {
+            "name": "Giro Andino",
+            "sector": "fintech",
+            "stage": "seed",
+            "region": "andean"
+          }
+        ],
+        "hoursPerMonth": null,
+        "availability": {
+          "en": "1 call a month",
+          "es": "1 llamada al mes"
+        },
+        "helpBeyondMoney": {
+          "en": "US banking partners and payments product.",
+          "es": "Bancos aliados en EE. UU. y producto de pagos."
+        }
+      },
+      "contact": {
+        "email": "julian@example.com",
+        "linkedin": "linkedin.com/in/example-julian"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-06-01",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "sofia-galvis",
+      "type": "investor",
+      "sample": true,
+      "name": "Sofía Galvis Peña",
+      "organisation": null,
+      "website": null,
+      "kind": "mentor_only",
+      "invests": false,
+      "mentors": true,
+      "diaspora": true,
+      "city": "Madrid",
+      "country": "Spain",
+      "homeCity": "Bucaramanga",
+      "region": "santanderes",
+      "lat": 7.1193,
+      "lng": -73.1227,
+      "thesis": {
+        "en": "Runs operations for a hospital network in Spain; mentors health founders.",
+        "es": "Dirige operaciones de una red hospitalaria en España; mentora de fundadores en salud."
+      },
+      "stages": [
+        "pre-seed",
+        "seed"
+      ],
+      "sectors": [
+        "health"
+      ],
+      "focusMarkets": [
+        "colombia",
+        "europe"
+      ],
+      "mentoringAreas": [
+        "hospital operations",
+        "health regulation"
+      ],
+      "languages": [
+        "es",
+        "en"
+      ],
+      "verifiedAt": "2026-09-09",
+      "closed": false,
+      "members": {
+        "cheque": null,
+        "leadFollow": null,
+        "currentlyInvesting": null,
+        "investmentsCount": null,
+        "examples": [],
+        "hoursPerMonth": 4,
+        "availability": {
+          "en": "Office hours every other Friday",
+          "es": "Horas de oficina cada dos viernes"
+        },
+        "helpBeyondMoney": {
+          "en": "Clinical operations and selling to hospitals.",
+          "es": "Operación clínica y venta a hospitales."
+        }
+      },
+      "contact": {
+        "email": "sofia@example.com",
+        "linkedin": "linkedin.com/in/example-sofia"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-08-25",
+        "publicFields": []
+      }
+    }
+  ]
+}

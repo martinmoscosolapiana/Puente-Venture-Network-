@@ -13,3 +13,12 @@ export const DATA_CONTROLLER = {
 
 export const toUSD = (amount: number, currency: "USD" | "COP") => (currency === "COP" ? amount / USD_COP_RATE : amount);
 export const fromUSD = (usd: number, currency: "USD" | "COP") => (currency === "COP" ? usd * USD_COP_RATE : usd);
+
+/**
+ * Ecosystem / partners section on the website. Keep false until real partners have given
+ * written permission; then add them to content/partners.ts and set this to true.
+ */
+export const SHOW_PARTNERS = false;
+
+/** Public contact address shown in the footer. Placeholder until a real inbox exists. */
+export const CONTACT_EMAIL = "hola@puente.example.com";

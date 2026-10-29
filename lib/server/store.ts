@@ -1,7 +1,9 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import applicationsSeed from "@/data/samples/applications.sample.json";
-import membersSeed from "@/data/samples/members.sample.json";
+import incubatorsSeed from "@/data/samples/incubators.sample.json";
+import investorsSeed from "@/data/samples/investors.sample.json";
+import startupsSeed from "@/data/samples/startups.sample.json";
 import type { Application, IncubatorRecord, InvestorRecord, MemberRecord, StartupRecord } from "@/types";
 
 /*
@@ -41,8 +43,11 @@ async function write(file: string, data: unknown) {
 }
 
 export async function readMembers(): Promise<MembersFile> {
-  const { _note, ...seed } = membersSeed as unknown as MembersFile & { _note: string };
-  void _note;
+  const seed = {
+    startups: startupsSeed.startups,
+    investors: investorsSeed.investors,
+    incubators: incubatorsSeed.incubators,
+  } as unknown as MembersFile;
   return readOr(MEMBERS_FILE, seed);
 }
 

@@ -6,8 +6,9 @@ import { DEMO_FOUNDER_STARTUP_ID } from "./demo-ids";
 export { DEMO_FOUNDER_STARTUP_ID, DEMO_INVESTOR_ID } from "./demo-ids";
 
 /**
- * Mock authentication. "Try the demo account" asks /api/session for a signed demo cookie
- * and mirrors the state in sessionStorage so a refresh keeps it. There is no real login.
+ * Demo mode on/off. Turning it on needs no server: the demo runs on fictional sample data
+ * held in the browser (see lib/sample-data.ts). The flag is kept in sessionStorage so a refresh
+ * keeps it. There is no real login yet.
  */
 export type DemoView = "founder" | "investor";
 
@@ -51,14 +52,12 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   };
 
   const start = useCallback(async (v: DemoView = "founder") => {
-    await fetch("/api/session", { method: "POST" }).catch(() => undefined);
     setActive(true);
     setViewState(v);
     persist(v);
   }, []);
 
   const end = useCallback(() => {
-    fetch("/api/session", { method: "DELETE" }).catch(() => undefined);
     setActive(false);
     setViewState("founder");
     persist(null);

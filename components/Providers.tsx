@@ -2,7 +2,9 @@
 
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
+import { GuidedTourProvider } from "@/components/demo/GuidedTour";
 import { DemoProvider } from "@/lib/demo";
+import { DemoStoreProvider } from "@/lib/demo-store";
 import { DirectoryProvider } from "@/lib/directory";
 import type { PublicDirectory } from "@/types";
 import { I18nProvider } from "@/lib/i18n";
@@ -26,9 +28,13 @@ export function Providers({ pub, children }: { pub: PublicDirectory; children: R
     <I18nProvider>
       <DemoProvider>
         {/* "user": framer-motion skips transform animations when the viewer prefers reduced motion. */}
-        <DirectoryProvider pub={pub}>
-          <MotionConfig reducedMotion="user">{children}</MotionConfig>
-        </DirectoryProvider>
+        <DemoStoreProvider>
+          <DirectoryProvider pub={pub}>
+            <MotionConfig reducedMotion="user">
+              <GuidedTourProvider>{children}</GuidedTourProvider>
+            </MotionConfig>
+          </DirectoryProvider>
+        </DemoStoreProvider>
       </DemoProvider>
     </I18nProvider>
   );

@@ -1,13 +1,15 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useMemo } from "react";
 import type { Directory, MemberPublic, MemberView, PublicDirectory } from "@/types";
 import { useDemo } from "./demo";
+import { demoDirectory } from "./sample-data";
 
 /*
  * Member data in the browser. The public directory comes from the server with every page.
- * The members-only directory is fetched from /api/directory, which answers only with a
- * member session cookie. The tour passes a preset member directory (sample data, no contact details).
+ * Members-only data: in demo mode it is the fictional sample dataset (no backend needed).
+ * Real members-only data would come from /api/directory, which answers only to a signed
+ * member session; there is no real login yet, so outside the demo it is null.
  */
 
 interface DirectoryValue {
@@ -20,26 +22,13 @@ const Ctx = createContext<DirectoryValue | null>(null);
 
 export function DirectoryProvider({ pub, preset, children }: { pub: PublicDirectory; preset?: Directory; children: React.ReactNode }) {
   const demo = useDemo();
-  const [fetched, setFetched] = useState<Directory | null>(null);
-
-  useEffect(() => {
-    if (preset || !demo.active) return setFetched(null);
-    let cancelled = false;
-    const load = () => fetch("/api/directory", { credentials: "same-origin" });
-    load()
-      // The demo cookie can be missing while the tab still remembers the demo (e.g. a new browser session): renew it once.
-      .then(async (r) => (r.status === 401 ? (await fetch("/api/session", { method: "POST" }), load()) : r))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => !cancelled && setFetched(d))
-      .catch(() => !cancelled && setFetched(null));
-    return () => {
-      cancelled = true;
-    };
-  }, [demo.active, preset]);
-
   const value = useMemo<DirectoryValue>(
-    () => ({ pub, members: preset ?? fetched, allPublic: [...pub.startups, ...pub.investors, ...pub.incubators] }),
-    [pub, preset, fetched],
+    () => ({
+      pub,
+      members: preset ?? (demo.active ? demoDirectory : null),
+      allPublic: [...pub.startups, ...pub.investors, ...pub.incubators],
+    }),
+    [pub, preset, demo.active],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

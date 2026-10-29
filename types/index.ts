@@ -33,14 +33,15 @@ export interface Deal {
 /* ---------- Shared vocabularies ---------- */
 
 export type MemberType = "startup" | "investor" | "incubator";
-export type Sector = "agritech" | "fintech" | "logistics" | "health" | "edtech" | "climate" | "saas" | "ecommerce";
+export type Sector = "agritech" | "fintech" | "logistics" | "health" | "edtech" | "climate" | "industrial_ai" | "saas" | "ecommerce";
 export type Stage = "pre-seed" | "seed" | "series-a" | "series-b-plus";
 export type BusinessModel = "b2b" | "b2c" | "b2b2c" | "marketplace";
 export type Market = "colombia" | "latam" | "us" | "europe" | "global";
 export type RevenueBand = "none" | "lt100k" | "100k-1m" | "1m-5m" | "5m-plus";
 export type FundingSource = "local" | "regional" | "foreign" | "none";
 export type Want = "investors" | "mentors" | "hires" | "customers" | "accelerator";
-export type Region = "caribbean" | "andean" | "pacific" | "antioquia" | "coffee" | "santanderes" | "bogota";
+/** Colombian regions, plus "abroad" for investors based outside Colombia. */
+export type Region = "caribbean" | "andean" | "pacific" | "antioquia" | "coffee" | "santanderes" | "bogota" | "abroad";
 export type InvestorKind = "vc_fund" | "corporate_vc" | "angel" | "angel_network" | "family_office" | "mentor_only";
 export type LeadFollow = "lead" | "follow" | "both";
 export type Currency = "USD" | "COP";
@@ -81,10 +82,31 @@ export interface Founder {
   diaspora: boolean;
 }
 
+export type LogoShape = "circle" | "wave" | "triangle" | "grid" | "steps" | "ring" | "diamond" | "arch" | "hex" | "bars" | "sun" | "crescent";
+
+/** A generated identity: original SVG mark and cover in the company's own colours. Never a real logo. */
+export interface Brand {
+  primary: string;
+  secondary: string;
+  shape: LogoShape;
+}
+
+export interface Metric {
+  value: string;
+  label: Bilingual;
+}
+
+export interface TimelineEvent {
+  /** "2025-03" */
+  date: string;
+  text: Bilingual;
+}
+
 export interface StartupRecord {
   id: string;
   type: "startup";
   sample: true;
+  brand: Brand;
   // public (always)
   name: string;
   city: string;
@@ -122,6 +144,10 @@ export interface StartupRecord {
     founders: Founder[];
     womenLed: boolean;
     wants: Want[];
+    /** The one number shown large on the card. */
+    highlight: Bilingual;
+    metrics: Metric[];
+    timeline: TimelineEvent[];
   };
   contact: Contact;
   consent: Consent;
@@ -143,6 +169,9 @@ export interface InvestorRecord {
   id: string;
   type: "investor";
   sample: true;
+  /** Demo-only profile of a real firm (not a member, never verified). Shown with a text badge, never a logo. */
+  demoProfile?: true;
+  badgeText?: string;
   // public
   name: string;
   organisation: string | null;

@@ -2,7 +2,7 @@
 
 *Un puente entre el talento y el capital. / A bridge between talent and capital.*
 
-A vetted community that connects Colombian startups with investors, mentors, incubators and accelerators. Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and MapLibre GL. Spanish first, with English throughout.
+A vetted community that connects Colombian startups with investors, mentors, incubators and accelerators. One app with three experiences: the public website, the App view (Investor ⇄ Startup) and Demo mode. Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and MapLibre GL. Spanish first, with English throughout.
 
 > Puente verifica que los miembros sean reales y estén activos. No recomienda, avala ni asesora sobre ninguna inversión.
 > Puente verifies that members are real and active. It does not recommend, endorse or advise on any investment.
@@ -38,19 +38,63 @@ Until those files exist, the site reads the fictional samples in `data/samples/`
 
 **Hosting note.** Vercel's filesystem is read-only, so a deployed copy shows the samples, accepts applications without storing them (the confirmation says so), and can't save admin reviews. Before real people apply, Puente needs a database and a real login service. Neither is added yet, by design (they're new external services and need your approval).
 
-## Pages
+## Three experiences in one app
 
-| Route | Who | What |
+| Experience | Routes | Notes |
 |---|---|---|
-| `/` | everyone | Home: tagline, statistic, the three member types, how it works |
-| `/map` | everyone | Public profiles on a map; contact details only for logged-in members |
-| `/apply` | everyone | Three application forms with the published criteria |
-| `/privacidad` | everyone | Data policy under Ley 1581 de 2012 (draft) |
-| `/members/startups`, `/members/investors`, `/members/incubators` | logged-in members | Filtered search |
-| `/app` | logged-in members | Demo dashboard: matches, intro requests, investor view |
-| `/admin`, `/admin/review/[id]` | admin | Review queue, scoring, decisions, CSV export |
-| `/tour` | everyone | Auto-playing walkthrough for screen recording |
-| `/events`, `/impact`, `/about` | everyone | As before |
+| **Website** (public) | `/`, `/apply`, `/privacidad`, `/map` (anonymised), `/events`, `/impact`, `/about` | Sales-led landing page. No private information. |
+| **App view** | `/app/investor` (Discover: map and feed), `/app/investor/startups/[id]`, `/app/investor/inbox`, `/app/investor/pipeline`, `/app/startup` (profile preview and edit), `/app/startup/investors`, `/app/startup/investors/[id]`, `/app/startup/inbox`, `/app/startup/status` | Role switcher (Investor ⇄ Startup) in the app header. The address decides the role. Without demo mode, `/app` shows a "members only" page. |
+| **Demo mode** | `/demo` | Turns demo mode on, resets it and starts the guided tour. |
+| Admin | `/admin`, `/admin/review/[id]` | Needs `PUENTE_ADMIN_PASSWORD` (below). |
+| Recorded walkthrough | `/tour` | The auto-playing video tour from the first brief. |
+
+## Demo mode
+
+- **Start it:** click **Ver la app / View the app** in the website header, or open `/demo`. The tour starts by itself.
+- **The banner** says "Demo – all companies and people shown are fictional sample data" and has three buttons: **Reiniciar demo / Reset demo** (restores every inbox, intro, pipeline and profile edit), **Tour** (restarts the guided tour) and **Salir / Exit**.
+- **No backend.** Demo state lives in memory in the browser (`lib/demo-store.tsx`). Nothing is saved, so a page reload also starts fresh, except that the demo itself stays on for the browser tab.
+- **The tour** (`lib/guided-tour.ts`, `components/demo/GuidedTour.tsx`) plays by itself: 7 steps, about 35 seconds. Each step does something in the live app while an animated cursor moves and "clicks":
+  1. Welcome
+  2. Switch to the Investor view, with the map zooming in to Colombia
+  3. Apply the filters "Seed · Fintech · Raising now · Medellín"
+  4. Open a startup's profile
+  5. Accept an intro request in the inbox
+  6. The a16z demo profile: its card, its inbox and its arc from the US
+  7. The closing card, with **Explore the app** and **Apply**
+- **Controls:** **Skip tour** (top right) or **Esc** drops you into the Investor view. Use **Pause/Play** or **Space**, **Back/Next** or the **arrow keys**, and the progress dots to jump to any step. Clicking anywhere in the app pauses the tour. Afterwards, a **Replay tour** button stays in the corner.
+- **Resilient:** if a step's key element hasn't appeared within 1 second of its page loading, that step is skipped instead of freezing. With `prefers-reduced-motion`, the cursor and spotlight jump and fade instead of moving.
+- Captions (12 words or fewer) are under `demoTour.captions` in `locales/*.json`. Step timings and actions are in `lib/guided-tour.ts`.
+- **The a16z profile** (`data/samples/demo-a16z.json`) is tagged "Demo profile – not a member". It uses only public facts: the name, Menlo Park, CA, and an early-to-growth description. It has no logo (a text badge instead), no cheque size, no portfolio, no partners and no "Verified" badge. It appears only in demo mode. Delete the file and its two references in `lib/sample-data.ts` to remove it.
+
+## Sample data, and how to swap it for real data
+
+All in `data/samples/`, all fictional:
+
+| File | Contents |
+|---|---|
+| `startups.sample.json` | 12 startups in Bogotá, Medellín, Barranquilla, Cali and Bucaramanga, each with a `brand` (colours and a logo shape), a standout `highlight`, 3 `metrics` and a `timeline` |
+| `investors.sample.json` | 7 investors and mentors: a local VC, a regional VC, a corporate VC, an angel network, 2 diaspora angels (London, Miami) and a mentor only |
+| `incubators.sample.json` | 4 programmes, including the accelerator that is listed with the investors (Cantera Labs) |
+| `messages.sample.json` | 14 messages in 10 conversations, including the a16z inbox |
+| `demo-a16z.json` | The a16z demo profile |
+| `applications.sample.json` | The sample admin review queue |
+
+Logos are generated, not stored: `components/brand/Brand.tsx` draws each startup's mark (initials plus a shape) and its cover from `brand`. Change the colours or shape in the JSON to change the look.
+
+**Swapping in real data:**
+- Real members don't go in these files. They come from approved applications and are stored in `private/members.json`. The server reads them through `lib/server/projections.ts`, which is the only place that decides what is public and what is members-only.
+- Demo mode will keep using the sample files, which is what you want for a live demo.
+- When there's a real login, the App view should read from `/api/directory` instead of `lib/sample-data.ts`. That's the one place to change (`lib/directory.tsx`).
+
+## Before showing it live: 1-minute checklist
+
+1. Run `npm run build && npm run start` and use **http://localhost:3000**. The production build is faster and smoother than `npm run dev`, which compiles each page on its first visit. Or use the deployed link.
+2. Open **/demo** once and let it play through. This loads the map tiles and every page.
+3. Pick the language (**EN** / **ES** in the header) and the light or dark theme now. Both are remembered.
+4. Press **Reiniciar demo** in the yellow banner, then open **/demo** again: the tour starts within a second.
+5. Phone: check one run at phone width (Chrome DevTools → device toolbar, 390 px), or on your phone on the same Wi-Fi at `http://<your-computer's-IP>:3000/demo`.
+6. Know the controls: **Space** pauses, **← / →** step, **Esc** skips to the app, and **Replay tour** is in the bottom-right corner.
+7. Say that every company and person shown is fictional sample data, and that the a16z profile is a demo profile, not a member.
 
 ## Member types and field visibility
 
@@ -115,14 +159,9 @@ Must-pass: a legal entity with a website; at least one completed cohort with a p
 
 **Cheque sizes:** investors state cheques in USD or COP. Filters compare average cheques (the midpoint of the range) in USD, using the fixed rate `USD_COP_RATE` in `lib/config.ts` (currently 4,000 COP per US$). Edit it there.
 
-## Sample data
+## Sample data checks
 
-Everything in `data/samples/` is fictional and clearly marked (`"sample": true`, `example.com` contacts, "Sample profile" tags):
-
-- 8 startups, 9 investors & mentors and 4 incubators/accelerators (`members.sample.json`).
-- 11 applications covering every status (`applications.sample.json`). Applicants tied to red flags are named "(sample)".
-
-Names were checked by web search on 2026-10-28 and did not match an existing Colombian company, fund or programme. The fictional "past investments" inside investor records were not searched one by one.
+Everything in `data/samples/` is fictional and clearly marked (`"sample": true`, `example.com` contacts, "Sample profile" tags). Applicants tied to red flags are named "(sample)". Company, fund and programme names were checked by web search on 2026-10-28 and 2026-10-29 and did not match an existing Colombian company, fund or programme. Two first choices were dropped because they were too close to real Colombian companies. The fictional "past investments" inside investor records were not searched one by one.
 
 ## Public deals
 

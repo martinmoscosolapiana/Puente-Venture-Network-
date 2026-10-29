@@ -15,6 +15,10 @@
   --clay-soft: #f1ddd0;
   --ochre: #a77a1f;
   --contour: #1f4d3a;
+  /* Bold accents: amarillo maíz, azul Caribe, rojo achiote */
+  --maiz: #f2b807;
+  --caribe: #0b6e8e;
+  --achiote: #c23e22;
   color-scheme: light;
 }
 
@@ -30,6 +34,9 @@
   --clay-soft: #3a2419;
   --ochre: #d6a74a;
   --contour: #74ad8e;
+  --maiz: #f2c230;
+  --caribe: #5bb8d6;
+  --achiote: #ef7a5c;
   color-scheme: dark;
 }
 
@@ -44,6 +51,9 @@
   --color-clay: var(--clay);
   --color-clay-soft: var(--clay-soft);
   --color-ochre: var(--ochre);
+  --color-maiz: var(--maiz);
+  --color-caribe: var(--caribe);
+  --color-achiote: var(--achiote);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-fraunces);
 }

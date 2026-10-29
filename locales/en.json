@@ -19,7 +19,13 @@
     "themeLight": "Switch to light mode",
     "themeDark": "Switch to dark mode",
     "members": "Members",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "how": "How it works",
+    "who": "Who it's for",
+    "trust": "Trust",
+    "faq": "FAQ",
+    "viewApp": "View the app",
+    "openApp": "Open the app"
   },
   "demoBanner": "Demo account with sample data",
   "sampleTag": "Sample profile",
@@ -55,7 +61,8 @@
     "edtech": "Edtech",
     "climate": "Climate",
     "saas": "SaaS",
-    "ecommerce": "E-commerce"
+    "ecommerce": "E-commerce",
+    "industrial_ai": "Industrial AI"
   },
   "stages": {
     "pre-seed": "Pre-seed",
@@ -70,7 +77,8 @@
     "antioquia": "Antioquia",
     "coffee": "Coffee region",
     "santanderes": "Santanderes",
-    "bogota": "Bogotá"
+    "bogota": "Bogotá",
+    "abroad": "Abroad"
   },
   "offering": {
     "mentoring": "Mentoring",
@@ -225,7 +233,7 @@
     "introRequested": "Intro requested",
     "introTitle": "Request an introduction to {name}",
     "introHelp": "Write a short note: who you are, why them, and what you'd like. They'll accept or decline.",
-    "introPlaceholder": "Hi Mariana, I'm Laura from Totumo Agro…",
+    "introPlaceholder": "Write a short note: who you are and what you're proposing…",
     "introSampleNote": "Hi Mariana, I'm Laura from Totumo Agro. We run cold storage for 340 fruit growers near Barranquilla. Would love your view on our port logistics.",
     "introSend": "Send request",
     "introCancel": "Cancel",
@@ -298,7 +306,10 @@
   "footer": {
     "disclosure": "Puente is a network, not an investment fund. We don't take a share of money raised.",
     "samples": "Member profiles on this site are fictional samples. Deal records are public announcements with sources.",
-    "mapData": "Map data © OpenStreetMap contributors."
+    "mapData": "Map data © OpenStreetMap contributors.",
+    "dataPolicy": "Personal data is handled under Colombia's Ley 1581 de 2012.",
+    "dataPolicyLink": "Data policy",
+    "contact": "Contact"
   },
   "tour": {
     "captions": [
@@ -819,5 +830,257 @@
       "error": "Couldn't save.",
       "rule": "The admission rule isn't met."
     }
+  },
+  "site": {
+    "hero": {
+      "eyebrow": "Verified community · Colombia first",
+      "title": "Connecting Colombia's best startups with verified investors and mentors, including the Colombian diaspora.",
+      "sub": "Every member is verified. Startups find capital and mentoring beyond their network; investors discover real founders across the country.",
+      "ctaStartup": "Apply as a startup",
+      "ctaInvestor": "Apply as an investor",
+      "ctaIncubator": "Accelerators & incubators"
+    },
+    "problem": {
+      "eyebrow": "The problem",
+      "title": "Talent is everywhere in Colombia. Capital sits in a few neighbourhoods.",
+      "placeholderValue": "[STAT – source needed]",
+      "placeholderLabel": "[Description of the figure – to be filled in]",
+      "placeholderSource": "[Source needed]"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps",
+      "apply": {
+        "title": "Apply",
+        "body": "Tell us about your company, fund or programme. It takes about ten minutes."
+      },
+      "verify": {
+        "title": "Get verified",
+        "body": "We check the must-pass requirements and hold a 15-minute video call."
+      },
+      "connect": {
+        "title": "Connect",
+        "body": "Find members with clear filters and request introductions. Nobody gets spammed."
+      }
+    },
+    "who": {
+      "eyebrow": "Who it's for",
+      "title": "One community, three kinds of members",
+      "startups": {
+        "title": "Startups",
+        "benefits": [
+          "Investors who already back your sector and stage",
+          "Diaspora mentors with real experience",
+          "A verified profile that opens doors"
+        ],
+        "cta": "Apply as a startup"
+      },
+      "investors": {
+        "title": "Investors & mentors",
+        "benefits": [
+          "Verified startups beyond your usual network",
+          "Filters by sector, stage, city and round",
+          "Requested introductions, not cold email"
+        ],
+        "cta": "Apply as an investor"
+      },
+      "accelerators": {
+        "title": "Accelerators",
+        "benefits": [
+          "Verified founders from across the country",
+          "Your terms published clearly",
+          "A home for your alumni"
+        ],
+        "cta": "Apply as an accelerator"
+      }
+    },
+    "trust": {
+      "eyebrow": "Why trust Puente",
+      "title": "We verify before we connect",
+      "lede": "We publish how we decide. Individual scores stay private; what you see on a profile is the verification badge.",
+      "mustPass": {
+        "title": "Must-pass checks",
+        "body": "A registered company, a live product, a Colombian link and a company email. Miss one and you're not admitted."
+      },
+      "call": {
+        "title": "Verification call",
+        "body": "15 minutes on video: identity, the product on screen, customers, and what you want from Puente."
+      },
+      "reverify": {
+        "title": "Annual re-verification",
+        "body": "Every 12 months we check again. A profile that isn't re-verified loses its badge."
+      },
+      "badgeExample": "Verified September 2026",
+      "badgeNote": "This is how it looks on every profile. We never say \"recommended\"."
+    },
+    "map": {
+      "eyebrow": "The map",
+      "title": "See who's building where, once you're verified.",
+      "body": "Verified members see the full map: startups by sector, and investors in Colombia and abroad.",
+      "cta": "Apply to be on the map",
+      "aria": "Map of Colombia with dots by city, no names"
+    },
+    "ecosystem": {
+      "title": "Ecosystem"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "cost": {
+        "q": "How much does it cost?",
+        "a": "Nothing. Membership is free, and Puente doesn't take a share of money raised."
+      },
+      "who": {
+        "q": "Who can join?",
+        "a": "Startups with a Colombian link and a live product; funds, angels and mentors; and incubators or accelerators with at least one completed cohort."
+      },
+      "verification": {
+        "q": "How does verification work?",
+        "a": "We check must-pass requirements (registration, product, company email), hold a 15-minute call, and re-verify every 12 months. The criteria are published on the Apply page."
+      },
+      "privacy": {
+        "q": "What happens to my data?",
+        "a": "Only what you authorise is public. Contact details are visible to verified members only, and vetting scores are never published. We comply with Colombia's Ley 1581 de 2012."
+      },
+      "advice": {
+        "q": "Does Puente give investment advice?",
+        "a": "No. Puente verifies that members are real and active. It does not recommend, endorse or advise on any investment."
+      },
+      "diaspora": {
+        "q": "I live outside Colombia. Can I take part?",
+        "a": "Yes. Colombians abroad can join as investors or mentors, and diaspora founders count as a Colombian link."
+      }
+    },
+    "final": {
+      "title": "Let's build the bridge.",
+      "body": "Apply today. If you meet the requirements, we'll email you to book the call."
+    }
+  },
+  "demo": {
+    "reset": "Reset demo",
+    "tour": "Tour",
+    "exit": "Exit"
+  },
+  "demoTour": {
+    "captions": {
+      "welcome": "Verified Colombian startups, connected with investors and the diaspora.",
+      "investorMap": "Investor view: verified startups on the map, by sector.",
+      "filters": "Filters: seed, fintech, raising now, Medellín.",
+      "profile": "Every startup looks different. Opening its profile.",
+      "inbox": "Startups that wrote to you. Accepting an intro.",
+      "firm": "Your firm on the map: a16z demo profile, not a member.",
+      "close": "Diaspora capital, a verified community, Colombia first."
+    },
+    "titles": {
+      "welcome": "Puente Venture Network",
+      "close": "Colombia first, then the region"
+    },
+    "skip": "Skip tour",
+    "replay": "Replay tour",
+    "explore": "Explore the app",
+    "apply": "Apply",
+    "pause": "Pause",
+    "play": "Play",
+    "back": "Back",
+    "next": "Next",
+    "progress": "Tour progress",
+    "goTo": "Go to step {n}"
+  },
+  "platform": {
+    "roles": {
+      "investor": "Investor",
+      "startup": "Startup"
+    },
+    "role": "View",
+    "viewingAs": "Viewing as",
+    "nav": {
+      "discover": "Discover",
+      "inbox": "Inbox",
+      "pipeline": "Pipeline",
+      "profile": "My profile",
+      "investors": "Investors",
+      "status": "Status"
+    },
+    "unread": "{n} unread",
+    "gateTitle": "The app is for verified members",
+    "gateBody": "In the meantime, you can explore the demo with fictional sample data.",
+    "discoverTitle": "Discover startups",
+    "view": {
+      "feed": "Cards",
+      "map": "Map"
+    },
+    "raisingNow": "Raising now",
+    "demoProfile": "Demo profile – not a member",
+    "demoProfileNote": "A demonstration profile showing how a firm would appear on Puente. Not a member, not verified, and no relationship with Puente is implied. Public facts only.",
+    "notStated": "Not stated",
+    "mentorOnly": "Mentoring only",
+    "diasporaTag": "Diaspora · {city}",
+    "fit": "Fit {n}",
+    "fitNote": "Sorted by fit with your startup (a simple rule-based model over sample data). Fit is not a recommendation.",
+    "requestIntro": "Request intro",
+    "message": "Message",
+    "pipeline": "Pipeline",
+    "saveToPipeline": "Save to pipeline…",
+    "col": {
+      "watching": "Watching",
+      "talking": "Talking",
+      "passed": "Passed"
+    },
+    "colEmpty": "Nothing here yet.",
+    "moveTo": "Move to {col}",
+    "remove": "Remove",
+    "pipelineLede": "Saved startups. Move them between columns with the arrows.",
+    "traction": "Traction timeline",
+    "round": "The round",
+    "raisedSoFar": "Raised so far: {amount}",
+    "notRaising": "Not raising right now.",
+    "documents": "Documents",
+    "documentsBody": "The data room opens once the startup accepts an intro. (Sample: there are no real documents.)",
+    "backToDiscover": "Back to discover",
+    "backToInvestors": "Back to investors",
+    "notFound": "We couldn't find this profile.",
+    "thesis": "Thesis",
+    "portfolio": "Portfolio examples",
+    "fictional": "fictional",
+    "valueAdd": "Value beyond money",
+    "inboxEmpty": "No conversations.",
+    "pickConversation": "Pick a conversation.",
+    "viewProfile": "View profile",
+    "new": "New",
+    "introRequest": "Intro request",
+    "introAsk": "{name} is requesting an introduction.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "introStatus": {
+      "pending": "Intro requested · waiting for a reply",
+      "accepted": "Intro accepted · conversation open",
+      "declined": "Intro declined"
+    },
+    "reply": "Write a reply…",
+    "send": "Send",
+    "findTitle": "Find investors",
+    "findLede": "Investors and mentors for {company}.",
+    "accelerators": "Accelerators",
+    "allPrograms": "See all incubators and accelerators",
+    "profileTitle": "How investors see you",
+    "profileLede": "Edit on the left and see the result on the right. In the demo, changes aren't saved.",
+    "edit": "Edit profile",
+    "pitch": "Your one-line pitch",
+    "highlight": "Your standout number",
+    "highlightHint": "One figure, e.g. \"3.2× revenue YoY\".",
+    "editNote": "Other fields come from your application.",
+    "asCard": "In the feed",
+    "asProfile": "On your profile",
+    "statusTitle": "Your application status",
+    "statusLede": "{company} · sample application",
+    "status": {
+      "applied": "Applied",
+      "review": "In review",
+      "call": "Call booked",
+      "verified": "Verified"
+    },
+    "reverifyOn": "Next re-verification due by {date}.",
+    "scoresPrivate": "Vetting scores are internal and never shown.",
+    "abroadTitle": "Investors abroad",
+    "abroadLede": "Colombians and funds outside the country, each with an arc to Colombia."
   }
 }

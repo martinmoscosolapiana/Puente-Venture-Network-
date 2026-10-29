@@ -1,0 +1,197 @@
+{
+  "_note": "Fictional sample incubators and accelerators for the demo. Names were checked by web search on 2026-10-28/29 and did not match an existing Colombian company, fund or programme. Contact details are deliberately fake.",
+  "incubators": [
+    {
+      "id": "cantera-labs",
+      "type": "incubator",
+      "sample": true,
+      "name": "Cantera Labs",
+      "website": "https://cantera.example.org",
+      "city": "Medellín",
+      "department": "Antioquia",
+      "region": "antioquia",
+      "lat": 6.2518,
+      "lng": -75.5636,
+      "programmeType": "accelerator",
+      "description": {
+        "en": "A 12-week accelerator for B2B startups in Antioquia.",
+        "es": "Aceleradora de 12 semanas para startups B2B de Antioquia."
+      },
+      "sectorFocus": [
+        "logistics",
+        "edtech",
+        "saas"
+      ],
+      "stageFocus": [
+        "pre-seed",
+        "seed"
+      ],
+      "format": "hybrid",
+      "equityPct": 5,
+      "fundingUSD": 50000,
+      "costToFoundersUSD": 0,
+      "cohortSize": 10,
+      "nextDeadline": "2026-11-20",
+      "programmeDates": "Feb–Apr 2027",
+      "cohortsCompleted": 6,
+      "alumniUrl": "https://cantera.example.org/alumni",
+      "outcomeStat": {
+        "en": "58% of alumni raised follow-on funding",
+        "es": "El 58% de los egresados levantó una ronda posterior"
+      },
+      "verifiedAt": "2026-05-12",
+      "closed": false,
+      "contact": {
+        "email": "hola@cantera.example.org"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-05-01",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "semillero-caribe",
+      "type": "incubator",
+      "sample": true,
+      "name": "Semillero Caribe",
+      "website": "https://semillero.example.org",
+      "city": "Barranquilla",
+      "department": "Atlántico",
+      "region": "caribbean",
+      "lat": 10.9878,
+      "lng": -74.7889,
+      "programmeType": "incubator",
+      "description": {
+        "en": "A free six-month incubator for Caribbean founders.",
+        "es": "Incubadora gratuita de seis meses para fundadores del Caribe."
+      },
+      "sectorFocus": [
+        "agritech",
+        "logistics",
+        "fintech"
+      ],
+      "stageFocus": [
+        "pre-seed"
+      ],
+      "format": "in_person",
+      "equityPct": 0,
+      "fundingUSD": null,
+      "costToFoundersUSD": 0,
+      "cohortSize": 15,
+      "nextDeadline": "2027-01-15",
+      "programmeDates": "Mar–Aug 2027",
+      "cohortsCompleted": 4,
+      "alumniUrl": "https://semillero.example.org/egresados",
+      "outcomeStat": {
+        "en": "81% of alumni still operating after two years",
+        "es": "El 81% de los egresados sigue operando dos años después"
+      },
+      "verifiedAt": "2026-06-30",
+      "closed": false,
+      "contact": {
+        "email": "hola@semillero.example.org"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-06-15",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "estudio-manglar",
+      "type": "incubator",
+      "sample": true,
+      "name": "Estudio Manglar",
+      "website": "https://manglar.example.org",
+      "city": "Cali",
+      "department": "Valle del Cauca",
+      "region": "pacific",
+      "lat": 3.4372,
+      "lng": -76.5225,
+      "programmeType": "venture_studio",
+      "description": {
+        "en": "A venture studio that co-founds fintech and climate companies in the Pacific region.",
+        "es": "Venture studio que cofunda empresas fintech y de clima en el Pacífico."
+      },
+      "sectorFocus": [
+        "fintech",
+        "climate"
+      ],
+      "stageFocus": [
+        "pre-seed",
+        "seed"
+      ],
+      "format": "in_person",
+      "equityPct": 20,
+      "fundingUSD": 150000,
+      "costToFoundersUSD": 0,
+      "cohortSize": 3,
+      "nextDeadline": null,
+      "programmeDates": "Rolling",
+      "cohortsCompleted": 3,
+      "alumniUrl": "https://manglar.example.org/portafolio",
+      "outcomeStat": {
+        "en": "4 of 7 studio companies raised a seed round",
+        "es": "4 de 7 empresas del estudio levantaron ronda semilla"
+      },
+      "verifiedAt": "2026-02-20",
+      "closed": false,
+      "contact": {
+        "email": "hola@manglar.example.org"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-02-01",
+        "publicFields": []
+      }
+    },
+    {
+      "id": "incubadora-guadual",
+      "type": "incubator",
+      "sample": true,
+      "name": "Incubadora Guadual",
+      "website": "https://guadual.example.org",
+      "city": "Pereira",
+      "department": "Risaralda",
+      "region": "coffee",
+      "lat": 4.8143,
+      "lng": -75.6946,
+      "programmeType": "incubator",
+      "description": {
+        "en": "A remote-first incubator for edtech and health founders in the coffee region.",
+        "es": "Incubadora remota para fundadores de edtech y salud del Eje Cafetero."
+      },
+      "sectorFocus": [
+        "edtech",
+        "health"
+      ],
+      "stageFocus": [
+        "pre-seed"
+      ],
+      "format": "remote",
+      "equityPct": 2,
+      "fundingUSD": 10000,
+      "costToFoundersUSD": 0,
+      "cohortSize": 12,
+      "nextDeadline": "2026-12-05",
+      "programmeDates": "Jan–May 2027",
+      "cohortsCompleted": 2,
+      "alumniUrl": "https://guadual.example.org/alumni",
+      "outcomeStat": {
+        "en": "9 of 22 alumni found paying customers during the programme",
+        "es": "9 de 22 egresados consiguieron clientes pagos durante el programa"
+      },
+      "verifiedAt": "2026-09-25",
+      "closed": false,
+      "contact": {
+        "email": "hola@guadual.example.org"
+      },
+      "consent": {
+        "policyVersion": "2026-10",
+        "consentedAt": "2026-09-10",
+        "publicFields": []
+      }
+    }
+  ]
+}
