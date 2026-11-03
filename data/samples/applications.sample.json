@@ -27,7 +27,7 @@
   },
   {
     "id": "app-s2", "type": "startup", "status": "new", "submittedAt": "2026-10-26", "memberId": null, "upload": null, "sample": true,
-    "payload": { "companyName": "Trocha Logística", "website": "https://trocha.example.com", "legalNumber": "", "founded": 2025, "city": "Montería", "department": "Córdoba", "sector": "logistics", "businessModel": "b2b", "stage": "pre-seed", "contactName": "Sample Applicant One", "email": "trocha.founder@gmail.com",
+    "payload": { "companyName": "Trocha Logística", "website": "https://trocha.example.com", "legalNumber": "", "founded": 2025, "city": "Montería", "department": "Córdoba", "sector": "logistics", "businessModel": "b2b", "stage": "pre-seed", "contactName": "Sample Applicant One", "email": "trocha.founder@freemail.example",
       "character1": "Our first truck broke down on the way to our first customer.", "character2": "That logistics is easy.", "character3": "A customer said we were late.", "character4": "If we run out of money." },
     "vetting": {
       "mustPass": { "registered": null, "operating": null, "colombianLink": true, "founderAuthorised": null, "companyEmail": false, "consent": true, "licensed": null },

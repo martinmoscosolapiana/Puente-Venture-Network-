@@ -1,0 +1,7 @@
+# Never upload private data or local env files.
+/private/
+.env*
+!.env.example
+/scripts/raw/
+/.next/
+/node_modules/

@@ -21,10 +21,10 @@ export function IntroTimeline({ name, status }: { name: string; status: IntroSta
               {i > 0 && (
                 <span className="absolute right-1/2 top-[9px] h-0.5 w-full bg-line" aria-hidden>
                   <motion.span
-                    className="block h-full bg-green"
+                    className="block h-full origin-left bg-green"
                     initial={false}
-                    animate={{ width: done ? "100%" : "0%" }}
-                    transition={{ duration: 0.5 }}
+                    animate={{ scaleX: done ? 1 : 0 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </span>
               )}

@@ -2,7 +2,7 @@
 
 *Un puente entre el talento y el capital. / A bridge between talent and capital.*
 
-A vetted community that connects Colombian startups with investors, mentors, incubators and accelerators. One app with three experiences: the public website, the App view (Investor ⇄ Startup) and Demo mode. Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and MapLibre GL. Spanish first, with English throughout.
+A vetted community that connects Colombian startups with investors, mentors, incubators and accelerators. One app with three experiences: the public website, the App view (Investor ⇄ Startup) and Demo mode. Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and MapLibre GL. English first, with Spanish throughout (the **EN / ES** switch in the header).
 
 > Puente verifica que los miembros sean reales y estén activos. No recomienda, avala ni asesora sobre ninguna inversión.
 > Puente verifies that members are real and active. It does not recommend, endorse or advise on any investment.
@@ -43,34 +43,17 @@ Until those files exist, the site reads the fictional samples in `data/samples/`
 | Experience | Routes | Notes |
 |---|---|---|
 | **Website** (public) | `/`, `/apply`, `/privacidad`, `/map`, `/events`, `/impact`, `/about` | Sales-led landing page. Straight after the hero: the founding-cohort line ("Applications open for the founding cohort: 50 startups, verified by call."), a **Mostrar la red / Show the network** switch, and the same interactive map as the app, built from **sample data** and labelled as such. It shows startup pins by sector, investors, diaspora angels and mentors, and *verified* public deals (real companies, sourced; none until checked). Clicking a member shows name, sector, city and stage, with contact details and "Request intro" blurred behind a lock ("Join Puente to see contact details and request introductions", with Apply and Try the demo account). The map engine loads only when the section scrolls into view. The a16z demo profile never appears on the website. |
-| **App view** | `/app/investor` (Discover: map and feed), `/app/investor/startups/[id]`, `/app/investor/inbox`, `/app/investor/pipeline`, `/app/startup` (profile preview and edit), `/app/startup/investors`, `/app/startup/investors/[id]`, `/app/startup/inbox`, `/app/startup/status` | Role switcher (Investor ⇄ Startup) in the app header. The address decides the role. Without demo mode, `/app` shows a "members only" page. |
-| **Demo mode** | `/demo` | Turns demo mode on, resets it and starts the guided tour. |
+| **App view** | `/app` (Home: news feed, first in the navigation for both roles), `/app/investor` (Discover: map and feed), `/app/investor/startups/[id]`, `/app/investor/inbox`, `/app/investor/pipeline`, `/app/startup` (profile preview and edit), `/app/startup/investors`, `/app/startup/investors/[id]`, `/app/startup/inbox`, `/app/startup/status` | Role switcher (Investor ⇄ Startup) in the app header. The address decides the role. Without demo mode, `/app` shows a "members only" page. |
+| **Demo mode** | `/demo` | Turns demo mode on, resets it and opens the tour at `/tour`. |
 | Admin | `/admin`, `/admin/review/[id]` | Needs `PUENTE_ADMIN_PASSWORD` (below). |
-| Recorded walkthrough | `/tour` | The auto-playing video tour from the first brief. |
+| **Tour** | `/tour` | The guided walkthrough (below). It never plays on its own. |
 
 ## Demo mode
 
 - **Start it:** click the yellow **▶ Probar la demo / Try the demo** button in the website header, open `/demo`, or pick "Take the 2-minute tour" in the website map's prompt. Inside the app, the yellow **▶ Ver el tour / Take the tour** button restarts it, and a small "New here? Take the tour" card appears until it's dismissed (remembered in the browser).
 - **The banner** says "Demo – all companies and people shown are fictional sample data" and has three buttons: **Reiniciar demo / Reset demo** (restores every inbox, intro, pipeline and profile edit), **Tour** and **Salir / Exit**.
 - **No backend.** Demo state lives in memory in the browser (`lib/demo-store.tsx`). Nothing is saved.
-- **The tour** (`lib/guided-tour.ts`, `components/demo/GuidedTour.tsx`): 12 steps on the live app, about 2–3 minutes at a reading pace.
-  1. Who we are
-  2. How it works
-  3. The two sides (role switcher)
-  4. The map
-  5. Filters
-  6. Startup cards
-  7. Startup profile
-  8. Inbox
-  9. Pipeline
-  10. The founder's side
-  11. Your firm on the map (the a16z demo profile)
-  12. Close, with "Explore the app" and "Apply"
-- **How each step looks:** the rest of the page is dimmed and blurred, and the highlighted element has a softly pulsing outline. An explanation card sits beside it, never on top of it (a bottom sheet on phones). Nothing sweeps across the screen: the outline and card fade in where they're needed. The map doesn't zoom, and the page only scrolls when the next element is off screen (smoothly, and only as far as needed).
-- **Moving through it:** **Next** or **→** moves on; **Back** or **←** goes back; the progress bar shows "Step 4 of 12" and its segments jump to any step. **Autoplay** (7 seconds a step) is optional. **Skip tour** (top right) or **Esc** drops you into the Investor view, and **Replay tour** stays in the corner.
-- **"Try it" steps (3, 5, 6, 8)** ask the viewer to click the real button and wait for them: the role switcher, the "Medellín" filter (on a phone, open "Filtros" first), the startup card, and "Accept". **Next** ("Do it for me") or Autoplay does it for them.
-- **Resilient:** a step whose element hasn't appeared within 1 second is skipped. With `prefers-reduced-motion`, nothing moves or pulses.
-- **Editing it:** the text is under `demoTour.steps` in `locales/*.json`; the order, targets and "Try it" actions are in `lib/guided-tour.ts`.
+- **The tour** is at `/tour`; see [The tour](#the-tour) below.
 - **The a16z profile** (`data/samples/demo-a16z.json`) is tagged "Demo profile – not a member". It uses only public facts: the name, Menlo Park, CA, and an early-to-growth description. It has no logo (a text badge instead), no cheque size, no portfolio, no partners and no "Verified" badge. It appears only in demo mode. Delete the file and its two references in `lib/sample-data.ts` to remove it.
 
 ## Sample data, and how to swap it for real data
@@ -96,13 +79,40 @@ Logos are generated, not stored: `components/brand/Brand.tsx` draws each startup
 ## Before showing it live: 1-minute checklist
 
 1. Run `npm run build && npm run start` and use **http://localhost:3000**. It's smoother than `npm run dev`. Or use the deployed link.
-2. Open the home page and scroll to the map once, then open `/demo` and click through it once. This loads the map tiles and every page.
+2. Open `/tour` once and wait for **Empezar tour / Start tour** to light up. That means the map and fonts have loaded.
 3. Pick the language (**EN / ES**) and the light or dark theme. Both are remembered.
-4. Press **Reiniciar demo** in the yellow banner. Start from the home page and click **▶ Probar la demo / Try the demo**.
-5. Decide how you'll drive it: **Next** / **→** at your own pace (recommended when you're talking), or switch on **Autoplay** in the tour card. At the "Try it" steps, let them click the real button, or press **Do it for me**.
-6. Phone: check one run at 390 px (Chrome DevTools device toolbar), or on your phone on the same Wi-Fi at `http://<your-computer's-IP>:3000`.
-7. Know your exits: **Esc** or **Skip tour** goes to the app; **Replay tour** is in the corner.
-8. Say that every company and person shown is fictional sample data, and that the a16z profile is a demo profile, not a member.
+4. Drive it with **Next** or **→** at your own pace. Each step plays once and then waits for you; nothing moves on by itself.
+5. Phone: check one run at 390 px (Chrome DevTools device toolbar), or on your phone on the same Wi-Fi at `http://<your-computer's-IP>:3000`.
+6. Know your exits: **Esc** or **×** leaves the tour; the last step has **Ir a la app / Open the app** and **Aplicar / Apply**.
+7. Say that every company and person shown is fictional sample data, that the programme deadlines are fictional samples until real ones are added, and that the a16z profile is a demo profile, not a member.
+
+## The app's Home page
+
+`/app` is the first page after login, for both roles.
+
+- **News feed** (`lib/feed.ts`, `components/platform/HomeFeed.tsx`), with filter chips for All, Rounds, Deadlines, New members and Events. Each card has an icon, a title, one line of detail, a date and a link. Upcoming deadlines and events come first (soonest first), then news (newest first). The feed contains:
+  - sample member rounds (`data/samples/feed.sample.json`), tagged "Sample";
+  - **verified** public deals from `data/deals.json` only, each linking to its source;
+  - programme deadlines from `data/programmes.json` (see below);
+  - the four most recently verified sample startups, with city, sector and verified date;
+  - the two planned events, marked "Planned".
+- **Right column:** "Upcoming deadlines" with a countdown in days and hours, "Your top 3 matches" linking to Matches, and "Your intro requests" with their status.
+- **Bell** in the app header, showing the top 5 feed items with an unread count. Opening it marks them as read for the session.
+
+### Programme deadlines: `data/programmes.json`
+
+It starts empty (`[]`). Add only real programmes whose deadline you have checked at the source:
+
+```json
+[
+  { "name": "Programme name", "type": "accelerator", "deadline": "2026-12-01", "url": "https://source-of-the-call", "status": "verified" }
+]
+```
+
+- `type` is one of `incubator`, `accelerator`, `venture_studio`, `grant` or `competition`.
+- Only `"status": "verified"` entries are shown. Use `"to_verify"` for anything you haven't checked yet.
+- Past deadlines drop off on their own.
+- While there are no verified entries, the feed shows three clearly fictional programmes from `data/samples/programmes.sample.json` (Cantera Labs, Incubadora Guadual and Semillero Caribe), tagged "Sample". As soon as one real verified entry exists, all three samples disappear. Never add a deadline for a real programme without a source.
 
 ## Member types and field visibility
 
@@ -120,7 +130,7 @@ How it's enforced:
 - Admin data stays in `private/applications.json`. Only `/admin` pages and `/api/admin/*` read it, after checking the signed admin cookie.
 - Consent records (policy version and date) are never sent to the browser.
 - The CSV export (`/api/admin/export?type=startup|investor|incubator`) includes public and members-only profile fields of approved, open members. It excludes contact details, consent records and all vetting data.
-- The tour shows the logged-in demo view, so it receives the sample members-only view **without contact details**.
+- The tour's map uses the public projection; its app screens use the sample files, which carry no contact details.
 
 **The demo login is not real authentication.** Anyone can start the demo session; it exists to show the logged-in experience with sample data.
 
@@ -195,4 +205,21 @@ The city portals (Datos Abiertos Bogotá, GeoMedellín) were unreachable from th
 
 ## The tour
 
-`/tour` plays for about 85 seconds. Space pauses and the arrow keys step through it. With `prefers-reduced-motion`, the motion is replaced by fades. The script is in `lib/tour-script.ts`. Before recording, open the tour once so the map tiles are cached, then press Restart.
+`/tour` is one page. Every screen is a state of that page, not a route, so nothing reloads between steps.
+
+- **It never plays on its own.** It opens on a start screen. **Empezar tour / Start tour** lights up once the map and fonts have loaded; everything else is already mounted behind it, so step 1 starts ready.
+- **Each step plays one short cursor sequence and then stops.** Move on with **Next**, **→** or **space**; go back with **Back** or **←**. **Restart** starts again, and **Esc** or **×** exits. Back shows the end state of the previous step. Next in the middle of a sequence completes the current step at once and starts the next one.
+- **The cursor** waits until its target exists and has stopped moving (several frames at the same position), and scrolls only if the target is off screen, only as far as needed. It moves on a straight spring (stiffness 300, damping 30, about half a second). When the target is far away, it reappears beside it rather than sweeping across the screen. It only clicks elements on screen, and it steps away when the screen changes. Only transform and opacity animate. With `prefers-reduced-motion`, the cursor jumps and screens swap with short fades.
+- **The 10 steps:**
+  1. The problem statistic on the home page.
+  2. The public map over Medellín, with the gap view switched on.
+  3. A member opened while logged out: contact details are locked and the join prompt shows.
+  4. "Try the demo account", which opens the app's Home page as Totumo Agro (sample).
+  5. The Deadlines filter, and the countdown.
+  6. Matches: Sabanero Ventures first, opened to show its reasons.
+  7. An intro request with a short note. The status moves to Accepted (simulated).
+  8. The switch to the investor view (Ladera Ventures).
+  9. A diaspora angel and mentor (Mariana Pacheco, London → Barranquilla).
+  10. End card, with Apply and Open the app.
+- **Editing it:** the steps are data in `lib/walkthrough.ts`; the screens and controls are in `components/tour/Walkthrough.tsx`, and the cursor is in `components/tour/WalkCursor.tsx`. The captions are under `walkthrough.captions` in `locales/*.json`, one per step, and each describes what is on screen at the end of that step.
+- `/demo`, **Probar la demo**, **Ver el tour** and the banner's **Tour** button all open it.

@@ -83,9 +83,11 @@ interface MapViewProps {
   lineProgress?: number;
   focus?: Focus;
   className?: string;
+  /** Called once the map and its first tiles have loaded. */
+  onReady?: () => void;
 }
 
-export default function MapView({ layers, filters = DEFAULT_FILTERS, selected, onSelect, lineProgress, focus = "colombia", className = "" }: MapViewProps) {
+export default function MapView({ layers, filters = DEFAULT_FILTERS, selected, onSelect, lineProgress, focus = "colombia", className = "", onReady }: MapViewProps) {
   const { t, locale } = useI18n();
   const theme = useTheme();
   const reduce = useReducedMotion();
@@ -132,7 +134,10 @@ export default function MapView({ layers, filters = DEFAULT_FILTERS, selected, o
         ref={mapRef}
         initialViewState={VIEWS[focus]}
         mapStyle={STYLES[theme]}
-        onLoad={() => setLoaded(true)}
+        onLoad={() => {
+          setLoaded(true);
+          onReady?.();
+        }}
         interactiveLayerIds={layers.gap ? ["gap-fill"] : []}
         onClick={onClick}
         attributionControl={{ compact: true }}

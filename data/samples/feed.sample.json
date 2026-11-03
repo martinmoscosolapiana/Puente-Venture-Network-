@@ -1,0 +1,8 @@
+{
+  "_note": "Fictional rounds raised by sample members, for the demo's Home feed. Every company is fictional; each item is tagged as a sample.",
+  "memberRounds": [
+    { "id": "r-pizarra", "memberId": "pizarra-viva", "date": "2026-10-22", "amountUSD": 150000, "round": { "en": "pre-seed", "es": "pre-semilla" } },
+    { "id": "r-cargamula", "memberId": "cargamula", "date": "2026-10-14", "amountUSD": 400000, "round": { "en": "seed extension", "es": "extensión semilla" } },
+    { "id": "r-ondina", "memberId": "ondina-salud", "date": "2026-09-30", "amountUSD": 650000, "round": { "en": "seed", "es": "semilla" } }
+  ]
+}

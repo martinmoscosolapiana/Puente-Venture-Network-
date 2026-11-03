@@ -31,7 +31,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('puente.theme');
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const pub = await publicDirectory();
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

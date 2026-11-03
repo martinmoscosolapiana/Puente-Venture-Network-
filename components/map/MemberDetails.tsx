@@ -100,7 +100,7 @@ export function MemberDetails({ member: m, view, onApply, onDemo }: { member: Me
                 </button>
               )}
               {onDemo && (
-                <button type="button" onClick={onDemo} className="rounded-full border border-ink/25 px-3 py-1 text-xs font-medium">
+                <button type="button" onClick={onDemo} data-tour="lock-demo" className="rounded-full border border-ink/25 px-3 py-1 text-xs font-medium">
                   {t("map.lockedDemo")}
                 </button>
               )}

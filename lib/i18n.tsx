@@ -6,7 +6,8 @@ import es from "@/locales/es.json";
 import type { Bilingual, Locale } from "@/types";
 
 const dictionaries = { en, es } as const;
-const STORAGE_KEY = "puente.locale";
+// Bumped when the default changed to English, so earlier visits saved under Spanish start in English too.
+const STORAGE_KEY = "puente.locale.v2";
 
 type Vars = Record<string, string | number>;
 
@@ -36,15 +37,15 @@ export function fill(template: string, vars?: Vars) {
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  // Spanish first: the site defaults to Spanish until the visitor picks English.
-  const [locale, setLocaleState] = useState<Locale>("es");
+  // English first: the site defaults to English until the visitor picks Spanish.
+  const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "en" || saved === "es") setLocaleState(saved);
     } catch {
-      /* storage unavailable: stay on Spanish */
+      /* storage unavailable: stay on English */
     }
   }, []);
 

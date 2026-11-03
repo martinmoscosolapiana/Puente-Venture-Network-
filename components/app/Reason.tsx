@@ -1,13 +1,12 @@
 "use client";
 
-import { memberViewById, useDirectory } from "@/lib/directory";
 import { useI18n } from "@/lib/i18n";
+import { investorById } from "@/lib/sample-data";
 import type { MatchReason } from "@/types";
 
 /** Turns a reason (key + raw values) into a sentence in the current language. */
 export function useReasonText() {
   const { t, pick } = useI18n();
-  const { members } = useDirectory();
   return (r: MatchReason) => {
     const template = t(`app.reasons.${r.key}`);
     // Sector and stage names are lower case mid-sentence ("Backed 3 agritech companies at seed").
@@ -17,8 +16,7 @@ export function useReasonText() {
     if (typeof r.vars.stage === "string") vars.stage = lower(t(`stages.${r.vars.stage}`), "stage");
     if (typeof r.vars.region === "string") vars.region = t(`regions.${r.vars.region}`);
     if (r.vars.availabilityId) {
-      const ref = memberViewById(members, String(r.vars.availabilityId));
-      const a = ref?.type === "investor" ? ref.members.availability : null;
+      const a = investorById(String(r.vars.availabilityId))?.members.availability ?? null;
       vars.availability = a ? pick(a).toLowerCase() : t("app.onRequest");
     }
     return t(`app.reasons.${r.key}`, vars);

@@ -27,6 +27,8 @@ interface DemoState {
   conversations: Conversation[];
   pipeline: Record<string, PipelineColumn>;
   edits: ProfileEdits;
+  /** Feed items already seen in the bell. */
+  seenFeed: string[];
 }
 
 const initialState = (): DemoState => ({
@@ -36,6 +38,7 @@ const initialState = (): DemoState => ({
   conversations: structuredClone(initialConversations),
   pipeline: { cargamula: "talking", "paramo-carbono": "talking", "torno-vigia": "watching", "vereda-pay": "passed" },
   edits: {},
+  seenFeed: [],
 });
 
 interface DemoStore extends DemoState {
@@ -52,6 +55,7 @@ interface DemoStore extends DemoState {
   contact: (otherId: string, text: string, intro: boolean) => string;
   moveInPipeline: (startupId: string, col: PipelineColumn | null) => void;
   setEdits: (e: ProfileEdits) => void;
+  markFeedSeen: (ids: string[]) => void;
 }
 
 const Ctx = createContext<DemoStore | null>(null);
@@ -119,6 +123,7 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const setEdits = useCallback((edits: ProfileEdits) => setState((s) => ({ ...s, edits: { ...s.edits, ...edits } })), []);
+  const markFeedSeen = useCallback((ids: string[]) => setState((s) => ({ ...s, seenFeed: Array.from(new Set([...s.seenFeed, ...ids])) })), []);
 
   const value = useMemo<DemoStore>(() => {
     const myConversations = state.conversations
@@ -137,8 +142,9 @@ export function DemoStoreProvider({ children }: { children: React.ReactNode }) {
       contact,
       moveInPipeline,
       setEdits,
+      markFeedSeen,
     };
-  }, [state, isMine, me, setRole, setInvestor, reset, markRead, setIntro, send, contact, moveInPipeline, setEdits]);
+  }, [state, isMine, me, setRole, setInvestor, reset, markRead, setIntro, send, contact, moveInPipeline, setEdits, markFeedSeen]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

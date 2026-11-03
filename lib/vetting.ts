@@ -122,6 +122,8 @@ export function isVerificationCurrent(verifiedAt: string | null, today = new Dat
 export const PERSONAL_EMAIL_DOMAINS = [
   "gmail.com", "googlemail.com", "hotmail.com", "hotmail.es", "outlook.com", "outlook.es", "live.com",
   "yahoo.com", "yahoo.es", "icloud.com", "me.com", "aol.com", "proton.me", "protonmail.com", "gmx.com",
+  // Invented free-mail domain used by the sample data in place of a real provider.
+  "freemail.example",
 ];
 
 export function isCompanyEmail(email: string) {

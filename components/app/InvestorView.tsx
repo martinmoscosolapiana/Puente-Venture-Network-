@@ -12,8 +12,8 @@ import type { Directory } from "@/types";
 import { MiniMap } from "./MiniMap";
 import { ReasonList } from "./Reason";
 
-/** The other side of the network: the demo fund sees startups outside its usual regions. */
-export function InvestorView({ directory, lit = true }: { directory: Directory; lit?: boolean }) {
+/** The other side of the network: the demo fund sees startups outside its usual regions. `asideFirst` (the tour) puts the aside first on phones and keeps it from sticking. */
+export function InvestorView({ directory, lit = true, asideExtra, asideFirst }: { directory: Directory; lit?: boolean; asideExtra?: React.ReactNode; asideFirst?: boolean }) {
   const { t, pick, locale } = useI18n();
   const inv = directory.investors.find((i) => i.id === DEMO_INVESTOR_ID)!;
   const list = useMemo(() => startupsForInvestor(inv, directory.startups), [inv, directory]);
@@ -63,7 +63,7 @@ export function InvestorView({ directory, lit = true }: { directory: Directory; 
           ))}
         </ul>
       </div>
-      <aside className="lg:sticky lg:top-20 lg:self-start">
+      <aside className={asideFirst ? "order-first lg:order-none" : "lg:sticky lg:top-20 lg:self-start"}>
         <div className="rounded-2xl border border-line bg-surface p-4" data-tour="mini-map">
           <div className="mx-auto aspect-[497/676] max-w-[16rem]">
             <MiniMap
@@ -78,6 +78,7 @@ export function InvestorView({ directory, lit = true }: { directory: Directory; 
             <li className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-muted opacity-50" />{t("app.investorInside")}</li>
           </ul>
         </div>
+        {asideExtra}
       </aside>
     </div>
   );

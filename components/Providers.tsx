@@ -2,7 +2,6 @@
 
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
-import { GuidedTourProvider } from "@/components/demo/GuidedTour";
 import { DemoProvider } from "@/lib/demo";
 import { DemoStoreProvider } from "@/lib/demo-store";
 import { DirectoryProvider } from "@/lib/directory";
@@ -31,7 +30,7 @@ export function Providers({ pub, children }: { pub: PublicDirectory; children: R
         <DemoStoreProvider>
           <DirectoryProvider pub={pub}>
             <MotionConfig reducedMotion="user">
-              <GuidedTourProvider>{children}</GuidedTourProvider>
+              {children}
             </MotionConfig>
           </DirectoryProvider>
         </DemoStoreProvider>

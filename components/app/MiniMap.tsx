@@ -27,24 +27,18 @@ export function MiniMap({ points, lit, home }: { points: MiniMapPoint[]; lit: bo
         const on = lit && p.highlight;
         return (
           <g key={p.id}>
+            {/* Highlights grow and fade with transform and opacity only. */}
             <motion.circle
               cx={x}
               cy={y}
-              initial={false}
-              animate={{ r: on ? 26 : 0, opacity: on ? 0.22 : 0 }}
-              transition={{ delay: on ? i * 0.15 : 0, duration: 0.6 }}
+              r={26}
               fill="var(--clay)"
-            />
-            <motion.circle
-              cx={x}
-              cy={y}
-              r="8"
               initial={false}
-              animate={{ fill: on ? "var(--clay)" : "var(--muted)", opacity: p.highlight ? 1 : 0.45 }}
-              transition={{ delay: on ? i * 0.15 : 0, duration: 0.4 }}
-              stroke="var(--paper)"
-              strokeWidth="3"
+              animate={{ scale: on ? 1 : 0, opacity: on ? 0.22 : 0 }}
+              transition={{ delay: on ? i * 0.12 : 0, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformBox: "fill-box", transformOrigin: "center" }}
             />
+            <circle cx={x} cy={y} r="8" fill={on ? "var(--clay)" : "var(--muted)"} opacity={p.highlight ? 1 : 0.45} stroke="var(--paper)" strokeWidth="3" />
           </g>
         );
       })}

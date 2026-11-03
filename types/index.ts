@@ -323,3 +323,32 @@ export interface Match {
   score: number;
   reasons: MatchReason[];
 }
+
+/* ---------- Programmes and the Home feed ---------- */
+
+/** A programme deadline. Real ones go in data/programmes.json with a source URL; only "verified" ones are shown. */
+export interface Programme {
+  name: string;
+  type: "incubator" | "accelerator" | "venture_studio" | "grant" | "competition";
+  /** "2026-11-20" */
+  deadline: string;
+  url: string;
+  status: "verified" | "to_verify";
+}
+
+export type FeedKind = "memberRound" | "deal" | "deadline" | "newMember" | "event";
+export type FeedFilter = "all" | "rounds" | "deadlines" | "members" | "events";
+
+export interface FeedItem {
+  id: string;
+  kind: FeedKind;
+  title: string;
+  detail: string;
+  /** For sorting and display: "2026-10-22", or "2026-12" for month-only events. */
+  date: string;
+  href: string;
+  external?: boolean;
+  /** Fictional sample content (tagged "Sample"). Real deals are never samples. */
+  sample: boolean;
+  planned?: boolean;
+}

@@ -1,13 +1,13 @@
+import { Walkthrough } from "@/components/tour/Walkthrough";
 import { DirectoryProvider } from "@/lib/directory";
-import { publicDirectory, tourDirectory } from "@/lib/server/projections";
-import { TourPlayer } from "@/components/tour/TourPlayer";
+import { publicDirectory } from "@/lib/server/projections";
 
-/** The tour shows the logged-in demo view, so it gets sample member data without contact details. */
+/** The guided tour. The map uses the public directory; the app scenes use sample data only. */
 export default async function TourPage() {
-  const [pub, directory] = await Promise.all([publicDirectory(), tourDirectory()]);
+  const pub = await publicDirectory();
   return (
-    <DirectoryProvider pub={pub} preset={directory}>
-      <TourPlayer directory={directory} />
+    <DirectoryProvider pub={pub}>
+      <Walkthrough />
     </DirectoryProvider>
   );
 }

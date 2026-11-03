@@ -31,6 +31,7 @@
   },
   "demoBanner": "Cuenta demo con datos de ejemplo",
   "sampleTag": "Perfil de ejemplo",
+  "sampleTagShort": "Ejemplo",
   "common": {
     "apply": "Aplicar",
     "source": "Fuente",
@@ -314,24 +315,6 @@
     "contact": "Contacto"
   },
   "tour": {
-    "captions": [
-      "Medellín crea el 30% de las startups de Colombia, pero recibe el 6,2% del capital.",
-      "Puente muestra a dónde va el capital, y a dónde no.",
-      "Cualquiera puede ver la red. Solo los miembros verificados pueden contactarse.",
-      "Con sesión iniciada como una fundadora de ejemplo en Barranquilla.",
-      "Coincidencias con IA, mostrando sus razones.",
-      "Las presentaciones se piden, nunca se imponen.",
-      "Los inversionistas descubren startups verificadas más allá de su red habitual.",
-      "Colombianos en el exterior invierten y mentorean en casa.",
-      "Puente Venture Network."
-    ],
-    "play": "Reproducir",
-    "pause": "Pausar",
-    "next": "Siguiente",
-    "previous": "Anterior",
-    "restart": "Reiniciar",
-    "step": "Paso {n} de {total}",
-    "keys": "Espacio para pausar · flechas para avanzar",
     "builtBy": "Hecho por Martin Moscoso Lapiana",
     "endSamples": "Los perfiles mostrados son ejemplos ficticios."
   },
@@ -974,83 +957,6 @@
     "tour": "Tour",
     "exit": "Salir"
   },
-  "demoTour": {
-    "steps": {
-      "intro": {
-        "title": "Bienvenido a Puente",
-        "body": "Puente es una red verificada que conecta inversionistas, en Colombia y en el exterior, incluida la diáspora, con startups colombianas. El capital y los contactos se concentran en pocos lugares y son difíciles de alcanzar; Puente verifica a cada miembro y hace visibles las conexiones."
-      },
-      "how": {
-        "title": "Cómo funciona",
-        "body": "Tres pasos, los mismos para startups, inversionistas y aceleradoras."
-      },
-      "roles": {
-        "title": "Dos lados de la red",
-        "body": "La app tiene dos vistas. Como inversionista descubres startups, revisas tu bandeja y llevas tu pipeline. Como startup encuentras inversionistas y sigues tu aplicación.",
-        "try": "Pruébalo: toca \"Inversionista\"."
-      },
-      "map": {
-        "title": "El mapa",
-        "body": "Quién está construyendo y dónde. Cada punto es una startup verificada, con color por sector. A la derecha, los inversionistas en el exterior con un arco hacia Colombia."
-      },
-      "filters": {
-        "title": "Filtros",
-        "body": "Acota por sector, etapa, ciudad, si está levantando capital, tamaño de la ronda (en USD o COP) y más. Ya aplicamos semilla, fintech y levantando capital. Los filtros quedan en el enlace, así que la búsqueda se comparte.",
-        "try": "Pruébalo: toca \"Medellín (Antioquia)\" en los filtros. En el teléfono, abre primero \"Filtros\"."
-      },
-      "cards": {
-        "title": "Tarjetas de startup",
-        "body": "Cada startup se ve distinta para reconocerla de un vistazo: logo y colores propios, un número destacado, \"Levantando ahora\" si tiene ronda abierta y \"Verificado\" con el mes de su última verificación.",
-        "try": "Pruébalo: abre la tarjeta."
-      },
-      "profile": {
-        "title": "El perfil",
-        "body": "Métricas clave, equipo, historia de tracción y detalles de la ronda. Desde aquí pides una presentación o escribes directamente; el data room se abre si la startup acepta."
-      },
-      "inbox": {
-        "title": "La bandeja",
-        "body": "Mensajes de startups que te escribieron. Una solicitud de presentación se acepta o se declina: aceptar abre la conversación, declinar la cierra con respeto. Nadie recibe spam.",
-        "try": "Pruébalo: toca \"Aceptar\"."
-      },
-      "pipeline": {
-        "title": "Pipeline",
-        "body": "Las startups que guardas, en tres columnas: Observando, Conversando y Descartadas. Muévelas con las flechas a medida que avanzan."
-      },
-      "startup": {
-        "title": "Del lado del fundador",
-        "body": "Los fundadores buscan inversionistas con filtros (cheque en USD o COP, etapa, sector, diáspora) y ven por qué cada uno encaja. En \"Estado\" siguen su aplicación: aplicó, en revisión, llamada, verificada."
-      },
-      "firm": {
-        "title": "Tu firma en el mapa",
-        "body": "Ahora ves Puente como el perfil demo de a16z, que no es miembro. Su tarjeta aparece entre los inversionistas en el exterior, con un arco de Estados Unidos a Colombia, y su bandeja tiene mensajes de startups ficticias."
-      },
-      "close": {
-        "title": "Colombia primero, luego la región",
-        "body": "Capital de la diáspora y de la región, una comunidad verificada y conexiones justas para el talento de todo el país."
-      }
-    },
-    "how": {
-      "apply": "Aplica",
-      "applyBody": "10 minutos",
-      "verified": "Verificado",
-      "verifiedBody": "Requisitos y llamada",
-      "connect": "Conecta",
-      "connectBody": "Filtros y presentaciones"
-    },
-    "stepOf": "Paso {n} de {total}",
-    "autoplay": "Reproducción automática",
-    "next": "Siguiente",
-    "back": "Atrás",
-    "doIt": "Hazlo por mí",
-    "tryDone": "¡Listo! Seguimos…",
-    "firmInbox": "Ver la bandeja de a16z →",
-    "skip": "Saltar tour",
-    "replay": "Repetir tour",
-    "explore": "Explorar la app",
-    "apply": "Aplicar",
-    "progress": "Progreso del tour",
-    "goTo": "Ir al paso {n}"
-  },
   "platform": {
     "roles": {
       "investor": "Inversionista",
@@ -1064,7 +970,10 @@
       "pipeline": "Pipeline",
       "profile": "Mi perfil",
       "investors": "Inversionistas",
-      "status": "Estado"
+      "status": "Estado",
+      "home": "Inicio",
+      "map": "Mapa",
+      "matches": "Coincidencias"
     },
     "unread": "{n} sin leer",
     "gateTitle": "La app es para miembros verificados",
@@ -1151,5 +1060,91 @@
     "takeTour": "Ver el tour",
     "newHere": "¿Nuevo aquí? Haz el tour.",
     "newHereCta": "Empezar"
+  },
+  "feed": {
+    "title": "Novedades",
+    "hello": "Hola, {name}",
+    "lede": "Lo nuevo en la red: rondas, convocatorias, miembros y eventos.",
+    "filters": {
+      "all": "Todo",
+      "rounds": "Rondas",
+      "deadlines": "Convocatorias",
+      "members": "Nuevos miembros",
+      "events": "Eventos"
+    },
+    "memberRound": "{name} levanta {amount} ({round})",
+    "deadline": "Cierre de convocatoria: {name}",
+    "newMember": "Nueva startup aceptada: {name}",
+    "programmeTypes": {
+      "incubator": "Incubadora",
+      "accelerator": "Aceleradora",
+      "venture_studio": "Venture studio",
+      "grant": "Convocatoria de fondos",
+      "competition": "Competencia"
+    },
+    "link": {
+      "memberRound": "Ver startup",
+      "deadline": "Ver convocatoria",
+      "newMember": "Ver perfil",
+      "event": "Ver evento"
+    },
+    "source": "Fuente",
+    "empty": "Nada por aquí todavía.",
+    "emptyRounds": "Todavía no hay rondas.",
+    "dealsNote": "Las rondas públicas solo aparecen cuando están verificadas con su fuente.",
+    "sampleDeadlinesNote": "Estas convocatorias son ejemplos ficticios. Las reales aparecerán cuando estén verificadas.",
+    "upcoming": "Próximos cierres",
+    "d": "d",
+    "h": "h",
+    "daysLeft": "Faltan {d} días y {h} horas",
+    "noDeadlines": "No hay cierres próximos.",
+    "samplePrograms": "Programas de ejemplo, no reales.",
+    "topMatches": "Tus 3 mejores coincidencias",
+    "seeMatches": "Ver coincidencias",
+    "intros": "Tus solicitudes de presentación",
+    "introStatus": {
+      "pending": "Solicitada",
+      "accepted": "Aceptada",
+      "declined": "Rechazada"
+    },
+    "noIntros": "Aún no has pedido presentaciones.",
+    "bell": "Notificaciones",
+    "bellUnread": "Notificaciones: {n} sin leer",
+    "latest": "Lo último",
+    "seeAll": "Ver todo en Inicio"
+  },
+  "walkthrough": {
+    "title": "Tour de Puente",
+    "lede": "Diez pasos, a tu ritmo. Avanzas con Siguiente o con la flecha derecha.",
+    "start": "Empezar tour",
+    "loading": "Preparando…",
+    "step": "Paso {n} de {total}",
+    "next": "Siguiente",
+    "back": "Anterior",
+    "restart": "Reiniciar",
+    "exit": "Salir del tour",
+    "finish": "Ir a la app",
+    "keys": "→ o espacio: siguiente · ←: anterior · Esc: salir",
+    "samples": "Todas las empresas y personas son ejemplos ficticios.",
+    "captions": [
+      "En la página de inicio, el problema: Medellín crea el 30% de las startups de Colombia y recibe el 6,2% del capital.",
+      "El mapa público de la red, en Medellín. Al activar «Vista de brecha», las comunas con startups pero sin capital se ven en rojo.",
+      "Sin iniciar sesión, cualquiera puede abrir un miembro. Los datos de contacto están bloqueados y aparece la invitación a unirse.",
+      "«Probar la cuenta demo» abre la app como Totumo Agro, una startup de ejemplo en Barranquilla. Esta es su página de Inicio.",
+      "El filtro «Convocatorias» deja solo los cierres, y «Próximos cierres» cuenta los días que faltan para cada uno.",
+      "En Coincidencias, Sabanero Ventures aparece primero. Al abrirla se ven las razones de la coincidencia.",
+      "Totumo Agro pide una presentación con una nota corta. La solicitud pasa a «Aceptada» (simulado).",
+      "Ahora la vista de inversionista: Ladera Ventures ve startups verificadas fuera de sus regiones habituales.",
+      "Entre los coinversionistas en el exterior está Mariana Pacheco, ángel y mentora en Londres, de Barranquilla.",
+      "Eso es Puente. Aplica a la cohorte fundadora o explora la app demo por tu cuenta."
+    ],
+    "introNote": "Hola, soy Laura de Totumo Agro. Manejamos cadena de frío para 340 productores de fruta en la Costa Caribe. Nos interesa conversar sobre nuestra ronda semilla.",
+    "abroad": "Coinversionistas en el exterior",
+    "gapToggle": "Brecha de capital",
+    "layers": "Capas",
+    "members": "Miembros",
+    "endTitle": "Un puente entre el talento y el capital.",
+    "endApply": "Aplicar a Puente",
+    "pickMatch": "Abre una coincidencia para ver por qué aparece."
   }
 }

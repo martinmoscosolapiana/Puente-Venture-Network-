@@ -60,10 +60,3 @@ export async function memberDirectory(): Promise<Directory> {
     incubators: open(m.incubators).map(toMemberView),
   };
 }
-
-/** Member view without contact details, for the public demo tour. */
-export async function tourDirectory(): Promise<Directory> {
-  const d = await memberDirectory();
-  const strip = <T extends { contact: unknown }>(x: T) => ({ ...x, contact: { email: "" } });
-  return { startups: d.startups.map(strip), investors: d.investors.map(strip), incubators: d.incubators.map(strip) };
-}
