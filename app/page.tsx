@@ -1,19 +1,16 @@
 "use client";
 
-import { NetworkMapSection } from "@/components/site/NetworkMapSection";
-import { Ecosystem, FAQ, FinalCTA, Hero, HowItWorks, Problem, TrustSection, WhoFor } from "@/components/site/Sections";
+import { FAQ, FinalCTA, Hero, HowItWorks, TrustSection, WhatIs, WhoFor } from "@/components/site/Sections";
 
-/** The public website: sales-led, no private information. */
+/** The public website. */
 export default function Home() {
   return (
     <>
       <Hero />
-      <NetworkMapSection />
-      <Problem />
+      <WhatIs />
       <HowItWorks />
       <WhoFor />
       <TrustSection />
-      <Ecosystem />
       <FAQ />
       <FinalCTA />
     </>

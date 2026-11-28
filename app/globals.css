@@ -1,43 +1,31 @@
 @import "tailwindcss";
 
-/* Dark mode follows data-theme on <html> (set before paint from the saved choice or the system). */
+/* Puente is a light-only brand: dark green sections carry the contrast instead of a dark mode. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --paper: #f3eee4;
-  --surface: #fbf8f1;
-  --ink: #1b1a17;
-  --muted: #69655b;
-  --line: #ddd4c3;
-  --green: #1f4d3a;
-  --green-soft: #dfe8e0;
-  --clay: #b0532c;
-  --clay-soft: #f1ddd0;
-  --ochre: #a77a1f;
-  --contour: #1f4d3a;
-  /* Bold accents: amarillo maíz, azul Caribe, rojo achiote */
-  --maiz: #f2b807;
-  --caribe: #0b6e8e;
-  --achiote: #c23e22;
-  color-scheme: light;
-}
+  /* Brand palette */
+  --verde: #0b5d3b; /* Verde Puente – primary */
+  --bosque: #08442b; /* Bosque – dark sections, footer */
+  --menta: #7fd3a0; /* Menta – accents on dark (use on Bosque; on Verde only for large text) */
+  --niebla: #eef7f1; /* Niebla – light section backgrounds */
 
-[data-theme="dark"] {
-  --paper: #11140f;
-  --surface: #191d16;
-  --ink: #ece6da;
-  --muted: #a39d90;
-  --line: #2d3229;
-  --green: #74ad8e;
-  --green-soft: #1f3128;
-  --clay: #dc7b4f;
-  --clay-soft: #3a2419;
-  --ochre: #d6a74a;
-  --contour: #74ad8e;
-  --maiz: #f2c230;
-  --caribe: #5bb8d6;
-  --achiote: #ef7a5c;
-  color-scheme: dark;
+  /* Semantic tokens (names kept so existing components keep working) */
+  --paper: #ffffff;
+  --surface: var(--niebla);
+  --ink: #14231b;
+  --muted: #4b5b53;
+  --line: #d5e6db;
+  --green: var(--verde);
+  --green-soft: #dcefe3;
+  --clay: #a2401f;
+  --clay-soft: #f6e3da;
+  --ochre: #7a5a00;
+  --contour: var(--verde);
+  --maiz: var(--menta);
+  --caribe: var(--verde);
+  --achiote: var(--bosque);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -54,8 +42,13 @@
   --color-maiz: var(--maiz);
   --color-caribe: var(--caribe);
   --color-achiote: var(--achiote);
+  --color-verde: var(--verde);
+  --color-bosque: var(--bosque);
+  --color-menta: var(--menta);
+  --color-niebla: var(--niebla);
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-fraunces);
+  --font-serif: var(--font-grotesk);
+  --font-display: var(--font-grotesk);
 }
 
 html,
@@ -72,16 +65,17 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-fraunces), Georgia, serif;
-  letter-spacing: -0.01em;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background: var(--clay-soft);
+  background: var(--menta);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--clay);
+  outline: 2px solid var(--verde);
   outline-offset: 2px;
 }
 
@@ -93,9 +87,6 @@ h3 {
 }
 .maplibregl-ctrl-group button + button {
   border-top-color: var(--line) !important;
-}
-[data-theme="dark"] .maplibregl-ctrl-icon {
-  filter: invert(1);
 }
 .maplibregl-ctrl-attrib {
   font-size: 10px;
@@ -117,4 +108,9 @@ h3 {
   *::after {
     scroll-behavior: auto !important;
   }
+}
+
+/* Focus ring on dark (Bosque / Verde) sections */
+.on-dark :focus-visible {
+  outline-color: var(--menta);
 }

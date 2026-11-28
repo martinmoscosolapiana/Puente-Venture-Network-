@@ -1,24 +1,15 @@
-/** Fixed exchange rate used only to compare cheque sizes in filters. Edit here. */
-export const USD_COP_RATE = 4000;
+/** Version of the data policy at /privacidad. Bump it when the policy changes. */
+export const POLICY_VERSION = "2026-11";
 
-/** Version of the data policy at /privacidad. Stored with every consent. Bump it when the policy changes. */
-export const POLICY_VERSION = "2026-10";
-
-/** Data controller named in the policy. Sample placeholder until the legal entity exists. */
+/** Data controller named in the policy. */
 export const DATA_CONTROLLER = {
-  name: "Puente Venture Network (sample controller – legal entity to be confirmed)",
-  email: "datos@puente.example.com",
+  name: "Puente Venture Network",
+  email: "hola@puentenetwork.com",
   city: "Medellín, Colombia",
 };
 
-export const toUSD = (amount: number, currency: "USD" | "COP") => (currency === "COP" ? amount / USD_COP_RATE : amount);
-export const fromUSD = (usd: number, currency: "USD" | "COP") => (currency === "COP" ? usd * USD_COP_RATE : usd);
+/** Public contact address (Cloudflare Email Routing). Also receives applications via FormSubmit. */
+export const CONTACT_EMAIL = "hola@puentenetwork.com";
 
-/**
- * Ecosystem / partners section on the website. Keep false until real partners have given
- * written permission; then add them to content/partners.ts and set this to true.
- */
-export const SHOW_PARTNERS = false;
-
-/** Public contact address shown in the footer. Placeholder until a real inbox exists. */
-export const CONTACT_EMAIL = "hola@puente.example.com";
+/** FormSubmit AJAX endpoint for the /apply form. No API key; the first submission asks hola@ to confirm. */
+export const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;

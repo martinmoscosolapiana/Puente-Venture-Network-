@@ -46,7 +46,7 @@ export function HeroMap({ className = "" }: { className?: string }) {
   return (
     <svg viewBox={OUTLINE_VIEWBOX} className={className} role="img" aria-label="Map of Colombia with lines connecting Barranquilla, Medellín, Bogotá, Cali, Bucaramanga and Pereira">
       <path d={COLOMBIA_PATH} fill="var(--surface)" stroke="var(--green)" strokeOpacity="0.55" strokeWidth="1.5" strokeLinejoin="round" />
-      <g fill="none" stroke="var(--clay)" strokeWidth="2" strokeLinecap="round">
+      <g fill="none" stroke="var(--verde)" strokeWidth="2" strokeLinecap="round">
         {LINKS.map(([a, b], i) => (
           <motion.path
             key={`${a}-${b}`}
@@ -62,7 +62,7 @@ export function HeroMap({ className = "" }: { className?: string }) {
         const [ox, oy, anchor] = LABEL_OFFSET[c];
         return (
           <motion.g key={c} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 + i * 0.08, duration: 0.5 }}>
-            <circle cx={x} cy={y} r="9" fill="var(--clay)" opacity="0.18" />
+            <circle cx={x} cy={y} r="9" fill="var(--menta)" opacity="0.45" />
             <circle cx={x} cy={y} r="4.5" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
             <text x={x + ox} y={y + oy} textAnchor={anchor} fontSize="15" fill="var(--ink)" style={{ fontFamily: "var(--font-inter)" }}>
               {c}

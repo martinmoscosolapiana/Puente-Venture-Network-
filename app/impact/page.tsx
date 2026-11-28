@@ -14,8 +14,7 @@ export default function ImpactPage() {
           {[1, 2, 3, 4].map((n) => (
             <li key={n} className="flex flex-col rounded-2xl border border-line bg-surface p-6">
               <h2 className="text-xl font-semibold">{t(`impact.m${n}Title`)}</h2>
-              <p className="mt-2 flex-1 text-muted">{t(`impact.m${n}Def`)}</p>
-              <p className="mt-6 border-t border-line pt-4 font-serif text-2xl text-muted">{t("common.publishingFrom")}</p>
+              <p className="mt-2 text-muted">{t(`impact.m${n}Def`)}</p>
             </li>
           ))}
         </ul>

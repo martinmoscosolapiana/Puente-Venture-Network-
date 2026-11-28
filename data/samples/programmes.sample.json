@@ -1,8 +1,0 @@
-{
-  "_note": "Fictional sample programme deadlines for the demo, matching the fictional programmes in incubators.sample.json. Shown only while data/programmes.json has no verified entries. Never put real programmes here.",
-  "programmes": [
-    { "name": "Cantera Labs", "type": "accelerator", "deadline": "2026-11-20", "url": "https://cantera.example.org", "status": "verified" },
-    { "name": "Incubadora Guadual", "type": "incubator", "deadline": "2026-12-05", "url": "https://guadual.example.org", "status": "verified" },
-    { "name": "Semillero Caribe", "type": "incubator", "deadline": "2027-01-15", "url": "https://semillero.example.org", "status": "verified" }
-  ]
-}

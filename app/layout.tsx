@@ -1,42 +1,48 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { SiteChrome } from "@/components/SiteChrome";
-import { publicDirectory } from "@/lib/server/projections";
 
-// Member data can change at runtime (admin approvals), so pages are rendered per request.
-export const dynamic = "force-dynamic";
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT", "opsz"] });
+const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], weight: ["500", "600", "700"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
+const DESCRIPTION =
+  "Puente connects Colombian founders with investors, mentors and successful Colombians abroad who want to put their capital, experience and network back into Colombia.";
+
 export const metadata: Metadata = {
-  title: "Puente Venture Network",
-  description: "A bridge between talent and capital. A vetted network connecting Colombian startups, investors and diaspora angels and mentors.",
+  title: "Puente · Venture Network",
+  description: DESCRIPTION,
+  applicationName: "Puente",
   icons: { icon: "/icon.svg" },
+  openGraph: {
+    title: "Puente · Venture Network",
+    description: DESCRIPTION,
+    siteName: "Puente",
+    type: "website",
+    locale: "es_CO",
+    alternateLocale: ["en_US"],
+  },
+  twitter: { card: "summary", title: "Puente · Venture Network", description: DESCRIPTION },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3eee4" },
-    { media: "(prefers-color-scheme: dark)", color: "#11140f" },
-  ],
+  themeColor: "#0B5D3B",
 };
 
-// Runs before paint so the page never flashes the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem('puente.theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`;
+// Light-only brand. Clears any dark theme saved by an earlier version of the site.
+const themeScript = `(function(){try{localStorage.removeItem('puente.theme')}catch(e){}document.documentElement.dataset.theme='light'})()`;
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const pub = await publicDirectory();
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${fraunces.variable} ${inter.variable} min-h-dvh antialiased`}>
-        <Providers pub={pub}>
+      <body className={`${grotesk.variable} ${inter.variable} min-h-dvh antialiased`}>
+        <Providers>
           <SiteChrome>{children}</SiteChrome>
         </Providers>
       </body>

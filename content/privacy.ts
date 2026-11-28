@@ -17,7 +17,7 @@ const c = DATA_CONTROLLER;
 export const POLICY: Record<Locale, { title: string; draft: string; version: string; sections: PolicySection[] }> = {
   es: {
     title: "Política de tratamiento de datos personales",
-    draft: "Borrador de ejemplo. Debe ser revisado por un abogado en Colombia antes de recibir datos reales.",
+    draft: "Esta política está en revisión legal y puede actualizarse. Si tienes preguntas, escríbenos a hola@puentenetwork.com.",
     version: `Versión ${POLICY_VERSION}`,
     sections: [
       {
@@ -31,7 +31,7 @@ export const POLICY: Record<Locale, { title: string; draft: string; version: str
       {
         title: "3. Datos que tratamos",
         body: [
-          "Datos de identificación y contacto (nombre, correo, teléfono, perfil de LinkedIn), datos de la empresa o del fondo (registro, sector, etapa, ingresos por rango, equipo, financiación), respuestas a las preguntas de la aplicación y notas de la llamada de verificación.",
+          "Datos de identificación y contacto (nombre, correo, ciudad y país, perfil de LinkedIn), datos de la startup (nombre, sitio web, sector, etapa) o de su experiencia (cargo, empresa, áreas en las que puede ayudar), sus respuestas en la aplicación y notas de la llamada.",
           "No pedimos datos sensibles. Los campos opcionales, como si la empresa es liderada por mujeres o si un fundador vive fuera de Colombia, son voluntarios: puede no responderlos.",
         ],
       },
@@ -39,18 +39,16 @@ export const POLICY: Record<Locale, { title: string; draft: string; version: str
         title: "4. Finalidades",
         body: [
           "Evaluar y verificar su aplicación, incluida la llamada de verificación y la revisión periódica cada 12 meses.",
-          "Publicar en el perfil público solo los campos que usted autorizó, y mostrar a los miembros verificados con sesión iniciada los datos de perfil para miembros y de contacto.",
-          "Facilitar presentaciones entre miembros que ambos aceptan.",
-          "Producir estadísticas agregadas y anónimas sobre la red (por ejemplo, la página de Impacto).",
+          "Contactarle sobre su aplicación y, si usted lo acepta, presentarle a otros miembros de la red. Solo compartimos sus datos de contacto con otra persona cuando ambas partes aceptan la presentación.",
+          "Producir estadísticas agregadas y anónimas sobre la red.",
           "Cumplir obligaciones legales.",
         ],
       },
       {
         title: "5. Qué es público y qué no",
         body: [
-          "Público: los campos de perfil que usted marca como públicos.",
-          "Solo miembros verificados: datos de contacto y detalles del perfil para miembros.",
-          "Solo el equipo de revisión: puntajes de verificación, respuestas a las preguntas de carácter, documentos legales y notas de la llamada. Nunca se publican.",
+          "No publicamos sus datos en el sitio web. Sus datos de contacto solo se comparten con otro miembro cuando ambas partes aceptan una presentación.",
+          "Solo el equipo de revisión: notas de la revisión y de la llamada. Nunca se publican.",
         ],
       },
       {
@@ -78,7 +76,7 @@ export const POLICY: Record<Locale, { title: string; draft: string; version: str
       },
       {
         title: "10. Transmisión internacional",
-        body: ["El sitio puede alojarse con proveedores fuera de Colombia (por ejemplo, en Estados Unidos). Solo usamos proveedores con niveles adecuados de protección de datos."],
+        body: ["El sitio se aloja en Vercel y el formulario de aplicación se envía a través de FormSubmit, ambos con servidores fuera de Colombia (por ejemplo, en Estados Unidos). Solo usamos proveedores con niveles adecuados de protección de datos."],
       },
       {
         title: "11. Lo que Puente no hace",
@@ -88,7 +86,7 @@ export const POLICY: Record<Locale, { title: string; draft: string; version: str
   },
   en: {
     title: "Personal data policy",
-    draft: "Sample draft. It must be reviewed by a lawyer in Colombia before any real data is collected.",
+    draft: "This policy is under legal review and may be updated. If you have questions, write to hola@puentenetwork.com.",
     version: `Version ${POLICY_VERSION}`,
     sections: [
       { title: "1. Data controller", body: [`${c.name}. Address: ${c.city}. Contact for personal data matters: ${c.email}.`] },
@@ -99,7 +97,7 @@ export const POLICY: Record<Locale, { title: string; draft: string; version: str
       {
         title: "3. Data we process",
         body: [
-          "Identification and contact details (name, email, phone, LinkedIn profile), company or fund details (registration, sector, stage, revenue band, team, funding), your answers to the application questions, and notes from the verification call.",
+          "Identification and contact details (name, email, city and country, LinkedIn profile), startup details (name, website, sector, stage) or details of your experience (role, company, areas you can help with), your answers in the application, and notes from the call.",
           "We don't ask for sensitive data. Optional fields, such as whether the company is women-led or whether a founder lives outside Colombia, are voluntary: you can leave them blank.",
         ],
       },
@@ -107,18 +105,16 @@ export const POLICY: Record<Locale, { title: string; draft: string; version: str
         title: "4. Purposes",
         body: [
           "To assess and verify your application, including the verification call and re-verification every 12 months.",
-          "To publish on your public profile only the fields you authorised, and to show members-only profile and contact details to verified, logged-in members.",
-          "To arrange introductions that both members accept.",
-          "To produce aggregated, anonymous statistics about the network (for example, the Impact page).",
+          "To contact you about your application and, if you agree, introduce you to other members of the network. We only share your contact details with someone else when both sides accept the introduction.",
+          "To produce aggregated, anonymous statistics about the network.",
           "To meet legal obligations.",
         ],
       },
       {
         title: "5. What is public and what is not",
         body: [
-          "Public: the profile fields you mark as public.",
-          "Verified members only: contact details and members-only profile details.",
-          "Review team only: vetting scores, answers to the character questions, legal documents and call notes. Never published.",
+          "We don't publish your data on the website. Your contact details are only shared with another member when both sides accept an introduction.",
+          "Review team only: review and call notes. Never published.",
         ],
       },
       {
@@ -139,7 +135,7 @@ export const POLICY: Record<Locale, { title: string; draft: string; version: str
           "Private data is stored separately from the public site, with access limited to the review team.",
         ],
       },
-      { title: "10. International transfer", body: ["The site may be hosted by providers outside Colombia (for example, in the United States). We only use providers with adequate data protection."] },
+      { title: "10. International transfer", body: ["The site is hosted on Vercel and the application form is sent through FormSubmit, both with servers outside Colombia (for example, in the United States). We only use providers with adequate data protection."] },
       { title: "11. What Puente does not do", body: ["Puente verifies that members are real and active. It does not recommend, endorse or advise on any investment. We don't sell personal data."] },
     ],
   },

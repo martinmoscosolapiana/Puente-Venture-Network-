@@ -1,40 +1,13 @@
 "use client";
 
 import { MotionConfig } from "framer-motion";
-import { useEffect } from "react";
-import { DemoProvider } from "@/lib/demo";
-import { DemoStoreProvider } from "@/lib/demo-store";
-import { DirectoryProvider } from "@/lib/directory";
-import type { PublicDirectory } from "@/types";
 import { I18nProvider } from "@/lib/i18n";
 
-export function Providers({ pub, children }: { pub: PublicDirectory; children: React.ReactNode }) {
-  // The inline script in layout.tsx sets the theme before paint; restore it if a client re-render dropped it.
-  useEffect(() => {
-    const root = document.documentElement;
-    if (root.dataset.theme) return;
-    let theme: string | null = null;
-    try {
-      theme = localStorage.getItem("puente.theme");
-    } catch {
-      /* ignore */
-    }
-    if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    root.dataset.theme = theme;
-  }, []);
-
+export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <I18nProvider>
-      <DemoProvider>
-        {/* "user": framer-motion skips transform animations when the viewer prefers reduced motion. */}
-        <DemoStoreProvider>
-          <DirectoryProvider pub={pub}>
-            <MotionConfig reducedMotion="user">
-              {children}
-            </MotionConfig>
-          </DirectoryProvider>
-        </DemoStoreProvider>
-      </DemoProvider>
+      {/* "user": framer-motion skips transform animations when the viewer prefers reduced motion. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </I18nProvider>
   );
 }
