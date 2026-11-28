@@ -4,25 +4,30 @@ import { useMemo } from "react";
 import MapGL, { Marker, NavigationControl } from "react-map-gl/maplibre";
 import type { ExamplePin } from "@/content/network-examples";
 import { fanOffsets } from "@/lib/fan";
+import { useTheme } from "@/components/ThemeToggle";
 import { useI18n } from "@/lib/i18n";
 
-const STYLE = "https://tiles.openfreemap.org/styles/positron";
+const STYLES = {
+  light: "https://tiles.openfreemap.org/styles/positron",
+  dark: "https://tiles.openfreemap.org/styles/dark",
+};
 
 export const PIN_COLOR: Record<ExamplePin["kind"], string> = {
   founder: "#0B5D3B",
   diaspora: "#08442B",
-  investor: "#4B5B53",
+  investor: "#6B7C73",
 };
 
 /** The public example map. Two fingers to move on phones, so the page still scrolls. */
 export default function NetworkMapGL({ pins, selected, onSelect }: { pins: ExamplePin[]; selected: string | null; onSelect: (p: ExamplePin) => void }) {
   const { pick } = useI18n();
+  const theme = useTheme();
   const offsets = useMemo(() => fanOffsets(pins, (p) => p.city), [pins]);
 
   return (
     <MapGL
       initialViewState={{ longitude: -74.6, latitude: 6.4, zoom: 4.6 }}
-      mapStyle={STYLE}
+      mapStyle={STYLES[theme]}
       style={{ width: "100%", height: "100%" }}
       dragRotate={false}
       cooperativeGestures

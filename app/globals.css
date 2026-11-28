@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Puente is a light-only brand: dark green sections carry the contrast instead of a dark mode. */
+/* Light by default; dark follows data-theme on <html> (saved choice, else the system setting). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
@@ -25,7 +25,28 @@
   --maiz: var(--menta);
   --caribe: var(--verde);
   --achiote: var(--bosque);
+  /* Fills that use --verde need text in --on-verde; hover fills use --verde-hover. */
+  --on-verde: #ffffff;
+  --verde-hover: #08442b;
   color-scheme: light;
+}
+
+/* Dark mode: deep forest backgrounds, Menta becomes the accent. Contrast checked to WCAG AA. */
+[data-theme="dark"] {
+  --verde: #7fd3a0;
+  --on-verde: #08442b;
+  --verde-hover: #a6e4bf;
+  --bosque: #062e1d;
+  --niebla: #0f251b;
+  --paper: #0a1a12;
+  --ink: #e6f2ea;
+  --muted: #a8c0b2;
+  --line: #24453a;
+  --green-soft: #173528;
+  --clay: #f2906c;
+  --clay-soft: #3b1f15;
+  --ochre: #e0b552;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -46,6 +67,8 @@
   --color-bosque: var(--bosque);
   --color-menta: var(--menta);
   --color-niebla: var(--niebla);
+  --color-on-verde: var(--on-verde);
+  --color-verde-hover: var(--verde-hover);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-grotesk);
   --font-display: var(--font-grotesk);
@@ -87,6 +110,9 @@ h3 {
 }
 .maplibregl-ctrl-group button + button {
   border-top-color: var(--line) !important;
+}
+[data-theme="dark"] .maplibregl-ctrl-icon {
+  filter: invert(1);
 }
 .maplibregl-ctrl-attrib {
   font-size: 10px;

@@ -28,7 +28,7 @@ export function Wordmark({ tone = "light", className = "" }: { tone?: "light" | 
   const onDark = tone === "dark";
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Logo color={onDark ? "#7FD3A0" : "#0B5D3B"} className="h-6 w-auto shrink-0" />
+      <Logo color={onDark ? "#7FD3A0" : "var(--verde)"} className="h-6 w-auto shrink-0" />
       <span className="flex flex-col leading-none">
         <span className={`font-display text-[1.35rem] font-bold tracking-[-0.04em] ${onDark ? "text-white" : "text-ink"}`}>puente</span>
         <span className={`mt-0.5 text-[0.56rem] font-semibold uppercase tracking-[0.22em] ${onDark ? "text-menta" : "text-muted"}`}>Venture Network</span>

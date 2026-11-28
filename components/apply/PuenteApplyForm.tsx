@@ -182,7 +182,7 @@ export function PuenteApplyForm({ initialRole }: { initialRole: Role }) {
   if (status === "success") {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="py-8 text-center focus:outline-none">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-verde text-white">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-verde text-on-verde">
           <svg viewBox="0 0 16 16" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M3.5 8.5l3 3 6-7" />
           </svg>
@@ -216,7 +216,7 @@ export function PuenteApplyForm({ initialRole }: { initialRole: Role }) {
               key={r}
               className={`flex cursor-pointer gap-3 rounded-2xl border p-3.5 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-verde ${role === r ? "border-verde bg-niebla" : "border-line bg-paper hover:border-verde"}`}
             >
-              <input type="radio" name="role" value={r} checked={role === r} onChange={() => setRole(r)} className="mt-1 h-4 w-4 accent-[#0B5D3B]" />
+              <input type="radio" name="role" value={r} checked={role === r} onChange={() => setRole(r)} className="mt-1 h-4 w-4 accent-verde" />
               <span>
                 <span className="block font-semibold">{roleName(r)}</span>
                 <span className="block text-sm text-muted">{t(`applyForm.roleHints.${r}`)}</span>
@@ -312,7 +312,7 @@ export function PuenteApplyForm({ initialRole }: { initialRole: Role }) {
             aria-required="true"
             aria-invalid={!!errors.consent}
             aria-describedby={errors.consent ? `${id("consent")}-error` : undefined}
-            className="mt-1 h-5 w-5 shrink-0 accent-[#0B5D3B]"
+            className="mt-1 h-5 w-5 shrink-0 accent-verde"
           />
           <label htmlFor={id("consent")} className="text-sm">
             {t("applyForm.consentBefore")}
@@ -354,7 +354,7 @@ export function PuenteApplyForm({ initialRole }: { initialRole: Role }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-verde px-7 py-3 font-semibold text-white shadow-sm transition hover:bg-bosque disabled:cursor-wait disabled:opacity-80"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-verde px-7 py-3 font-semibold text-on-verde shadow-sm transition hover:bg-verde-hover disabled:cursor-wait disabled:opacity-80"
         >
           {status === "sending" && (
             <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden>

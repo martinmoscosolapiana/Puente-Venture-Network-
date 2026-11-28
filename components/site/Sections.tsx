@@ -23,7 +23,7 @@ const Check = () => (
   </svg>
 );
 
-const primaryBtn = "inline-flex items-center justify-center rounded-full bg-verde px-6 py-3 font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-bosque hover:shadow-md";
+const primaryBtn = "inline-flex items-center justify-center rounded-full bg-verde px-6 py-3 font-semibold text-on-verde shadow-sm transition hover:-translate-y-0.5 hover:bg-verde-hover hover:shadow-md";
 const secondaryBtn = "inline-flex items-center justify-center rounded-full border-2 border-verde px-6 py-[0.65rem] font-semibold text-verde transition hover:-translate-y-0.5 hover:bg-niebla";
 
 export function Hero() {
@@ -41,7 +41,7 @@ export function Hero() {
           <p className="mt-5 max-w-xl text-lg text-muted">{t("site.hero.sub")}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/apply?type=startup" className={primaryBtn}>{t("site.hero.ctaFounder")}</Link>
-            <Link href="/apply?type=diaspora" className={secondaryBtn}>{t("site.hero.ctaSupport")}</Link>
+            <Link href="/apply?type=mentor" className={secondaryBtn}>{t("site.hero.ctaSupport")}</Link>
           </div>
         </div>
         <HeroMap className="mx-auto w-full max-w-[340px] md:max-w-[400px]" />
@@ -77,7 +77,7 @@ export function WhatIs() {
             transition={{ delay: i * 0.1 }}
             className="rounded-3xl border border-line bg-paper p-6"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-verde text-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-verde text-on-verde">
               <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 {p.icon}
               </svg>
@@ -116,7 +116,7 @@ export function WhoFor() {
   const { t, list } = useI18n();
   const groups = [
     { key: "founders", href: "/apply?type=startup" },
-    { key: "diaspora", href: "/apply?type=diaspora", featured: true },
+    { key: "diaspora", href: "/apply?type=mentor", featured: true },
     { key: "investors", href: "/apply?type=investor" },
   ];
   return (
@@ -126,7 +126,7 @@ export function WhoFor() {
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {groups.map((g) => (
           <article key={g.key} className={`flex flex-col overflow-hidden rounded-3xl border bg-paper ${g.featured ? "border-verde ring-2 ring-verde" : "border-line"}`}>
-            <div className={`${g.featured ? "on-dark bg-bosque" : "bg-verde"} px-6 py-5 text-white`}>
+            <div className={`${g.featured ? "on-dark bg-bosque text-white" : "bg-verde text-on-verde"} px-6 py-5`}>
               {g.featured && <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-menta">{t("site.who.heart")}</p>}
               <h3 className="text-2xl font-bold">{t(`site.who.${g.key}.title`)}</h3>
             </div>
@@ -147,6 +147,72 @@ export function WhoFor() {
         ))}
       </div>
     </Section>
+  );
+}
+
+/** Why mentor with Puente: incentives, what we ask, and a call to action. */
+export function Mentors() {
+  const { t, list } = useI18n();
+  const perks = [
+    { key: "giveBack", icon: <path d="M10 17s-6-3.6-6-8a3.2 3.2 0 0 1 6-1.6A3.2 3.2 0 0 1 16 9c0 4.4-6 8-6 8z" /> },
+    { key: "flexible", icon: <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 6v4l2.5 2.5" /> },
+    { key: "fit", icon: <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" /> },
+    { key: "earlyLook", icon: <path d="M2.5 10S5.5 4.5 10 4.5 17.5 10 17.5 10 14.5 15.5 10 15.5 2.5 10 2.5 10zM10 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" /> },
+    { key: "community", icon: <path d="M7 8a2.5 2.5 0 1 0 0-.01M14 8.5a2 2 0 1 0 0-.01M2.5 16c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5M12.5 12.2c.5-.3 1-.4 1.5-.4 2 0 3.5 1.6 3.5 3.7" /> },
+    { key: "free", icon: <path d="M4 10.5l3.5 3.5L16 5.5" /> },
+  ];
+  return (
+    <section id="mentores" className="on-dark scroll-mt-20 bg-bosque text-white">
+      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+        <div className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-end">
+          <div>
+            <Eyebrow onDark>{t("site.mentors.eyebrow")}</Eyebrow>
+            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.mentors.title")}</h2>
+          </div>
+          <p className="text-lg text-white/85">{t("site.mentors.lede")}</p>
+        </div>
+
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {perks.map((p, i) => (
+            <motion.li
+              key={p.key}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ delay: (i % 3) * 0.08 }}
+              className="rounded-3xl border border-white/15 bg-white/5 p-6"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-menta text-[#08442B]">
+                <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  {p.icon}
+                </svg>
+              </span>
+              <h3 className="mt-4 text-lg font-bold">{t(`site.mentors.${p.key}.title`)}</h3>
+              <p className="mt-2 text-sm text-white/85">{t(`site.mentors.${p.key}.body`)}</p>
+            </motion.li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-col gap-6 rounded-3xl border border-white/15 p-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h3 className="font-bold text-menta">{t("site.mentors.askTitle")}</h3>
+            <ul className="mt-3 space-y-2 text-sm text-white/90">
+              {list("site.mentors.ask").map((a) => (
+                <li key={a} className="flex gap-2.5">
+                  <svg viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0 text-menta" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link href="/apply?type=mentor" className="inline-flex shrink-0 items-center justify-center rounded-full bg-menta px-6 py-3 font-semibold text-[#08442B] transition hover:-translate-y-0.5">
+            {t("site.mentors.cta")}
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -181,7 +247,7 @@ export function TrustSection() {
 export function FAQ() {
   const { t } = useI18n();
   const [open, setOpen] = useState<number | null>(0);
-  const qs = ["cost", "invest", "abroad", "who", "reply", "verification", "privacy"];
+  const qs = ["cost", "invest", "abroad", "mentorTime", "who", "reply", "verification", "privacy"];
   return (
     <Section id="faq" className="bg-niebla">
       <div className="grid gap-10 md:grid-cols-[1fr_2fr]">
@@ -241,7 +307,7 @@ export function FinalCTA() {
         <p className="relative mx-auto mt-4 max-w-xl text-white/85">{t("site.final.body")}</p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/apply?type=startup" className="rounded-full bg-menta px-6 py-3 font-semibold text-bosque transition hover:-translate-y-0.5">{t("site.hero.ctaFounder")}</Link>
-          <Link href="/apply?type=diaspora" className="rounded-full border-2 border-white px-6 py-[0.65rem] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10">{t("site.hero.ctaSupport")}</Link>
+          <Link href="/apply?type=mentor" className="rounded-full border-2 border-white px-6 py-[0.65rem] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10">{t("site.hero.ctaSupport")}</Link>
         </div>
       </div>
     </section>

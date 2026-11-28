@@ -50,7 +50,7 @@ export function NetworkMapSection() {
             <h1 className="text-3xl font-bold sm:text-4xl">{t("site.network.title")}</h1>
             <p className="mt-2 max-w-2xl text-muted">{t("site.network.body")}</p>
           </div>
-          <Link href="/apply" className="rounded-full bg-verde px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-bosque">
+          <Link href="/apply" className="rounded-full bg-verde px-5 py-3 font-semibold text-on-verde shadow-sm transition hover:bg-verde-hover">
             {t("site.network.cta")}
           </Link>
         </div>

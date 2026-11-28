@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { Wordmark } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { href: "/#que-es", key: "nav.what" },
   { href: "/#como-funciona", key: "nav.how" },
   { href: "/#para-quien", key: "nav.who" },
+  { href: "/#mentores", key: "nav.mentors" },
   { href: "/#confianza", key: "nav.trust" },
   { href: "/#faq", key: "nav.faq" },
 ];
@@ -48,10 +50,11 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-1.5">
           {langButton}
+          <ThemeToggle />
           <Link
             href="/apply"
             aria-current={pathname === "/apply" ? "page" : undefined}
-            className="hidden rounded-full bg-verde px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-bosque sm:inline-flex"
+            className="hidden rounded-full bg-verde px-4 py-2 text-sm font-semibold text-on-verde shadow-sm transition hover:bg-verde-hover sm:inline-flex"
           >
             {t("nav.apply")}
           </Link>
@@ -77,7 +80,7 @@ export function Header() {
               {t(n.key)}
             </Link>
           ))}
-          <Link href="/apply" onClick={() => setOpen(false)} className="mt-3 flex w-full justify-center rounded-full bg-verde px-4 py-3 font-semibold text-white">
+          <Link href="/apply" onClick={() => setOpen(false)} className="mt-3 flex w-full justify-center rounded-full bg-verde px-4 py-3 font-semibold text-on-verde">
             {t("nav.apply")}
           </Link>
         </nav>

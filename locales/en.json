@@ -1,7 +1,7 @@
 {
   "meta": {
     "tagline": "Colombian talent around the world, back building Colombia.",
-    "description": "Puente connects Colombian founders with investors, mentors and successful Colombians abroad."
+    "description": "Puente connects Colombian founders with mentors and investors from around the world, especially successful Colombians abroad."
   },
   "nav": {
     "map": "Map",
@@ -22,7 +22,10 @@
     "main": "Main",
     "mobile": "Mobile",
     "footer": "Footer",
-    "footer2": "More"
+    "footer2": "More",
+    "themeDark": "Switch to dark mode",
+    "themeLight": "Switch to light mode",
+    "mentors": "Mentors"
   },
   "common": {
     "planned": "Planned"
@@ -73,7 +76,7 @@
   },
   "site": {
     "hero": {
-      "eyebrow": "Colombia's diaspora venture network",
+      "eyebrow": "Mentors & investors · Colombian diaspora first",
       "title": "Colombian talent around the world, back building Colombia.",
       "sub": "Puente connects Colombian founders with investors, mentors and successful Colombians abroad who want to put their capital, experience and network back into the country.",
       "ctaFounder": "I'm a founder",
@@ -82,14 +85,14 @@
     "what": {
       "eyebrow": "What Puente is",
       "title": "A bridge back home",
-      "body": "Thousands of Colombians have built careers, companies and networks abroad, and many want to give back. At the same time, founders across Colombia are building with talent and ambition but without easy access to the people who have done it before. Puente brings both sides together, with the diaspora at the heart of the network.",
+      "body": "Thousands of Colombians have built careers, companies and networks abroad, and many want to give back. Founders across Colombia are building with talent and ambition, but without easy access to people who have done it before. Puente brings them together. Mentors and investors from anywhere are welcome; Colombians abroad are at the heart of the network.",
       "network": {
         "title": "Network",
         "body": "Warm, relevant introductions to people who know your sector, your market or the city you want to reach."
       },
       "mentorship": {
         "title": "Mentorship",
-        "body": "Founders learn from Colombians who have built, scaled and led companies, in Colombia and abroad."
+        "body": "Founders learn from people who have built, scaled and led companies, especially Colombians who have done it abroad."
       },
       "capital": {
         "title": "Capital",
@@ -114,8 +117,8 @@
     },
     "who": {
       "eyebrow": "Who it's for",
-      "title": "Founders who are building, and the people who want to help them",
-      "heart": "The heart of the network",
+      "title": "Founders who are building, and anyone with experience to share",
+      "heart": "Especially Colombians abroad",
       "founders": {
         "title": "Founders",
         "benefits": [
@@ -126,13 +129,13 @@
         "cta": "Apply as a founder"
       },
       "diaspora": {
-        "title": "Diaspora & mentors",
+        "title": "Mentors",
         "benefits": [
-          "Give back to Colombia with your experience",
-          "Meet founders who match what you know",
-          "Choose how much time you give"
+          "From anywhere in the world, with real experience to share",
+          "Colombians abroad are at the heart of the network",
+          "You choose how much time you give"
         ],
-        "cta": "Join as a mentor"
+        "cta": "Become a mentor"
       },
       "investors": {
         "title": "Investors",
@@ -155,8 +158,8 @@
         "a": "No. Puente is a network, not a fund. We don't invest directly and we don't give investment advice; we connect founders with people who might."
       },
       "abroad": {
-        "q": "Do I have to live abroad to be a mentor?",
-        "a": "No. The diaspora is at the heart of Puente, but mentors and investors based in Colombia are just as welcome."
+        "q": "Do I have to be Colombian or live abroad to be a mentor?",
+        "a": "No. Experienced mentors are welcome wherever they live and whatever their nationality. Our focus is the Colombian diaspora, so Colombians abroad are especially encouraged to join."
       },
       "who": {
         "q": "Which startups can apply?",
@@ -173,6 +176,10 @@
       "privacy": {
         "q": "What happens to my data?",
         "a": "We use it only to review your application and contact you, under Colombia's Ley 1581 de 2012. We never sell it."
+      },
+      "mentorTime": {
+        "q": "How much time does mentoring take?",
+        "a": "As much as you want to give. After a short intro call with us, you decide which introductions to accept and how often you meet founders."
       }
     },
     "final": {
@@ -205,6 +212,42 @@
         "title": "Annual re-verification",
         "body": "Every 12 months we check again. A profile that isn't re-verified loses its badge."
       }
+    },
+    "mentors": {
+      "eyebrow": "For mentors",
+      "title": "Your experience can change a Colombian startup's path",
+      "lede": "Puente is for mentors from anywhere in the world, with a special focus on Colombians abroad. You choose how much time you give; we bring you founders who fit what you know.",
+      "giveBack": {
+        "title": "Give back to Colombia",
+        "body": "Put your experience to work for the country, from wherever you live."
+      },
+      "flexible": {
+        "title": "Flexible commitment",
+        "body": "No minimum hours. Accept the introductions you want and meet founders on your own schedule."
+      },
+      "fit": {
+        "title": "Founders who fit",
+        "body": "We only introduce you to founders whose sector, stage or challenge matches your experience. No cold requests."
+      },
+      "earlyLook": {
+        "title": "An early look at startups",
+        "body": "Meet promising early-stage Colombian startups before they raise. If you invest, the decision is yours alone; Puente doesn't advise."
+      },
+      "community": {
+        "title": "A community of peers",
+        "body": "Connect with other mentors and Colombians abroad who care about the same thing, online and at meetups as the network grows."
+      },
+      "free": {
+        "title": "Free, no strings attached",
+        "body": "Joining is free and Puente takes no fees. Any advisory or investment arrangement is agreed directly between you and the founder."
+      },
+      "askTitle": "What we ask of mentors",
+      "ask": [
+        "A short intro call with our team",
+        "Honest, specific feedback for founders",
+        "A reply when we send you an introduction, even if it's a no"
+      ],
+      "cta": "Become a mentor"
     }
   },
   "applyForm": {
@@ -219,7 +262,7 @@
     },
     "roleHints": {
       "founder": "You're building an early-stage Colombian startup.",
-      "mentor": "You want to share your experience with founders.",
+      "mentor": "You want to share your experience with Colombian founders, wherever you are.",
       "investor": "You invest, or want to invest, in Colombian startups.",
       "diaspora": "You live outside Colombia and want to contribute back home."
     },

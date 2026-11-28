@@ -1,7 +1,7 @@
 {
   "meta": {
     "tagline": "El talento colombiano en el mundo, de vuelta construyendo Colombia.",
-    "description": "Puente conecta a fundadores colombianos con inversionistas, mentores y colombianos exitosos en el exterior."
+    "description": "Puente conecta a fundadores colombianos con mentores e inversionistas de todo el mundo, sobre todo colombianos exitosos en el exterior."
   },
   "nav": {
     "map": "Mapa",
@@ -22,7 +22,10 @@
     "main": "Principal",
     "mobile": "Menú móvil",
     "footer": "Pie de página",
-    "footer2": "Más"
+    "footer2": "Más",
+    "themeDark": "Cambiar a modo oscuro",
+    "themeLight": "Cambiar a modo claro",
+    "mentors": "Mentores"
   },
   "common": {
     "planned": "Planeado"
@@ -73,7 +76,7 @@
   },
   "site": {
     "hero": {
-      "eyebrow": "La red de la diáspora colombiana",
+      "eyebrow": "Mentores e inversionistas · la diáspora primero",
       "title": "El talento colombiano en el mundo, de vuelta construyendo Colombia.",
       "sub": "Puente conecta a fundadores colombianos con inversionistas, mentores y colombianos exitosos en el exterior que quieren aportar su capital, su experiencia y su red al país.",
       "ctaFounder": "Soy fundador",
@@ -82,14 +85,14 @@
     "what": {
       "eyebrow": "Qué es Puente",
       "title": "Un puente de vuelta a casa",
-      "body": "Miles de colombianos han construido carreras, empresas y redes en el exterior, y muchos quieren retribuir. Al mismo tiempo, fundadores en toda Colombia construyen con talento y ambición, pero sin acceso fácil a quienes ya lo han hecho. Puente une a ambos lados, con la diáspora en el corazón de la red.",
+      "body": "Miles de colombianos han construido carreras, empresas y redes en el exterior, y muchos quieren retribuir. Fundadores en toda Colombia construyen con talento y ambición, pero sin acceso fácil a quienes ya lo han hecho. Puente los une. Mentores e inversionistas de cualquier lugar son bienvenidos; los colombianos en el exterior son el corazón de la red.",
       "network": {
         "title": "Red",
         "body": "Presentaciones cálidas y relevantes con personas que conocen tu sector, tu mercado o la ciudad a la que quieres llegar."
       },
       "mentorship": {
         "title": "Mentoría",
-        "body": "Los fundadores aprenden de colombianos que han creado, escalado y liderado empresas, en Colombia y en el exterior."
+        "body": "Los fundadores aprenden de personas que han creado, escalado y liderado empresas, sobre todo colombianos que lo han hecho en el exterior."
       },
       "capital": {
         "title": "Capital",
@@ -114,8 +117,8 @@
     },
     "who": {
       "eyebrow": "Para quién es",
-      "title": "Fundadores que están construyendo, y las personas que quieren ayudarles",
-      "heart": "El corazón de la red",
+      "title": "Fundadores que están construyendo, y cualquiera con experiencia para compartir",
+      "heart": "Sobre todo colombianos en el exterior",
       "founders": {
         "title": "Fundadores",
         "benefits": [
@@ -126,13 +129,13 @@
         "cta": "Aplica como fundador"
       },
       "diaspora": {
-        "title": "Diáspora y mentores",
+        "title": "Mentores",
         "benefits": [
-          "Aporta tu experiencia a Colombia",
-          "Conoce fundadores que encajan con lo que sabes",
+          "De cualquier parte del mundo, con experiencia real para compartir",
+          "Los colombianos en el exterior son el corazón de la red",
           "Tú decides cuánto tiempo dedicas"
         ],
-        "cta": "Únete como mentor"
+        "cta": "Hazte mentor"
       },
       "investors": {
         "title": "Inversionistas",
@@ -155,8 +158,8 @@
         "a": "No. Puente es una red, no un fondo. No invertimos directamente ni damos asesoría de inversión; conectamos a fundadores con personas que podrían hacerlo."
       },
       "abroad": {
-        "q": "¿Tengo que vivir en el exterior para ser mentor?",
-        "a": "No. La diáspora es el corazón de Puente, pero los mentores e inversionistas que viven en Colombia son igual de bienvenidos."
+        "q": "¿Tengo que ser colombiano o vivir en el exterior para ser mentor?",
+        "a": "No. Los mentores con experiencia son bienvenidos sin importar dónde vivan ni su nacionalidad. Nuestro foco es la diáspora colombiana, así que animamos especialmente a los colombianos en el exterior a unirse."
       },
       "who": {
         "q": "¿Qué startups pueden aplicar?",
@@ -173,6 +176,10 @@
       "privacy": {
         "q": "¿Qué pasa con mis datos?",
         "a": "Solo los usamos para revisar tu aplicación y contactarte, según la Ley 1581 de 2012. Nunca los vendemos."
+      },
+      "mentorTime": {
+        "q": "¿Cuánto tiempo toma ser mentor?",
+        "a": "El que quieras dedicar. Después de una llamada corta con nosotros, tú decides qué presentaciones aceptas y cada cuánto te reúnes con fundadores."
       }
     },
     "final": {
@@ -205,6 +212,42 @@
         "title": "Reverificación anual",
         "body": "Cada 12 meses revisamos de nuevo. Si un perfil no se reverifica, pierde la insignia."
       }
+    },
+    "mentors": {
+      "eyebrow": "Para mentores",
+      "title": "Tu experiencia puede cambiar el rumbo de una startup colombiana",
+      "lede": "Puente es para mentores de cualquier parte del mundo, con un foco especial en los colombianos en el exterior. Tú decides cuánto tiempo das; nosotros te traemos fundadores que encajan con lo que sabes.",
+      "giveBack": {
+        "title": "Aporta a Colombia",
+        "body": "Pon tu experiencia al servicio del país, vivas donde vivas."
+      },
+      "flexible": {
+        "title": "Compromiso flexible",
+        "body": "Sin horas mínimas. Acepta las presentaciones que quieras y reúnete con fundadores a tu ritmo."
+      },
+      "fit": {
+        "title": "Fundadores que encajan",
+        "body": "Solo te presentamos fundadores cuyo sector, etapa o reto coincide con tu experiencia. Nada de solicitudes en frío."
+      },
+      "earlyLook": {
+        "title": "Acceso temprano a startups",
+        "body": "Conoce startups colombianas prometedoras en etapa temprana antes de que levanten capital. Si inviertes, la decisión es solo tuya; Puente no asesora."
+      },
+      "community": {
+        "title": "Una comunidad de pares",
+        "body": "Conecta con otros mentores y colombianos en el exterior a quienes les importa lo mismo, en línea y en encuentros a medida que crece la red."
+      },
+      "free": {
+        "title": "Gratis y sin letra pequeña",
+        "body": "Unirse es gratis y Puente no cobra comisiones. Cualquier acuerdo de asesoría o inversión se pacta directamente entre tú y el fundador."
+      },
+      "askTitle": "Lo que pedimos a los mentores",
+      "ask": [
+        "Una llamada corta de presentación con nuestro equipo",
+        "Retroalimentación honesta y concreta para los fundadores",
+        "Una respuesta cuando te enviamos una presentación, aunque sea un no"
+      ],
+      "cta": "Hazte mentor"
     }
   },
   "applyForm": {
@@ -219,7 +262,7 @@
     },
     "roleHints": {
       "founder": "Estás construyendo una startup colombiana en etapa temprana.",
-      "mentor": "Quieres compartir tu experiencia con fundadores.",
+      "mentor": "Quieres compartir tu experiencia con fundadores colombianos, estés donde estés.",
       "investor": "Inviertes, o quieres invertir, en startups colombianas.",
       "diaspora": "Vives fuera de Colombia y quieres aportar al país."
     },

@@ -10,7 +10,7 @@ const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const DESCRIPTION =
-  "Puente connects Colombian founders with investors, mentors and successful Colombians abroad who want to put their capital, experience and network back into Colombia.";
+  "Puente connects Colombian founders with mentors and investors from around the world, especially successful Colombians abroad who want to put their capital, experience and network back into Colombia.";
 
 export const metadata: Metadata = {
   title: "Puente · Venture Network",
@@ -29,15 +29,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B5D3B",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0B5D3B" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1A12" },
+  ],
 };
 
-// Light-only brand. Clears any dark theme saved by an earlier version of the site.
-const themeScript = `(function(){try{localStorage.removeItem('puente.theme')}catch(e){}document.documentElement.dataset.theme='light'})()`;
+// Runs before paint so the page never flashes the wrong theme: saved choice first, else the system setting.
+const themeScript = `(function(){var t;try{t=localStorage.getItem('puente.theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
