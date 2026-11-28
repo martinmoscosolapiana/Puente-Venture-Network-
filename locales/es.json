@@ -194,7 +194,7 @@
         ]
       },
       "mentors": {
-        "title": "1–2 mentores a tu medida",
+        "title": "Mentores a tu medida",
         "body": "Mentores que conocen tu industria y el mercado al que quieres llegar.",
         "chips": [
           "EE. UU.",
@@ -208,8 +208,8 @@
         "chips": []
       },
       "events": {
-        "title": "Eventos mensuales de la red",
-        "body": "Conoce a toda la red cada mes: fundadores, mentores e inversionistas, en línea y en persona.",
+        "title": "Eventos de la red",
+        "body": "Conoce a toda la red: fundadores, mentores e inversionistas, en línea y en persona.",
         "chips": []
       }
     },
@@ -229,7 +229,7 @@
       "match": {
         "when": "Semana 2",
         "title": "Conecta con tus mentores",
-        "body": "Te presentamos 1–2 mentores que conocen tu industria y tu mercado objetivo."
+        "body": "Te presentamos mentores que conocen tu industria y tu mercado objetivo."
       },
       "work": {
         "when": "Meses 1–2",
@@ -248,7 +248,7 @@
       },
       "monthly": {
         "when": "Desde febrero de 2027",
-        "title": "Sesiones mensuales de Puente",
+        "title": "Sesiones de Puente",
         "body": "Fundadores, mentores e inversionistas, en línea y en persona."
       },
       "demo": {

@@ -194,7 +194,7 @@
         ]
       },
       "mentors": {
-        "title": "1–2 matched mentors",
+        "title": "Matched mentors",
         "body": "Mentors who know your industry and the market you want to reach.",
         "chips": [
           "US",
@@ -208,8 +208,8 @@
         "chips": []
       },
       "events": {
-        "title": "Monthly network events",
-        "body": "Meet the whole network every month: founders, mentors and investors, online and in person.",
+        "title": "Network events",
+        "body": "Meet the whole network: founders, mentors and investors, online and in person.",
         "chips": []
       }
     },
@@ -229,7 +229,7 @@
       "match": {
         "when": "Week 2",
         "title": "Get matched with mentors",
-        "body": "We introduce you to 1–2 mentors who know your industry and your target market."
+        "body": "We introduce you to mentors who know your industry and your target market."
       },
       "work": {
         "when": "Months 1–2",
@@ -248,7 +248,7 @@
       },
       "monthly": {
         "when": "From February 2027",
-        "title": "Monthly Puente sessions",
+        "title": "Puente sessions",
         "body": "Founders, mentors and investors, online and in person."
       },
       "demo": {
