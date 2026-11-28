@@ -8,11 +8,10 @@ import { Wordmark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
-  { href: "/#que-es", key: "nav.what" },
+  { href: "/#que-obtienes", key: "nav.get" },
   { href: "/#como-funciona", key: "nav.how" },
-  { href: "/#para-quien", key: "nav.who" },
   { href: "/#mentores", key: "nav.mentors" },
-  { href: "/#confianza", key: "nav.trust" },
+  { href: "/#eventos", key: "nav.events" },
   { href: "/#faq", key: "nav.faq" },
 ];
 
@@ -36,7 +35,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
-        <Link href="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Puente · Venture Network">
+        <Link href="/" className="flex items-center" onClick={() => setOpen(false)} aria-label="Puente Network">
           <Wordmark />
         </Link>
 

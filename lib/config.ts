@@ -3,7 +3,7 @@ export const POLICY_VERSION = "2026-11";
 
 /** Data controller named in the policy. */
 export const DATA_CONTROLLER = {
-  name: "Puente Venture Network",
+  name: "Puente Network",
   email: "hola@puentenetwork.com",
   city: "Medellín, Colombia",
 };

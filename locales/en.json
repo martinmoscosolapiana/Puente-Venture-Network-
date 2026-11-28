@@ -1,7 +1,7 @@
 {
   "meta": {
-    "tagline": "Colombian talent around the world, back building Colombia.",
-    "description": "Puente connects Colombian founders with mentors and investors from around the world, especially successful Colombians abroad."
+    "tagline": "Your next 2 months could change your startup.",
+    "description": "Puente Network takes 2–3 Colombian startups every two months, sets one clear goal with each and matches them with world-class mentors in their industry and target market. Free. No equity."
   },
   "nav": {
     "map": "Map",
@@ -15,38 +15,22 @@
     "languageShort": "ES",
     "privacy": "Privacy",
     "how": "How it works",
-    "who": "Who it's for",
-    "trust": "Trust",
     "faq": "FAQ",
-    "what": "What it is",
     "main": "Main",
     "mobile": "Mobile",
     "footer": "Footer",
     "footer2": "More",
     "themeDark": "Switch to dark mode",
     "themeLight": "Switch to light mode",
-    "mentors": "Mentors"
-  },
-  "common": {
-    "planned": "Planned"
+    "mentors": "Mentors",
+    "get": "What you get"
   },
   "footer": {
-    "tagline": "Connecting Colombian founders with investors, mentors and Colombians abroad.",
+    "tagline": "2–3 Colombian startups every two months, matched with mentors by industry and market. Free. No equity.",
     "mapData": "Map data © OpenStreetMap contributors.",
     "dataPolicy": "Personal data is handled under Colombia's Ley 1581 de 2012.",
     "dataPolicyLink": "Data policy",
     "contact": "Contact"
-  },
-  "events": {
-    "title": "Events",
-    "lede": "Small, in-person evenings where verified members meet. Planned events are announced to members first.",
-    "medellinTitle": "Founders and investors meetup, Medellín",
-    "medellinWhen": "December 2026",
-    "medellinBody": "An evening for verified founders from across Antioquia and investors from Bogotá and abroad.",
-    "londonTitle": "Colombian diaspora evening, London",
-    "londonWhen": "2027",
-    "londonBody": "For Colombians in the UK who want to mentor or invest back home.",
-    "note": "Details will be shared with members when confirmed."
   },
   "impact": {
     "title": "Impact",
@@ -75,83 +59,11 @@
     "disclaimer": "Puente verifies that members are real and active. It does not recommend, endorse or advise on any investment."
   },
   "site": {
-    "hero": {
-      "eyebrow": "Mentors & investors · Colombian diaspora first",
-      "title": "Colombian talent around the world, back building Colombia.",
-      "sub": "Puente connects Colombian founders with investors, mentors and successful Colombians abroad who want to put their capital, experience and network back into the country.",
-      "ctaFounder": "I'm a founder",
-      "ctaSupport": "I want to help"
-    },
-    "what": {
-      "eyebrow": "What Puente is",
-      "title": "A bridge back home",
-      "body": "Thousands of Colombians have built careers, companies and networks abroad, and many want to give back. Founders across Colombia are building with talent and ambition, but without easy access to people who have done it before. Puente brings them together. Mentors and investors from anywhere are welcome; Colombians abroad are at the heart of the network.",
-      "network": {
-        "title": "Network",
-        "body": "Warm, relevant introductions to people who know your sector, your market or the city you want to reach."
-      },
-      "mentorship": {
-        "title": "Mentorship",
-        "body": "Founders learn from people who have built, scaled and led companies, especially Colombians who have done it abroad."
-      },
-      "capital": {
-        "title": "Capital",
-        "body": "We connect founders with investors and angels who want to back Colombian startups. Puente doesn't invest directly."
-      }
-    },
-    "how": {
-      "eyebrow": "How it works",
-      "title": "Three simple steps",
-      "apply": {
-        "title": "Apply",
-        "body": "Fill in a short form as a founder, mentor, investor or Colombian abroad. It takes about five minutes."
-      },
-      "talk": {
-        "title": "We talk",
-        "body": "We review your application and set up a short call to understand what you need or what you can offer."
-      },
-      "connect": {
-        "title": "We connect",
-        "body": "We introduce you to the right people in the network, only when both sides agree."
-      }
-    },
-    "who": {
-      "eyebrow": "Who it's for",
-      "title": "Founders who are building, and anyone with experience to share",
-      "heart": "Especially Colombians abroad",
-      "founders": {
-        "title": "Founders",
-        "benefits": [
-          "Mentors who have walked the path before you",
-          "Introductions to investors who back your stage",
-          "Doors to markets and contacts abroad"
-        ],
-        "cta": "Apply as a founder"
-      },
-      "diaspora": {
-        "title": "Mentors",
-        "benefits": [
-          "From anywhere in the world, with real experience to share",
-          "Colombians abroad are at the heart of the network",
-          "You choose how much time you give"
-        ],
-        "cta": "Become a mentor"
-      },
-      "investors": {
-        "title": "Investors",
-        "benefits": [
-          "Early-stage Colombian startups beyond your usual network",
-          "Founders who have spoken with our team",
-          "Introductions on request, never cold email"
-        ],
-        "cta": "Join as an investor"
-      }
-    },
     "faq": {
       "title": "Frequently asked questions",
       "cost": {
         "q": "How much does it cost?",
-        "a": "Nothing. Joining Puente is free for founders, mentors and investors, and we don't take a share of any money raised."
+        "a": "Nothing. Puente is free for founders, mentors and investors. We take no equity and no share of money raised."
       },
       "invest": {
         "q": "Does Puente invest in startups?",
@@ -163,15 +75,11 @@
       },
       "who": {
         "q": "Which startups can apply?",
-        "a": "Early-stage Colombian startups from any sector, from an idea with a committed team to Series A."
+        "a": "Early-stage Colombian startups from any sector that are ready to grow internationally, from pre-seed to Series A."
       },
       "reply": {
         "q": "When will I hear back?",
         "a": "We reply to every application within 1–2 weeks, from hola@puentenetwork.com."
-      },
-      "verification": {
-        "q": "How do you check members?",
-        "a": "We review every application, hold a short video call and check again every 12 months. We only introduce people we have spoken to."
       },
       "privacy": {
         "q": "What happens to my data?",
@@ -180,11 +88,16 @@
       "mentorTime": {
         "q": "How much time does mentoring take?",
         "a": "As much as you want to give. After a short intro call with us, you decide which introductions to accept and how often you meet founders."
+      },
+      "batch": {
+        "q": "When does the first batch start?",
+        "a": "Batch 1 starts on 1 February 2027 with 2–3 startups. After that, a new batch starts every two months."
       }
     },
     "final": {
-      "title": "Let's build the bridge.",
-      "body": "Whether you're building a company or want to help someone who is, there's a place for you in Puente."
+      "title": "Built for Colombian founders ready to go global.",
+      "body": "Applications open soon.",
+      "cta": "Apply now"
     },
     "network": {
       "exampleLabel": "Example – illustrative roles, not real members",
@@ -227,7 +140,7 @@
       },
       "fit": {
         "title": "Founders who fit",
-        "body": "We only introduce you to founders whose sector, stage or challenge matches your experience. No cold requests."
+        "body": "We match you with founders in your industry and the market you know (US, Europe or LatAm). No cold requests."
       },
       "earlyLook": {
         "title": "An early look at startups",
@@ -248,11 +161,124 @@
         "A reply when we send you an introduction, even if it's a no"
       ],
       "cta": "Become a mentor"
+    },
+    "hero": {
+      "badge": "First batch · February 2027 · 2–3 startups only",
+      "title": "Your next 2 months could change your startup.",
+      "sub": "Puente takes 2–3 Colombian startups every two months, sets one clear goal with each, and matches them with world-class mentors in their industry and target market, plus investors following their progress. Free. No equity.",
+      "ctaApply": "Apply for the first batch",
+      "ctaMentor": "I want to mentor",
+      "countdownLabel": "Batch 1 starts in",
+      "started": "Batch 1 is under way",
+      "startsOn": "Batch 1 starts on 1 February 2027.",
+      "days": "days",
+      "hours": "hrs",
+      "minutes": "min",
+      "seconds": "sec"
+    },
+    "different": {
+      "title": "Why Puente is different",
+      "items": [
+        "Small batch, real attention",
+        "One goal per startup",
+        "Mentors by industry and market",
+        "International from day one",
+        "Free, no equity: Puente doesn't invest"
+      ]
+    },
+    "get": {
+      "eyebrow": "What you get in",
+      "title": "months",
+      "lede": "Two focused months with one goal, the right mentors and investors who are watching your progress.",
+      "goal": {
+        "title": "One clear goal",
+        "body": "We agree one goal with you for the two months, and everything is built around it.",
+        "chips": [
+          "Raise",
+          "Enter a new market",
+          "Land customers",
+          "Grow marketing"
+        ]
+      },
+      "mentors": {
+        "title": "1–2 matched mentors",
+        "body": "Mentors who know your industry and the market you want to reach.",
+        "chips": [
+          "US",
+          "Europe",
+          "LatAm"
+        ]
+      },
+      "investors": {
+        "title": "Investors as scouts",
+        "body": "Investors follow your progress through the batch, so they see you execute, not just pitch.",
+        "chips": []
+      },
+      "events": {
+        "title": "Monthly network events",
+        "body": "Meet the whole network every month: founders, mentors and investors, online and in person.",
+        "chips": []
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From application to demo day",
+      "apply": {
+        "when": "Step 1",
+        "title": "Apply",
+        "body": "Tell us about your startup and what you want to achieve. It takes about five minutes."
+      },
+      "goal": {
+        "when": "Week 1",
+        "title": "Set your goal",
+        "body": "On a call with our team, we agree the one goal you'll work on for the two months."
+      },
+      "match": {
+        "when": "Week 2",
+        "title": "Get matched with mentors",
+        "body": "We introduce you to 1–2 mentors who know your industry and your target market."
+      },
+      "work": {
+        "when": "Months 1–2",
+        "title": "Work, then demo to investors",
+        "body": "Two months of focused work with your mentors, then you show investors what you achieved."
+      }
+    },
+    "events": {
+      "eyebrow": "Events",
+      "title": "Where the network meets",
+      "lede": "Founders, mentors and investors, in the same room or on the same call.",
+      "bogota": {
+        "when": "17–24 December 2026",
+        "title": "Puente in Bogotá",
+        "body": "Meetings with founders, mentors and funds. Want to meet? Get in touch."
+      },
+      "monthly": {
+        "when": "From February 2027",
+        "title": "Monthly Puente sessions",
+        "body": "Founders, mentors and investors, online and in person."
+      },
+      "demo": {
+        "when": "April 2027 · date TBC",
+        "title": "Batch 1 Demo Day",
+        "body": "The first batch shows investors what they achieved in two months."
+      },
+      "register": "Register interest",
+      "form": {
+        "email": "Your email",
+        "consent": "I agree that Puente may use my email only to contact me about this event.",
+        "submit": "Send",
+        "sending": "Sending…",
+        "cancel": "Cancel",
+        "success": "Thanks! We'll email you with details.",
+        "close": "Close",
+        "error": "We couldn't send that. Please try again or email"
+      }
     }
   },
   "applyForm": {
     "title": "Apply to Puente",
-    "lede": "One short form for founders and for everyone who wants to help them. We reply to every application within 1–2 weeks.",
+    "lede": "Founders: apply for the first batch (February 2027, 2–3 startups). Mentors and investors: tell us how you'd like to help. We reply within 1–2 weeks.",
     "roleLegend": "I'm applying as",
     "roles": {
       "founder": "Founder",

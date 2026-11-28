@@ -35,7 +35,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="border-t border-white/15">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-white/75">© {new Date().getFullYear()} Puente · Venture Network</p>
+        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-white/75">© {new Date().getFullYear()} Puente Network</p>
       </div>
     </footer>
   );

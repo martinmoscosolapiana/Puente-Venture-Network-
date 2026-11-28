@@ -1,4 +1,4 @@
-# Puente · Venture Network
+# Puente Network
 
 *El talento colombiano en el mundo, de vuelta construyendo Colombia.*
 

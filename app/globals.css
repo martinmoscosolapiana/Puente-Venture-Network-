@@ -9,6 +9,9 @@
   --bosque: #08442b; /* Bosque – dark sections, footer */
   --menta: #7fd3a0; /* Menta – accents on dark (use on Bosque; on Verde only for large text) */
   --niebla: #eef7f1; /* Niebla – light section backgrounds */
+  --sol: #fcd116; /* Amarillo Colombia – sparingly: highlights, badges, button hovers. Always with dark text. */
+  --on-sol: #14231b;
+  --crema: #fbf6e9; /* Soft cream section backgrounds */
 
   /* Semantic tokens (names kept so existing components keep working) */
   --paper: #ffffff;
@@ -38,6 +41,7 @@
   --verde-hover: #a6e4bf;
   --bosque: #062e1d;
   --niebla: #0f251b;
+  --crema: #16231a;
   --paper: #0a1a12;
   --ink: #e6f2ea;
   --muted: #a8c0b2;
@@ -68,6 +72,9 @@
   --color-menta: var(--menta);
   --color-niebla: var(--niebla);
   --color-on-verde: var(--on-verde);
+  --color-sol: var(--sol);
+  --color-on-sol: var(--on-sol);
+  --color-crema: var(--crema);
   --color-verde-hover: var(--verde-hover);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-grotesk);
@@ -139,4 +146,47 @@ h3 {
 /* Focus ring on dark (Bosque / Verde) sections */
 .on-dark :focus-visible {
   outline-color: var(--menta);
+}
+
+/* Pulsing map nodes (paused for people who prefer less motion) */
+@keyframes puente-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  70% { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.pulse-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puente-pulse 2.4s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-node { animation: none; opacity: 0; }
+}
+
+/* Card hover lift */
+.lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -18px rgb(8 68 43 / 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover { transform: none; }
+}
+
+/* Map lines that draw themselves in. Longer dash than any path, slid into place. */
+@keyframes puente-draw {
+  from { stroke-dashoffset: 1400; }
+  to { stroke-dashoffset: 0; }
+}
+.draw-line {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation-name: puente-draw;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-line { animation: none; stroke-dashoffset: 0; }
 }

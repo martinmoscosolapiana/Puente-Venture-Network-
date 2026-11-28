@@ -6,9 +6,20 @@ import { useState } from "react";
 import { HeroMap } from "@/components/HeroMap";
 import { Disclaimer } from "@/components/Trust";
 import { useI18n } from "@/lib/i18n";
+import { Countdown } from "./Countdown";
+import { InterestForm } from "./InterestForm";
 
-const Section = ({ id, children, className = "" }: { id?: string; children: React.ReactNode; className?: string }) => (
-  <section id={id} className={`scroll-mt-20 ${className}`}>
+/* ---------- Shared building blocks ---------- */
+
+type Tone = "white" | "cream" | "green";
+const TONE: Record<Tone, string> = {
+  white: "bg-paper",
+  cream: "bg-crema",
+  green: "on-dark bg-bosque text-white",
+};
+
+const Section = ({ id, tone = "white", children, className = "" }: { id?: string; tone?: Tone; children: React.ReactNode; className?: string }) => (
+  <section id={id} className={`scroll-mt-20 ${TONE[tone]} ${className}`}>
     <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">{children}</div>
   </section>
 );
@@ -17,204 +28,289 @@ const Eyebrow = ({ children, onDark = false }: { children: React.ReactNode; onDa
   <p className={`text-sm font-semibold uppercase tracking-[0.18em] ${onDark ? "text-menta" : "text-verde"}`}>{children}</p>
 );
 
-const Check = () => (
-  <svg viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0 text-verde" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-    <path d="M3.5 8.5l3 3 6-7" />
+/** Fades and slides content up as it scrolls into view. */
+export function Reveal({ children, delay = 0, className = "", as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "li" }) {
+  const M = as === "li" ? motion.li : motion.div;
+  return (
+    <M initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.5, delay, ease: [0.2, 0.7, 0.2, 1] }} className={className}>
+      {children}
+    </M>
+  );
+}
+
+const Icon = ({ d, className = "h-5 w-5" }: { d: string; className?: string }) => (
+  <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
   </svg>
 );
 
-const primaryBtn = "inline-flex items-center justify-center rounded-full bg-verde px-6 py-3 font-semibold text-on-verde shadow-sm transition hover:-translate-y-0.5 hover:bg-verde-hover hover:shadow-md";
-const secondaryBtn = "inline-flex items-center justify-center rounded-full border-2 border-verde px-6 py-[0.65rem] font-semibold text-verde transition hover:-translate-y-0.5 hover:bg-niebla";
+const ICONS = {
+  target: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM10 9.5v1",
+  mentor: "M7 8a2.5 2.5 0 1 0 0-.01M2.5 16c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5M13 6l3 3-3 3M11 9h5",
+  eye: "M2.5 10S5.5 4.5 10 4.5 17.5 10 17.5 10 14.5 15.5 10 15.5 2.5 10 2.5 10zM10 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  calendar: "M4 5h12v11H4zM4 8.5h12M7.5 3v3.5M12.5 3v3.5",
+  pen: "M4 16l1-4 8-8 3 3-8 8-4 1zM11.5 5.5l3 3",
+  flag: "M5 17V3.5M5 4h9l-2 3.5 2 3.5H5",
+  link: "M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l1-1",
+  rocket: "M10 13l-3-3c1.5-4 4.5-6.5 9-7-.5 4.5-3 7.5-7 9zM7 10l-3 .5 2-3h3M10 13l-.5 3 3-2v-3M5.5 14.5l-2 2",
+  check: "M4 10.5l3.5 3.5L16 5.5",
+} as const;
+
+const primaryBtn =
+  "inline-flex items-center justify-center rounded-full bg-verde px-6 py-3 font-semibold text-on-verde shadow-sm transition hover:-translate-y-0.5 hover:bg-sol hover:text-on-sol hover:shadow-md";
+const secondaryBtn =
+  "inline-flex items-center justify-center rounded-full border-2 border-verde px-6 py-[0.65rem] font-semibold text-verde transition hover:-translate-y-0.5 hover:border-sol hover:bg-sol hover:text-on-sol";
+
+/* ---------- Hero ---------- */
 
 export function Hero() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-niebla" aria-hidden />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 md:grid-cols-[1.25fr_1fr] md:pb-24 md:pt-20">
+    <section className="relative overflow-hidden bg-paper">
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-niebla" aria-hidden />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-14 pt-10 md:grid-cols-[1.15fr_1fr] md:pb-20 md:pt-16">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-verde">
-            <span className="h-2 w-2 rounded-full bg-verde" aria-hidden />
-            {t("site.hero.eyebrow")}
-          </p>
-          <h1 className="mt-5 text-[2.2rem] font-bold leading-[1.05] sm:text-5xl lg:text-[3.5rem]">{t("site.hero.title")}</h1>
-          <p className="mt-5 max-w-xl text-lg text-muted">{t("site.hero.sub")}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/apply?type=startup" className={primaryBtn}>{t("site.hero.ctaFounder")}</Link>
-            <Link href="/apply?type=mentor" className={secondaryBtn}>{t("site.hero.ctaSupport")}</Link>
-          </div>
+          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="inline-flex items-start gap-2 rounded-2xl bg-sol px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-on-sol shadow-sm sm:items-center sm:rounded-full">
+            <span className="mt-[0.3rem] h-2 w-2 shrink-0 animate-pulse rounded-full bg-on-sol sm:mt-0" aria-hidden />
+            <span>{t("site.hero.badge")}</span>
+          </motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 }} className="mt-5 text-[2.35rem] font-bold leading-[1.04] sm:text-5xl lg:text-[3.6rem]">
+            {t("site.hero.title")}
+          </motion.h1>
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.16 }} className="mt-5 max-w-xl text-lg text-muted">
+            {t("site.hero.sub")}
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.24 }} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link href="/apply?type=startup" className={primaryBtn}>{t("site.hero.ctaApply")}</Link>
+            <Link href="/apply?type=mentor" className={secondaryBtn}>{t("site.hero.ctaMentor")}</Link>
+          </motion.div>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.4 }} className="mt-8">
+            <Countdown />
+          </motion.div>
         </div>
-        <HeroMap className="mx-auto w-full max-w-[340px] md:max-w-[400px]" />
+        <HeroMap locale={locale} className="mx-auto w-full max-w-[360px] md:max-w-[460px]" />
       </div>
     </section>
   );
 }
 
-/** What Puente is: a short qualitative paragraph, then the three things the network offers. */
-export function WhatIs() {
-  const { t } = useI18n();
-  const pillars = [
-    { key: "network", icon: <path d="M5 6a2 2 0 1 0 0-.01M15 6a2 2 0 1 0 0-.01M10 15a2 2 0 1 0 0-.01M6.5 7.5l2.5 5.5M13.5 7.5 11 13M7 6h6" /> },
-    { key: "mentorship", icon: <path d="M7 8a3 3 0 1 0 0-.01M3 17c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5M14 5l3 3-3 3M11 8h6" /> },
-    { key: "capital", icon: <path d="M3 15h14M5 15V9M10 15V5M15 15v-4" /> },
+/* ---------- Why Puente is different (strip) ---------- */
+
+export function DifferentStrip() {
+  const { t, list } = useI18n();
+  return (
+    <section aria-labelledby="different-title" className="on-dark bg-bosque text-white">
+      <div className="mx-auto max-w-6xl px-4 py-7">
+        <h2 id="different-title" className="text-xs font-bold uppercase tracking-[0.2em] text-sol">{t("site.different.title")}</h2>
+        <ul className="mt-3 flex flex-col gap-2 text-sm font-semibold sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 md:text-base">
+          {list("site.different.items").map((item, i) => (
+            <li key={item} className="flex items-center gap-3">
+              {i > 0 && <span className="hidden h-1.5 w-1.5 rounded-full bg-sol sm:inline-block" aria-hidden />}
+              <span className="sm:hidden" aria-hidden>
+                <Icon d={ICONS.check} className="h-4 w-4 text-sol" />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- What you get in 2 months ---------- */
+
+export function WhatYouGet() {
+  const { t, list } = useI18n();
+  const cards = [
+    { key: "goal", icon: ICONS.target },
+    { key: "mentors", icon: ICONS.mentor },
+    { key: "investors", icon: ICONS.eye },
+    { key: "events", icon: ICONS.calendar },
   ];
   return (
-    <Section id="que-es" className="bg-niebla">
-      <div className="grid gap-8 md:grid-cols-[1fr_1.3fr] md:items-end">
-        <div>
-          <Eyebrow>{t("site.what.eyebrow")}</Eyebrow>
-          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.what.title")}</h2>
+    <Section id="que-obtienes" tone="cream">
+      <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex items-end gap-4">
+          <span className="font-display text-[5.5rem] font-bold leading-[0.8] text-verde sm:text-[7rem]" aria-hidden>
+            2
+          </span>
+          <div>
+            <Eyebrow>{t("site.get.eyebrow")}</Eyebrow>
+            <h2 className="mt-1 text-3xl font-bold sm:text-4xl">{t("site.get.title")}</h2>
+          </div>
         </div>
-        <p className="text-lg text-muted">{t("site.what.body")}</p>
-      </div>
-      <ul className="mt-12 grid gap-4 md:grid-cols-3">
-        {pillars.map((p, i) => (
-          <motion.li
-            key={p.key}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ delay: i * 0.1 }}
-            className="rounded-3xl border border-line bg-paper p-6"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-verde text-on-verde">
-              <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                {p.icon}
-              </svg>
-            </span>
-            <h3 className="mt-4 text-xl font-bold">{t(`site.what.${p.key}.title`)}</h3>
-            <p className="mt-2 text-muted">{t(`site.what.${p.key}.body`)}</p>
-          </motion.li>
+        <p className="max-w-md text-muted">{t("site.get.lede")}</p>
+      </Reveal>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((c, i) => (
+          <Reveal as="li" key={c.key} delay={i * 0.08} className="lift flex flex-col rounded-3xl border border-line bg-paper p-6 hover:border-verde">
+            <div className="flex items-center justify-between">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-verde text-on-verde">
+                <Icon d={c.icon} />
+              </span>
+              <span className="font-display text-4xl font-bold text-line" aria-hidden>
+                0{i + 1}
+              </span>
+            </div>
+            <h3 className="mt-5 text-xl font-bold">{t(`site.get.${c.key}.title`)}</h3>
+            <p className="mt-2 text-sm text-muted">{t(`site.get.${c.key}.body`)}</p>
+            {list(`site.get.${c.key}.chips`).length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {list(`site.get.${c.key}.chips`).map((chip) => (
+                  <li key={chip} className="rounded-full bg-niebla px-2.5 py-1 text-xs font-semibold text-verde">
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Reveal>
         ))}
       </ul>
     </Section>
   );
 }
 
+/* ---------- How it works: 4-step timeline ---------- */
+
 export function HowItWorks() {
   const { t } = useI18n();
-  const steps = ["apply", "talk", "connect"];
+  const steps = [
+    { key: "apply", icon: ICONS.pen },
+    { key: "goal", icon: ICONS.flag },
+    { key: "match", icon: ICONS.link },
+    { key: "work", icon: ICONS.rocket },
+  ];
   return (
     <Section id="como-funciona">
-      <Eyebrow>{t("site.how.eyebrow")}</Eyebrow>
-      <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.how.title")}</h2>
-      <ol className="mt-10 grid gap-4 md:grid-cols-3">
-        {steps.map((k, i) => (
-          <li key={k} className="relative rounded-3xl border border-line bg-paper p-6">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-bosque font-display text-lg font-bold text-menta">{i + 1}</span>
-            <h3 className="mt-4 text-xl font-bold">{t(`site.how.${k}.title`)}</h3>
-            <p className="mt-2 text-muted">{t(`site.how.${k}.body`)}</p>
-            {i < steps.length - 1 && <span className="absolute -right-3 top-1/2 hidden h-0.5 w-6 bg-verde md:block" aria-hidden />}
-          </li>
+      <Reveal>
+        <Eyebrow>{t("site.how.eyebrow")}</Eyebrow>
+        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.how.title")}</h2>
+      </Reveal>
+      <ol className="relative mt-12 grid gap-8 md:grid-cols-4 md:gap-6">
+        {/* The line that ties the steps together: vertical on phones, horizontal from md up. */}
+        <span className="absolute bottom-6 left-[1.6rem] top-6 w-0.5 bg-line md:bottom-auto md:left-8 md:right-8 md:top-[1.6rem] md:h-0.5 md:w-auto" aria-hidden />
+        {steps.map((s, i) => (
+          <Reveal as="li" key={s.key} delay={i * 0.12} className="relative flex gap-5 md:flex-col md:gap-0">
+            <span className="relative z-10 flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center rounded-full border-4 border-paper bg-verde text-on-verde shadow-sm">
+              <Icon d={s.icon} className="h-6 w-6" />
+            </span>
+            <div className="md:mt-5">
+              <p className="font-display text-5xl font-bold leading-none text-verde">{i + 1}</p>
+              <p className="mt-2 inline-block rounded-full bg-sol px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-on-sol">{t(`site.how.${s.key}.when`)}</p>
+              <h3 className="mt-3 text-xl font-bold">{t(`site.how.${s.key}.title`)}</h3>
+              <p className="mt-2 text-sm text-muted">{t(`site.how.${s.key}.body`)}</p>
+            </div>
+          </Reveal>
         ))}
       </ol>
     </Section>
   );
 }
 
-export function WhoFor() {
-  const { t, list } = useI18n();
-  const groups = [
-    { key: "founders", href: "/apply?type=startup" },
-    { key: "diaspora", href: "/apply?type=mentor", featured: true },
-    { key: "investors", href: "/apply?type=investor" },
-  ];
-  return (
-    <Section id="para-quien" className="bg-niebla">
-      <Eyebrow>{t("site.who.eyebrow")}</Eyebrow>
-      <h2 className="mt-2 max-w-3xl text-3xl font-bold sm:text-4xl">{t("site.who.title")}</h2>
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {groups.map((g) => (
-          <article key={g.key} className={`flex flex-col overflow-hidden rounded-3xl border bg-paper ${g.featured ? "border-verde ring-2 ring-verde" : "border-line"}`}>
-            <div className={`${g.featured ? "on-dark bg-bosque text-white" : "bg-verde text-on-verde"} px-6 py-5`}>
-              {g.featured && <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-menta">{t("site.who.heart")}</p>}
-              <h3 className="text-2xl font-bold">{t(`site.who.${g.key}.title`)}</h3>
-            </div>
-            <ul className="flex-1 space-y-3 p-6">
-              {list(`site.who.${g.key}.benefits`).map((b) => (
-                <li key={b} className="flex gap-2.5 text-sm">
-                  <Check />
-                  {b}
-                </li>
-              ))}
-            </ul>
-            <div className="px-6 pb-6">
-              <Link href={g.href} className="inline-block rounded-full border-2 border-verde px-4 py-2 text-sm font-semibold text-verde transition hover:bg-niebla">
-                {t(`site.who.${g.key}.cta`)}
-              </Link>
-            </div>
-          </article>
-        ))}
-      </div>
-    </Section>
-  );
-}
+/* ---------- Mentors ---------- */
 
 /** Why mentor with Puente: incentives, what we ask, and a call to action. */
 export function Mentors() {
   const { t, list } = useI18n();
   const perks = [
-    { key: "giveBack", icon: <path d="M10 17s-6-3.6-6-8a3.2 3.2 0 0 1 6-1.6A3.2 3.2 0 0 1 16 9c0 4.4-6 8-6 8z" /> },
-    { key: "flexible", icon: <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 6v4l2.5 2.5" /> },
-    { key: "fit", icon: <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" /> },
-    { key: "earlyLook", icon: <path d="M2.5 10S5.5 4.5 10 4.5 17.5 10 17.5 10 14.5 15.5 10 15.5 2.5 10 2.5 10zM10 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" /> },
-    { key: "community", icon: <path d="M7 8a2.5 2.5 0 1 0 0-.01M14 8.5a2 2 0 1 0 0-.01M2.5 16c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5M12.5 12.2c.5-.3 1-.4 1.5-.4 2 0 3.5 1.6 3.5 3.7" /> },
-    { key: "free", icon: <path d="M4 10.5l3.5 3.5L16 5.5" /> },
+    { key: "giveBack", icon: "M10 17s-6-3.6-6-8a3.2 3.2 0 0 1 6-1.6A3.2 3.2 0 0 1 16 9c0 4.4-6 8-6 8z" },
+    { key: "flexible", icon: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 6v4l2.5 2.5" },
+    { key: "fit", icon: ICONS.target },
+    { key: "earlyLook", icon: ICONS.eye },
+    { key: "community", icon: "M7 8a2.5 2.5 0 1 0 0-.01M14 8.5a2 2 0 1 0 0-.01M2.5 16c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5M12.5 12.2c.5-.3 1-.4 1.5-.4 2 0 3.5 1.6 3.5 3.7" },
+    { key: "free", icon: ICONS.check },
   ];
   return (
-    <section id="mentores" className="on-dark scroll-mt-20 bg-bosque text-white">
-      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-        <div className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-end">
-          <div>
-            <Eyebrow onDark>{t("site.mentors.eyebrow")}</Eyebrow>
-            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.mentors.title")}</h2>
-          </div>
-          <p className="text-lg text-white/85">{t("site.mentors.lede")}</p>
+    <Section id="mentores" tone="green">
+      <Reveal className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-end">
+        <div>
+          <Eyebrow onDark>{t("site.mentors.eyebrow")}</Eyebrow>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.mentors.title")}</h2>
         </div>
+        <p className="text-lg text-white/85">{t("site.mentors.lede")}</p>
+      </Reveal>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {perks.map((p, i) => (
-            <motion.li
-              key={p.key}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ delay: (i % 3) * 0.08 }}
-              className="rounded-3xl border border-white/15 bg-white/5 p-6"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-menta text-[#08442B]">
-                <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  {p.icon}
-                </svg>
-              </span>
-              <h3 className="mt-4 text-lg font-bold">{t(`site.mentors.${p.key}.title`)}</h3>
-              <p className="mt-2 text-sm text-white/85">{t(`site.mentors.${p.key}.body`)}</p>
-            </motion.li>
-          ))}
-        </ul>
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {perks.map((p, i) => (
+          <Reveal as="li" key={p.key} delay={(i % 3) * 0.08} className="lift rounded-3xl border border-white/15 bg-white/5 p-6 hover:border-sol/60">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-menta text-[#08442B]">
+              <Icon d={p.icon} />
+            </span>
+            <h3 className="mt-4 text-lg font-bold">{t(`site.mentors.${p.key}.title`)}</h3>
+            <p className="mt-2 text-sm text-white/85">{t(`site.mentors.${p.key}.body`)}</p>
+          </Reveal>
+        ))}
+      </ul>
 
-        <div className="mt-10 flex flex-col gap-6 rounded-3xl border border-white/15 p-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h3 className="font-bold text-menta">{t("site.mentors.askTitle")}</h3>
-            <ul className="mt-3 space-y-2 text-sm text-white/90">
-              {list("site.mentors.ask").map((a) => (
-                <li key={a} className="flex gap-2.5">
-                  <svg viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0 text-menta" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M3.5 8.5l3 3 6-7" />
-                  </svg>
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <Link href="/apply?type=mentor" className="inline-flex shrink-0 items-center justify-center rounded-full bg-menta px-6 py-3 font-semibold text-[#08442B] transition hover:-translate-y-0.5">
-            {t("site.mentors.cta")}
-          </Link>
+      <Reveal className="mt-10 flex flex-col gap-6 rounded-3xl border border-white/15 p-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h3 className="font-bold text-menta">{t("site.mentors.askTitle")}</h3>
+          <ul className="mt-3 space-y-2 text-sm text-white/90">
+            {list("site.mentors.ask").map((a) => (
+              <li key={a} className="flex gap-2.5">
+                <Icon d={ICONS.check} className="mt-0.5 h-4 w-4 shrink-0 text-menta" />
+                {a}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </section>
+        <Link href="/apply?type=mentor" className="inline-flex shrink-0 items-center justify-center rounded-full bg-menta px-6 py-3 font-semibold text-[#08442B] transition hover:-translate-y-0.5 hover:bg-sol hover:text-on-sol">
+          {t("site.mentors.cta")}
+        </Link>
+      </Reveal>
+    </Section>
   );
 }
+
+/* ---------- Events ---------- */
+
+const EVENTS = ["bogota", "monthly", "demo"] as const;
+
+/** Event cards, each with an inline "Register interest" email form. `heading` is off on the /events page. */
+export function Events({ heading = true }: { heading?: boolean }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <Section id="eventos" tone="cream">
+      {heading && (
+        <Reveal>
+          <Eyebrow>{t("site.events.eyebrow")}</Eyebrow>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.events.title")}</h2>
+          <p className="mt-3 max-w-2xl text-muted">{t("site.events.lede")}</p>
+        </Reveal>
+      )}
+      <ul className={`grid gap-4 md:grid-cols-3 ${heading ? "mt-10" : ""}`}>
+        {EVENTS.map((e, i) => (
+          <Reveal as="li" key={e} delay={i * 0.08} className="lift flex flex-col rounded-3xl border border-line bg-paper p-6 hover:border-verde">
+            <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-sol px-3 py-1 text-xs font-bold uppercase tracking-wider text-on-sol">
+              <Icon d={ICONS.calendar} className="h-3.5 w-3.5" />
+              {t(`site.events.${e}.when`)}
+            </p>
+            <h3 className="mt-4 text-xl font-bold">{t(`site.events.${e}.title`)}</h3>
+            <p className="mt-2 flex-1 text-sm text-muted">{t(`site.events.${e}.body`)}</p>
+            <div className="mt-5">
+              {open === e ? (
+                <InterestForm eventKey={e} eventName={t(`site.events.${e}.title`)} onClose={() => setOpen(null)} />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setOpen(e)}
+                  aria-expanded={false}
+                  className="inline-flex w-full items-center justify-center rounded-full border-2 border-verde px-4 py-2.5 text-sm font-semibold text-verde transition hover:border-sol hover:bg-sol hover:text-on-sol sm:w-auto"
+                >
+                  {t("site.events.register")}
+                </button>
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/* ---------- Trust ---------- */
 
 export function TrustSection() {
   const { t } = useI18n();
@@ -222,21 +318,21 @@ export function TrustSection() {
   return (
     <Section id="confianza">
       <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-center">
-        <div>
+        <Reveal>
           <Eyebrow>{t("site.trust.eyebrow")}</Eyebrow>
           <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.trust.title")}</h2>
           <p className="mt-4 text-muted">{t("site.trust.lede")}</p>
           <Disclaimer className="mt-6 max-w-md text-sm" />
-        </div>
+        </Reveal>
         <ol className="space-y-3">
           {items.map((k, i) => (
-            <li key={k} className="flex gap-4 rounded-3xl border border-line bg-niebla p-5">
-              <span className="font-display text-3xl font-bold text-verde">0{i + 1}</span>
+            <Reveal as="li" key={k} delay={i * 0.08} className="lift flex gap-4 rounded-3xl border border-line bg-niebla p-5">
+              <span className="font-display text-4xl font-bold leading-none text-verde">0{i + 1}</span>
               <div>
                 <h3 className="font-bold">{t(`site.trust.${k}.title`)}</h3>
                 <p className="mt-1 text-sm text-muted">{t(`site.trust.${k}.body`)}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>
@@ -244,17 +340,19 @@ export function TrustSection() {
   );
 }
 
+/* ---------- FAQ ---------- */
+
 export function FAQ() {
   const { t } = useI18n();
   const [open, setOpen] = useState<number | null>(0);
-  const qs = ["cost", "invest", "abroad", "mentorTime", "who", "reply", "verification", "privacy"];
+  const qs = ["batch", "cost", "invest", "who", "abroad", "mentorTime", "reply", "privacy"];
   return (
-    <Section id="faq" className="bg-niebla">
+    <Section id="faq" tone="cream">
       <div className="grid gap-10 md:grid-cols-[1fr_2fr]">
-        <div>
+        <Reveal>
           <Eyebrow>FAQ</Eyebrow>
           <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t("site.faq.title")}</h2>
-        </div>
+        </Reveal>
         <ul className="divide-y divide-line rounded-3xl border border-line bg-paper">
           {qs.map((q, i) => (
             <li key={q}>
@@ -297,19 +395,24 @@ export function FAQ() {
   );
 }
 
+/* ---------- Final CTA ---------- */
+
 export function FinalCTA() {
   const { t } = useI18n();
   return (
-    <section className="px-4 py-16">
-      <div className="on-dark relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-bosque px-6 py-14 text-center text-white md:px-12">
-        <div className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-verde/70 blur-3xl" aria-hidden />
-        <h2 className="relative text-3xl font-bold sm:text-5xl">{t("site.final.title")}</h2>
-        <p className="relative mx-auto mt-4 max-w-xl text-white/85">{t("site.final.body")}</p>
-        <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/apply?type=startup" className="rounded-full bg-menta px-6 py-3 font-semibold text-bosque transition hover:-translate-y-0.5">{t("site.hero.ctaFounder")}</Link>
-          <Link href="/apply?type=mentor" className="rounded-full border-2 border-white px-6 py-[0.65rem] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10">{t("site.hero.ctaSupport")}</Link>
-        </div>
-      </div>
+    <section className="on-dark relative overflow-hidden bg-bosque text-white">
+      <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-sol/15 blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute -bottom-32 -right-16 h-80 w-80 rounded-full bg-verde/40 blur-3xl" aria-hidden />
+      <Reveal className="relative mx-auto max-w-4xl px-4 py-20 text-center md:py-28">
+        <h2 className="text-3xl font-bold leading-tight sm:text-5xl">{t("site.final.title")}</h2>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{t("site.final.body")}</p>
+        <Link
+          href="/apply?type=startup"
+          className="mt-9 inline-flex items-center justify-center rounded-full bg-sol px-8 py-4 text-lg font-bold text-on-sol shadow-lg transition hover:-translate-y-0.5 hover:bg-white hover:text-[#08442B]"
+        >
+          {t("site.final.cta")} →
+        </Link>
+      </Reveal>
     </section>
   );
 }

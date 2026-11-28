@@ -23,7 +23,7 @@ export function Logo({ color = "currentColor", className, title }: { color?: str
   );
 }
 
-/** Mark + "puente" wordmark + "Venture Network" descriptor. */
+/** Mark + "puente" wordmark + "Network" descriptor. */
 export function Wordmark({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
   const onDark = tone === "dark";
   return (
@@ -31,7 +31,7 @@ export function Wordmark({ tone = "light", className = "" }: { tone?: "light" | 
       <Logo color={onDark ? "#7FD3A0" : "var(--verde)"} className="h-6 w-auto shrink-0" />
       <span className="flex flex-col leading-none">
         <span className={`font-display text-[1.35rem] font-bold tracking-[-0.04em] ${onDark ? "text-white" : "text-ink"}`}>puente</span>
-        <span className={`mt-0.5 text-[0.56rem] font-semibold uppercase tracking-[0.22em] ${onDark ? "text-menta" : "text-muted"}`}>Venture Network</span>
+        <span className={`mt-0.5 text-[0.56rem] font-semibold uppercase tracking-[0.22em] ${onDark ? "text-menta" : "text-muted"}`}>Network</span>
       </span>
     </span>
   );

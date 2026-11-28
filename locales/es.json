@@ -1,7 +1,7 @@
 {
   "meta": {
-    "tagline": "El talento colombiano en el mundo, de vuelta construyendo Colombia.",
-    "description": "Puente conecta a fundadores colombianos con mentores e inversionistas de todo el mundo, sobre todo colombianos exitosos en el exterior."
+    "tagline": "Tus próximos 2 meses pueden cambiar tu startup.",
+    "description": "Puente Network toma 2–3 startups colombianas cada dos meses, define un objetivo claro con cada una y las conecta con mentores de primer nivel en su industria y mercado objetivo. Gratis. Sin equity."
   },
   "nav": {
     "map": "Mapa",
@@ -15,38 +15,22 @@
     "languageShort": "EN",
     "privacy": "Privacidad",
     "how": "Cómo funciona",
-    "who": "Para quién",
-    "trust": "Confianza",
     "faq": "Preguntas",
-    "what": "Qué es",
     "main": "Principal",
     "mobile": "Menú móvil",
     "footer": "Pie de página",
     "footer2": "Más",
     "themeDark": "Cambiar a modo oscuro",
     "themeLight": "Cambiar a modo claro",
-    "mentors": "Mentores"
-  },
-  "common": {
-    "planned": "Planeado"
+    "mentors": "Mentores",
+    "get": "Qué obtienes"
   },
   "footer": {
-    "tagline": "Conectamos a fundadores colombianos con inversionistas, mentores y colombianos en el exterior.",
+    "tagline": "2–3 startups colombianas cada dos meses, conectadas con mentores por industria y mercado. Gratis. Sin equity.",
     "mapData": "Datos del mapa © colaboradores de OpenStreetMap.",
     "dataPolicy": "Los datos personales se tratan según la Ley 1581 de 2012.",
     "dataPolicyLink": "Política de datos",
     "contact": "Contacto"
-  },
-  "events": {
-    "title": "Eventos",
-    "lede": "Encuentros pequeños y presenciales entre miembros verificados. Los eventos planeados se anuncian primero a los miembros.",
-    "medellinTitle": "Encuentro de fundadores e inversionistas, Medellín",
-    "medellinWhen": "Diciembre de 2026",
-    "medellinBody": "Una noche para fundadores verificados de toda Antioquia e inversionistas de Bogotá y del exterior.",
-    "londonTitle": "Noche de la diáspora colombiana, Londres",
-    "londonWhen": "2027",
-    "londonBody": "Para colombianos en el Reino Unido que quieren mentorear o invertir en casa.",
-    "note": "Los detalles se compartirán con los miembros cuando estén confirmados."
   },
   "impact": {
     "title": "Impacto",
@@ -75,83 +59,11 @@
     "disclaimer": "Puente verifica que los miembros sean reales y estén activos. No recomienda, avala ni asesora sobre ninguna inversión."
   },
   "site": {
-    "hero": {
-      "eyebrow": "Mentores e inversionistas · la diáspora primero",
-      "title": "El talento colombiano en el mundo, de vuelta construyendo Colombia.",
-      "sub": "Puente conecta a fundadores colombianos con inversionistas, mentores y colombianos exitosos en el exterior que quieren aportar su capital, su experiencia y su red al país.",
-      "ctaFounder": "Soy fundador",
-      "ctaSupport": "Quiero apoyar"
-    },
-    "what": {
-      "eyebrow": "Qué es Puente",
-      "title": "Un puente de vuelta a casa",
-      "body": "Miles de colombianos han construido carreras, empresas y redes en el exterior, y muchos quieren retribuir. Fundadores en toda Colombia construyen con talento y ambición, pero sin acceso fácil a quienes ya lo han hecho. Puente los une. Mentores e inversionistas de cualquier lugar son bienvenidos; los colombianos en el exterior son el corazón de la red.",
-      "network": {
-        "title": "Red",
-        "body": "Presentaciones cálidas y relevantes con personas que conocen tu sector, tu mercado o la ciudad a la que quieres llegar."
-      },
-      "mentorship": {
-        "title": "Mentoría",
-        "body": "Los fundadores aprenden de personas que han creado, escalado y liderado empresas, sobre todo colombianos que lo han hecho en el exterior."
-      },
-      "capital": {
-        "title": "Capital",
-        "body": "Conectamos a fundadores con inversionistas y ángeles que quieren apoyar startups colombianas. Puente no invierte directamente."
-      }
-    },
-    "how": {
-      "eyebrow": "Cómo funciona",
-      "title": "Tres pasos sencillos",
-      "apply": {
-        "title": "Aplica",
-        "body": "Llena un formulario corto como fundador, mentor, inversionista o colombiano en el exterior. Toma unos cinco minutos."
-      },
-      "talk": {
-        "title": "Hablamos",
-        "body": "Revisamos tu aplicación y agendamos una llamada corta para entender qué necesitas o qué puedes aportar."
-      },
-      "connect": {
-        "title": "Conectamos",
-        "body": "Te presentamos a las personas indicadas de la red, solo cuando ambas partes están de acuerdo."
-      }
-    },
-    "who": {
-      "eyebrow": "Para quién es",
-      "title": "Fundadores que están construyendo, y cualquiera con experiencia para compartir",
-      "heart": "Sobre todo colombianos en el exterior",
-      "founders": {
-        "title": "Fundadores",
-        "benefits": [
-          "Mentores que ya recorrieron el camino",
-          "Presentaciones con inversionistas que apoyan tu etapa",
-          "Puertas a mercados y contactos en el exterior"
-        ],
-        "cta": "Aplica como fundador"
-      },
-      "diaspora": {
-        "title": "Mentores",
-        "benefits": [
-          "De cualquier parte del mundo, con experiencia real para compartir",
-          "Los colombianos en el exterior son el corazón de la red",
-          "Tú decides cuánto tiempo dedicas"
-        ],
-        "cta": "Hazte mentor"
-      },
-      "investors": {
-        "title": "Inversionistas",
-        "benefits": [
-          "Startups colombianas en etapa temprana fuera de tu red habitual",
-          "Fundadores que ya hablaron con nuestro equipo",
-          "Presentaciones a pedido, nunca correos en frío"
-        ],
-        "cta": "Únete como inversionista"
-      }
-    },
     "faq": {
       "title": "Preguntas frecuentes",
       "cost": {
         "q": "¿Cuánto cuesta?",
-        "a": "Nada. Unirse a Puente es gratis para fundadores, mentores e inversionistas, y no cobramos ningún porcentaje del dinero que se levante."
+        "a": "Nada. Puente es gratis para fundadores, mentores e inversionistas. No tomamos equity ni un porcentaje del dinero levantado."
       },
       "invest": {
         "q": "¿Puente invierte en startups?",
@@ -163,15 +75,11 @@
       },
       "who": {
         "q": "¿Qué startups pueden aplicar?",
-        "a": "Startups colombianas en etapa temprana de cualquier sector, desde una idea con un equipo comprometido hasta Serie A."
+        "a": "Startups colombianas en etapa temprana de cualquier sector, listas para crecer internacionalmente, desde pre-semilla hasta Serie A."
       },
       "reply": {
         "q": "¿Cuándo recibo respuesta?",
         "a": "Respondemos cada aplicación en 1 a 2 semanas, desde hola@puentenetwork.com."
-      },
-      "verification": {
-        "q": "¿Cómo verifican a los miembros?",
-        "a": "Revisamos cada aplicación, hacemos una videollamada corta y volvemos a verificar cada 12 meses. Solo presentamos personas con las que hemos hablado."
       },
       "privacy": {
         "q": "¿Qué pasa con mis datos?",
@@ -180,11 +88,16 @@
       "mentorTime": {
         "q": "¿Cuánto tiempo toma ser mentor?",
         "a": "El que quieras dedicar. Después de una llamada corta con nosotros, tú decides qué presentaciones aceptas y cada cuánto te reúnes con fundadores."
+      },
+      "batch": {
+        "q": "¿Cuándo empieza el primer batch?",
+        "a": "El batch 1 empieza el 1 de febrero de 2027 con 2–3 startups. Después, cada dos meses empieza un batch nuevo."
       }
     },
     "final": {
-      "title": "Construyamos el puente.",
-      "body": "Ya sea que estés construyendo una empresa o quieras ayudar a quien lo hace, hay un lugar para ti en Puente."
+      "title": "Hecho para fundadores colombianos listos para salir al mundo.",
+      "body": "Las aplicaciones abren pronto.",
+      "cta": "Aplica ahora"
     },
     "network": {
       "exampleLabel": "Ejemplo – roles ilustrativos, no miembros reales",
@@ -227,7 +140,7 @@
       },
       "fit": {
         "title": "Fundadores que encajan",
-        "body": "Solo te presentamos fundadores cuyo sector, etapa o reto coincide con tu experiencia. Nada de solicitudes en frío."
+        "body": "Te conectamos con fundadores de tu industria y del mercado que conoces (EE. UU., Europa o LatAm). Nada de solicitudes en frío."
       },
       "earlyLook": {
         "title": "Acceso temprano a startups",
@@ -248,11 +161,124 @@
         "Una respuesta cuando te enviamos una presentación, aunque sea un no"
       ],
       "cta": "Hazte mentor"
+    },
+    "hero": {
+      "badge": "Primer batch · febrero 2027 · solo 2–3 startups",
+      "title": "Tus próximos 2 meses pueden cambiar tu startup.",
+      "sub": "Puente toma 2–3 startups colombianas cada dos meses, define un objetivo claro con cada una y las conecta con mentores de primer nivel en su industria y su mercado objetivo, además de inversionistas que siguen su progreso. Gratis. Sin equity.",
+      "ctaApply": "Aplica al primer batch",
+      "ctaMentor": "Quiero ser mentor",
+      "countdownLabel": "El batch 1 empieza en",
+      "started": "El batch 1 ya está en marcha",
+      "startsOn": "El batch 1 empieza el 1 de febrero de 2027.",
+      "days": "días",
+      "hours": "horas",
+      "minutes": "min",
+      "seconds": "seg"
+    },
+    "different": {
+      "title": "Por qué Puente es diferente",
+      "items": [
+        "Batch pequeño, atención real",
+        "Un objetivo por startup",
+        "Mentores por industria y mercado",
+        "Internacional desde el día uno",
+        "Gratis, sin equity: Puente no invierte"
+      ]
+    },
+    "get": {
+      "eyebrow": "Lo que obtienes en",
+      "title": "meses",
+      "lede": "Dos meses enfocados en un objetivo, con los mentores indicados e inversionistas que siguen tu progreso.",
+      "goal": {
+        "title": "Un objetivo claro",
+        "body": "Acordamos contigo un objetivo para los dos meses, y todo gira alrededor de él.",
+        "chips": [
+          "Levantar capital",
+          "Entrar a un nuevo mercado",
+          "Conseguir clientes",
+          "Crecer en marketing"
+        ]
+      },
+      "mentors": {
+        "title": "1–2 mentores a tu medida",
+        "body": "Mentores que conocen tu industria y el mercado al que quieres llegar.",
+        "chips": [
+          "EE. UU.",
+          "Europa",
+          "LatAm"
+        ]
+      },
+      "investors": {
+        "title": "Inversionistas como scouts",
+        "body": "Inversionistas siguen tu progreso durante el batch: te ven ejecutar, no solo presentar.",
+        "chips": []
+      },
+      "events": {
+        "title": "Eventos mensuales de la red",
+        "body": "Conoce a toda la red cada mes: fundadores, mentores e inversionistas, en línea y en persona.",
+        "chips": []
+      }
+    },
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "De la aplicación al demo day",
+      "apply": {
+        "when": "Paso 1",
+        "title": "Aplica",
+        "body": "Cuéntanos sobre tu startup y lo que quieres lograr. Toma unos cinco minutos."
+      },
+      "goal": {
+        "when": "Semana 1",
+        "title": "Define tu objetivo",
+        "body": "En una llamada con nuestro equipo, acordamos el objetivo en el que trabajarás durante los dos meses."
+      },
+      "match": {
+        "when": "Semana 2",
+        "title": "Conecta con tus mentores",
+        "body": "Te presentamos 1–2 mentores que conocen tu industria y tu mercado objetivo."
+      },
+      "work": {
+        "when": "Meses 1–2",
+        "title": "Trabaja y presenta a inversionistas",
+        "body": "Dos meses de trabajo enfocado con tus mentores, y luego muestras a inversionistas lo que lograste."
+      }
+    },
+    "events": {
+      "eyebrow": "Eventos",
+      "title": "Donde la red se encuentra",
+      "lede": "Fundadores, mentores e inversionistas, en la misma sala o en la misma llamada.",
+      "bogota": {
+        "when": "17–24 de diciembre de 2026",
+        "title": "Puente en Bogotá",
+        "body": "Reuniones con fundadores, mentores y fondos. ¿Quieres reunirte? Escríbenos."
+      },
+      "monthly": {
+        "when": "Desde febrero de 2027",
+        "title": "Sesiones mensuales de Puente",
+        "body": "Fundadores, mentores e inversionistas, en línea y en persona."
+      },
+      "demo": {
+        "when": "Abril de 2027 · fecha por confirmar",
+        "title": "Demo Day del batch 1",
+        "body": "El primer batch muestra a inversionistas lo que logró en dos meses."
+      },
+      "register": "Me interesa",
+      "form": {
+        "email": "Tu correo electrónico",
+        "consent": "Acepto que Puente use mi correo solo para contactarme sobre este evento.",
+        "submit": "Enviar",
+        "sending": "Enviando…",
+        "cancel": "Cancelar",
+        "success": "¡Gracias! Te escribiremos con los detalles.",
+        "close": "Cerrar",
+        "error": "No pudimos enviarlo. Inténtalo de nuevo o escribe a"
+      }
     }
   },
   "applyForm": {
     "title": "Aplica a Puente",
-    "lede": "Un formulario corto para fundadores y para todos los que quieren ayudarles. Respondemos cada aplicación en 1 a 2 semanas.",
+    "lede": "Fundadores: apliquen al primer batch (febrero de 2027, 2–3 startups). Mentores e inversionistas: cuéntennos cómo les gustaría ayudar. Respondemos en 1 a 2 semanas.",
     "roleLegend": "Aplico como",
     "roles": {
       "founder": "Fundador",

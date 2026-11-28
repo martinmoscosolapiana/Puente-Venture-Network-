@@ -10,22 +10,22 @@ const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const DESCRIPTION =
-  "Puente connects Colombian founders with mentors and investors from around the world, especially successful Colombians abroad who want to put their capital, experience and network back into Colombia.";
+  "Puente Network takes 2–3 Colombian startups every two months, sets one clear goal with each and matches them with world-class mentors in their industry and target market, plus investors following their progress. Free. No equity.";
 
 export const metadata: Metadata = {
-  title: "Puente · Venture Network",
+  title: "Puente Network",
   description: DESCRIPTION,
   applicationName: "Puente",
   icons: { icon: "/icon.svg" },
   openGraph: {
-    title: "Puente · Venture Network",
+    title: "Puente Network",
     description: DESCRIPTION,
     siteName: "Puente",
     type: "website",
     locale: "es_CO",
     alternateLocale: ["en_US"],
   },
-  twitter: { card: "summary", title: "Puente · Venture Network", description: DESCRIPTION },
+  twitter: { card: "summary", title: "Puente Network", description: DESCRIPTION },
 };
 
 export const viewport: Viewport = {

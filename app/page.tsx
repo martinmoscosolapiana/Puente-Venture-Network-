@@ -1,16 +1,17 @@
 "use client";
 
-import { FAQ, FinalCTA, Hero, HowItWorks, Mentors, TrustSection, WhatIs, WhoFor } from "@/components/site/Sections";
+import { DifferentStrip, Events, FAQ, FinalCTA, Hero, HowItWorks, Mentors, TrustSection, WhatYouGet } from "@/components/site/Sections";
 
-/** The public website. */
+/** The public website. Backgrounds alternate white / deep green / cream for rhythm. */
 export default function Home() {
   return (
     <>
       <Hero />
-      <WhatIs />
+      <DifferentStrip />
+      <WhatYouGet />
       <HowItWorks />
-      <WhoFor />
       <Mentors />
+      <Events />
       <TrustSection />
       <FAQ />
       <FinalCTA />
