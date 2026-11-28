@@ -6,7 +6,6 @@ import { useState } from "react";
 import { HeroMap } from "@/components/HeroMap";
 import { Disclaimer } from "@/components/Trust";
 import { useI18n } from "@/lib/i18n";
-import { Countdown } from "./Countdown";
 import { InterestForm } from "./InterestForm";
 
 /* ---------- Shared building blocks ---------- */
@@ -68,7 +67,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden bg-paper">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-niebla" aria-hidden />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-14 pt-10 md:grid-cols-[1.15fr_1fr] md:pb-20 md:pt-16">
+      <div className="relative mx-auto grid max-w-6xl items-start gap-2 px-4 pb-10 pt-10 md:grid-cols-[1.15fr_1fr] md:gap-8 md:pb-16 md:pt-16">
         <div>
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="inline-flex items-start gap-2 rounded-2xl bg-sol px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-on-sol shadow-sm sm:items-center sm:rounded-full">
             <span className="mt-[0.3rem] h-2 w-2 shrink-0 animate-pulse rounded-full bg-on-sol sm:mt-0" aria-hidden />
@@ -84,11 +83,8 @@ export function Hero() {
             <Link href="/apply?type=startup" className={primaryBtn}>{t("site.hero.ctaApply")}</Link>
             <Link href="/apply?type=mentor" className={secondaryBtn}>{t("site.hero.ctaMentor")}</Link>
           </motion.div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.4 }} className="mt-8">
-            <Countdown />
-          </motion.div>
         </div>
-        <HeroMap locale={locale} className="mx-auto w-full max-w-[360px] md:max-w-[460px]" />
+        <HeroMap locale={locale} className="mx-auto -mt-2 w-full max-w-[360px] md:-mt-12 md:max-w-[460px]" />
       </div>
     </section>
   );

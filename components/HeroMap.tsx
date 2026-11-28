@@ -38,7 +38,7 @@ const WORLD: { city: string; from: string; at: [number, number]; label: { en: st
   { city: "madrid", from: "Medellín", at: [580, 40], label: { en: "Madrid", es: "Madrid" } },
 ];
 
-const VIEWBOX = "-20 -170 680 860";
+const VIEWBOX = "-20 -180 680 870";
 
 /* Lines draw in with the .draw-line CSS animation (globals.css), so their final state never depends on JavaScript. */
 
