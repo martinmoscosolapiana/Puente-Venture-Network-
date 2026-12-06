@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getStartup } from "@/lib/puente/catalog";
 import { StartupProfile } from "@/components/puente/StartupProfile";
+import { ProfileStories } from "@/components/puente/Stories";
+import { getStories } from "@/lib/puente/content";
 
 export const dynamic = "force-dynamic";
 
@@ -25,5 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StartupPage({ params }: Props) {
   const found = await getStartup((await params).id, "public");
   if (!found) notFound();
-  return <StartupProfile s={found.startup} jobs={found.jobs} />;
+  const stories = await getStories(found.startup.id);
+  return (
+    <StartupProfile s={found.startup} jobs={found.jobs}>
+      <ProfileStories stories={stories} />
+    </StartupProfile>
+  );
 }
