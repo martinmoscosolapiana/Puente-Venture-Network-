@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import { CONTRACT_TYPES, LABELS, WORK_MODES, isFormal, type ContractType, type PJob, type PStartup, type WorkMode } from "@/lib/puente/model";
 import { CITIES } from "@/lib/radar/data";
 import { Icon, Tile } from "@/components/radar/ui";
-import { JobFacts, SalaryRange, StartupMini, VerifiedBy, inputCls, useTx } from "./bits";
+import { JobFacts, SalaryRange, VerifiedBy, inputCls, useTx } from "./bits";
+import { TrustLine } from "./TrustBadges";
 
 const SALARY_FLOORS = [0, 1_500_000, 3_000_000, 5_000_000, 8_000_000];
 
@@ -24,7 +25,7 @@ export function PublicJobCard({ job, startup }: { job: PJob; startup: PStartup }
           <p className="mt-0.5 text-sm text-muted">
             <span className="text-ink/80">{startup.title}</span> · {job.location || CITIES[startup.city]?.name}
           </p>
-          <StartupMini s={startup} />
+          <TrustLine s={startup} />
         </div>
       </div>
       <SalaryRange job={job} />
