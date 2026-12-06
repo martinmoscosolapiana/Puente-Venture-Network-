@@ -35,7 +35,7 @@ function status(form: FormData, allowed: string[]) {
 }
 
 function refresh() {
-  for (const p of ["/empleos", "/mapa", "/primer-empleo", "/historias", "/admin"]) revalidatePath(p, "layout");
+  for (const p of ["/mapa", "/empleos", "/startups", "/admin"]) revalidatePath(p, "layout");
   revalidatePath("/", "layout");
 }
 

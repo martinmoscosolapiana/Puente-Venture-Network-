@@ -11,6 +11,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   // Puente Radar (private) and the admin bring their own shells.
   const path = usePathname() ?? "";
   if (path.startsWith("/radar") || path.startsWith("/admin")) return <>{children}</>;
+  // The Radar map fills the screen below the header; its panel carries the privacy and contact links.
+  const app = path === "/mapa";
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-paper focus:px-3 focus:py-2 focus:text-ink focus:shadow">
@@ -19,8 +21,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <RefCapture />
       <Header />
       <main id="main" className="flex-1">{children}</main>
-      <WhatsAppChannelCta />
-      <Footer />
+      {!app && <WhatsAppChannelCta />}
+      {!app && <Footer />}
     </div>
   );
 }

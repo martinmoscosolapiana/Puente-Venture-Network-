@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CATEGORIES, LABELS, formatDate, type Category } from "@/lib/puente/model";
+import { LABELS, formatDate, type Category } from "@/lib/puente/model";
 import { useTx } from "./bits";
 
 export type StoryView = { id: number; startup_id: string; startup_title: string; first_name: string; role: string; category: Category | null; background: string | null; quote: string | null; video_url: string | null; published_at: string };
@@ -73,46 +73,6 @@ export function StoryCard({ s, showStartup = true }: { s: StoryView; showStartup
         )}
       </p>
     </article>
-  );
-}
-
-export function StoriesBrowser({ stories }: { stories: StoryView[] }) {
-  const { tx, locale } = useTx();
-  const [cat, setCat] = useState<Category | "">("");
-  const cats = CATEGORIES.filter((c) => stories.some((s) => s.category === c));
-  const list = stories.filter((s) => !cat || s.category === cat);
-  return (
-    <div className="space-y-5">
-      {cats.length > 1 && (
-        <div className="flex flex-wrap gap-2" role="group" aria-label={tx("Tipo de rol", "Role type")}>
-          {(["", ...cats] as const).map((c) => (
-            <button
-              key={c || "all"}
-              type="button"
-              onClick={() => setCat(c)}
-              aria-pressed={cat === c}
-              className={`rounded-full border px-4 py-2 text-sm font-medium ${cat === c ? "border-verde bg-verde text-on-verde" : "border-line bg-paper text-ink hover:border-ink"}`}
-            >
-              {c ? LABELS.category[c][locale] : tx("Todas", "All")}
-            </button>
-          ))}
-        </div>
-      )}
-      {list.length ? (
-        <div className="grid gap-4 md:grid-cols-2">
-          {list.map((s) => (
-            <StoryCard key={s.id} s={s} />
-          ))}
-        </div>
-      ) : (
-        <div className="rounded-2xl border border-dashed border-line bg-paper p-6 text-center">
-          <p className="font-medium">{tx("Pronto publicaremos las primeras historias.", "We'll publish the first stories soon.")}</p>
-          <p className="mt-1 text-sm text-muted">
-            {tx("Personas reales que llegaron a una startup desde otros trabajos, contadas con su permiso.", "Real people who moved into a startup from other jobs, shared with their permission.")}
-          </p>
-        </div>
-      )}
-    </div>
   );
 }
 

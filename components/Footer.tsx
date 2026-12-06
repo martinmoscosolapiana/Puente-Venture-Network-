@@ -29,11 +29,8 @@ export function Footer() {
           <Link href="/map" className="text-white/85 hover:text-white">{t("nav.map")}</Link>
         </nav>
         <nav className="flex flex-wrap gap-x-5 gap-y-2 md:flex-col" aria-label={t("nav.jobsFooter")}>
-          <Link href="/empleos" className="text-white/85 hover:text-white">{t("nav.jobs")}</Link>
-          <Link href="/mapa" className="text-white/85 hover:text-white">{t("nav.ecosystem")}</Link>
-          <Link href="/primer-empleo" className="text-white/85 hover:text-white">{t("nav.firstJob")}</Link>
+          <Link href="/mapa" className="text-white/85 hover:text-white">{t("nav.radar")}</Link>
           <Link href="/startup-o-corporativo" className="text-white/85 hover:text-white">{t("nav.guide")}</Link>
-          <Link href="/historias" className="text-white/85 hover:text-white">{t("nav.stories")}</Link>
           <Link href="/embajadores" className="text-white/85 hover:text-white">{t("nav.ambassadors")}</Link>
           <Link href="/fellows" className="text-white/85 hover:text-white">{t("nav.fellows")}</Link>
         </nav>

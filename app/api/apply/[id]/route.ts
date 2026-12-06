@@ -11,7 +11,7 @@ import { sqlSafe } from "@/lib/db";
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const found = await getJob(id, "public");
-  if (!found || !found.job.url) return NextResponse.redirect(new URL(`/empleos`, _req.url));
+  if (!found || !found.job.url) return NextResponse.redirect(new URL(`/mapa?tab=empleos`, _req.url));
   const cookieRef = (await cookies()).get("puente_ref")?.value ?? null;
   const ref = (await isApprovedRef(cookieRef)) ? cookieRef : null;
   await track("apply_click", { job: id, startup: found.startup.id, ref });

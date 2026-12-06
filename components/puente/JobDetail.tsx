@@ -26,7 +26,7 @@ export function JobDetail({ job, startup, more }: { job: PJob; startup: PStartup
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
-      <Link href="/empleos" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
+      <Link href="/mapa?tab=empleos" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <Icon name="arrowLeft" className="h-4 w-4" /> {tx("Todos los empleos", "All jobs")}
       </Link>
 

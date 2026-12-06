@@ -14,7 +14,7 @@ export function StartupProfile({ s, jobs, children }: { s: PStartup; jobs: PJob[
   const { tx } = useTx();
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
-      <Link href="/mapa" className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
+      <Link href={`/mapa?startup=${s.id}`} className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <Icon name="arrowLeft" className="h-4 w-4" /> {tx("Mapa de startups", "Startup map")}
       </Link>
       <header className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start">

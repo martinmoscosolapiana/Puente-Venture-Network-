@@ -67,14 +67,12 @@ Public pages that make startup jobs a trusted option for people in Colombia. The
 
 | Route | What it is |
 |---|---|
-| `/empleos` | Verified jobs: salary or "Salario no publicado", contract, "Empleo formal", filters (salary, contract, formal only, work mode, no English) |
+| `/mapa` | **Radar**, the only tab in the header. One full-screen map with a side panel: Startups / Empleos / Historias tabs, search, and small filters behind one button (sector, stage, investor, salary, hiring, first job (non-tech), no experience, no English, formal job). Picking a startup or job opens its card in the panel (`?startup=` / `?empleo=` links). Phones show the list first; the map loads when tapped |
+| `/empleos`, `/primer-empleo`, `/historias` | Redirect into `/mapa` (jobs tab, first-job filter, stories tab) |
 | `/empleos/[id]` | Job page: facts, "Verificado por Puente · fecha", anti-scam note, WhatsApp share, "Aplicar" → `/api/apply/[id]` → the startup's own posting |
 | `/startups/[id]` | Startup profile: trust badges (stage, last round + date, investors, accelerators, team size, hiring now, verified date, status note), jobs, stories, embajadores count, moderated Q&A |
 | `/startups` | Redirects to `/mapa` |
-| `/mapa` | Ecosystem map with city presets and filters; list first on mobile, map loads only when shown |
-| `/primer-empleo` | Non-tech jobs by category, education level and "Sin experiencia" |
 | `/startup-o-corporativo` | Honest guide and a two-offer comparator (no verdict) |
-| `/historias` | Published stories, filterable by role category |
 | `/embajadores` | Opt-in for people who work at a startup (approved by hand, then get a `?ref=CODE` link) |
 | `/fellows` | Puente Fellows · Piloto 2027, two forms (fellow / startup) |
 | `/admin` | Protected admin (see below) |

@@ -1,37 +1,32 @@
 import type { Metadata } from "next";
 import { getCatalog } from "@/lib/puente/catalog";
-import { EcosystemMap, type JobFlags } from "@/components/puente/EcosystemMap";
-import { PageIntro } from "@/components/puente/PageIntro";
-import { MapNotes } from "@/components/puente/MapNotes";
+import { getStories } from "@/lib/puente/content";
+import { RadarExplorer, type RadarInitial, type Tab } from "@/components/puente/RadarExplorer";
+import { CITIES, type CityKey } from "@/lib/radar/data";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Mapa de startups de Colombia que están contratando · Puente",
-  description: "Startups colombianas revisadas a mano en Bogotá, Medellín, Cali y Barranquilla: etapa, inversionistas y empleos verificados.",
+  title: "Radar: startups de Colombia y sus empleos verificados · Puente",
+  description: "Un solo mapa con las startups colombianas revisadas a mano, sus empleos verificados (con salario y tipo de contrato) e historias de quienes ya trabajan en ellas.",
   alternates: { canonical: "/mapa" },
 };
 
-export default async function MapaPage() {
-  const { startups, jobs } = await getCatalog("public");
-  const flags: JobFlags = {};
-  for (const j of jobs) {
-    const f = (flags[j.startupId] ??= { noExperience: false, noEnglish: false });
-    if (j.no_experience) f.noExperience = true;
-    if (j.english_required === "none") f.noEnglish = true;
-  }
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-      <PageIntro
-        eyebrow={{ es: "Mapa del ecosistema", en: "Ecosystem map" }}
-        title={{ es: "Startups de Colombia que puedes conocer y a las que puedes aplicar", en: "Colombian startups you can get to know and apply to" }}
-        lead={{
-          es: "Filtra por ciudad, sector, etapa o inversionista, o busca las que contratan sin experiencia o sin inglés.",
-          en: "Filter by city, sector, stage or investor, or find the ones hiring without experience or English.",
-        }}
-      />
-      <EcosystemMap startups={startups} flags={flags} />
-      <MapNotes />
-    </div>
-  );
+type SP = Promise<Record<string, string | string[] | undefined>>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+/** Puente Radar: the public map, with jobs, first-job filters and stories built in. */
+export default async function MapaPage({ searchParams }: { searchParams: SP }) {
+  const sp = await searchParams;
+  const [{ startups, jobs }, stories] = await Promise.all([getCatalog("public"), getStories()]);
+  const tab = one(sp.tab);
+  const city = one(sp.ciudad);
+  const initial: RadarInitial = {
+    tab: tab === "empleos" || tab === "historias" ? (tab as Tab) : undefined,
+    primer: one(sp.primer) === "1",
+    city: city && city in CITIES ? (city as CityKey) : undefined,
+    startup: one(sp.startup),
+    job: one(sp.empleo),
+  };
+  return <RadarExplorer startups={startups} jobs={jobs} stories={stories} initial={initial} />;
 }
