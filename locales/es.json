@@ -28,7 +28,11 @@
     "ecosystem": "Mapa startups",
     "firstJob": "Primer empleo",
     "stories": "Historias",
-    "founders": "Para founders"
+    "founders": "Para founders",
+    "jobsFooter": "Empleos en startups",
+    "guide": "¿Startup o corporativo?",
+    "ambassadors": "Embajadores",
+    "fellows": "Fellows 2027"
   },
   "footer": {
     "tagline": "2–3 startups colombianas cada dos meses, conectadas con mentores por industria y mercado. Gratis. Sin equity.",

@@ -1,5 +1,5 @@
 /** Version of the data policy at /privacidad. Bump it when the policy changes. */
-export const POLICY_VERSION = "2026-11";
+export const POLICY_VERSION = "2026-12";
 
 /** Data controller named in the policy. */
 export const DATA_CONTROLLER = {

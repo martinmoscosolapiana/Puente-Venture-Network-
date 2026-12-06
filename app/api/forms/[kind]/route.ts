@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { sql } from "@/lib/db";
 import { getCatalog } from "@/lib/puente/catalog";
 import { track } from "@/lib/puente/events";
+import { POLICY_VERSION } from "@/lib/config";
 
 /**
  * Public form submissions: embajador opt-in, questions to a startup, and the two Fellows forms.
@@ -43,11 +44,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ kind: s
       const linkedin = str(b, "linkedin", 300);
       if (linkedin && !/^https?:\/\//.test(linkedin)) return bad("linkedin");
       const code = `${name.split(/\s+/)[0].normalize("NFD").replace(/[^A-Za-z]/g, "").slice(0, 10).toUpperCase() || "PUENTE"}-${randomBytes(3).toString("hex").toUpperCase()}`;
-      await sql(`insert into ambassadors (startup_id, name, role, linkedin, email, ref_code, consent_at) values ($1,$2,$3,$4,$5,$6, now())`, [startup, name, str(b, "role", 120) || null, linkedin || null, mail, code]);
+      await sql(`insert into ambassadors (startup_id, name, role, linkedin, email, ref_code, consent_at, consent_version) values ($1,$2,$3,$4,$5,$6, now(), $7)`, [startup, name, str(b, "role", 120) || null, linkedin || null, mail, code, POLICY_VERSION]);
     } else {
       const question = str(b, "question", 1000);
       if (question.length < 10) return bad("question");
-      await sql(`insert into questions (startup_id, name, email, question, consent_at) values ($1,$2,$3,$4, now())`, [startup, str(b, "name", 120) || null, mail, question]);
+      await sql(`insert into questions (startup_id, name, email, question, consent_at, consent_version) values ($1,$2,$3,$4, now(), $5)`, [startup, str(b, "name", 120) || null, mail, question, POLICY_VERSION]);
     }
     return NextResponse.json({ ok: true });
   }
@@ -56,7 +57,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ kind: s
     const data: Record<string, string> = {};
     for (const k of FELLOW_FIELDS[kind]) data[k] = str(b, k, k === "why" || k === "notes" || k === "roles_needed" ? 1500 : 200);
     if (!data.name || !email(data.email)) return bad("required");
-    await sql(`insert into fellows_applications (kind, data, consent_at) values ($1, $2, now())`, [kind === "fellow" ? "fellow" : "startup", JSON.stringify(data)]);
+    await sql(`insert into fellows_applications (kind, data, consent_at, consent_version) values ($1, $2, now(), $3)`, [kind === "fellow" ? "fellow" : "startup", JSON.stringify(data), POLICY_VERSION]);
     await track("fellows_form_submit", { kind });
     return NextResponse.json({ ok: true });
   }

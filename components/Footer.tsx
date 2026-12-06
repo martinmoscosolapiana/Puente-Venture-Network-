@@ -9,7 +9,7 @@ export function Footer() {
   const { t } = useI18n();
   return (
     <footer className="on-dark bg-bosque text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm md:grid-cols-[1.4fr_auto_auto]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm md:grid-cols-[1.4fr_auto_auto_auto]">
         <div className="space-y-3">
           <Wordmark tone="dark" />
           <p className="max-w-md text-white/85">{t("footer.tagline")}</p>
@@ -27,6 +27,15 @@ export function Footer() {
           <Link href="/#como-funciona" className="text-white/85 hover:text-white">{t("nav.how")}</Link>
           <Link href="/#faq" className="text-white/85 hover:text-white">{t("nav.faq")}</Link>
           <Link href="/map" className="text-white/85 hover:text-white">{t("nav.map")}</Link>
+        </nav>
+        <nav className="flex flex-wrap gap-x-5 gap-y-2 md:flex-col" aria-label={t("nav.jobsFooter")}>
+          <Link href="/empleos" className="text-white/85 hover:text-white">{t("nav.jobs")}</Link>
+          <Link href="/mapa" className="text-white/85 hover:text-white">{t("nav.ecosystem")}</Link>
+          <Link href="/primer-empleo" className="text-white/85 hover:text-white">{t("nav.firstJob")}</Link>
+          <Link href="/startup-o-corporativo" className="text-white/85 hover:text-white">{t("nav.guide")}</Link>
+          <Link href="/historias" className="text-white/85 hover:text-white">{t("nav.stories")}</Link>
+          <Link href="/embajadores" className="text-white/85 hover:text-white">{t("nav.ambassadors")}</Link>
+          <Link href="/fellows" className="text-white/85 hover:text-white">{t("nav.fellows")}</Link>
         </nav>
         <nav className="flex flex-wrap gap-x-5 gap-y-2 md:flex-col" aria-label={t("nav.footer2")}>
           <Link href="/events" className="text-white/85 hover:text-white">{t("nav.events")}</Link>

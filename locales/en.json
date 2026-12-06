@@ -28,7 +28,11 @@
     "ecosystem": "Startup map",
     "firstJob": "First job",
     "stories": "Stories",
-    "founders": "For founders"
+    "founders": "For founders",
+    "jobsFooter": "Startup jobs",
+    "guide": "Startup or corporate?",
+    "ambassadors": "Ambassadors",
+    "fellows": "Fellows 2027"
   },
   "footer": {
     "tagline": "2–3 Colombian startups every two months, matched with mentors by industry and market. Free. No equity.",

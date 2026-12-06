@@ -79,6 +79,9 @@ create table if not exists fellows_applications (
   created_at timestamptz not null default now()
 );
 alter table questions alter column name drop not null;
+alter table ambassadors add column if not exists consent_version text;
+alter table questions add column if not exists consent_version text;
+alter table fellows_applications add column if not exists consent_version text;
 `;
 
 const g = globalThis as unknown as { __puenteDb?: Promise<Query> };
