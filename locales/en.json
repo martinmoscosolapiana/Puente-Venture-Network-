@@ -23,7 +23,11 @@
     "themeDark": "Switch to dark mode",
     "themeLight": "Switch to light mode",
     "mentors": "Mentors",
-    "get": "What you get"
+    "get": "What you get",
+    "jobs": "Jobs",
+    "ecosystem": "Startup map",
+    "firstJob": "First job",
+    "stories": "Stories"
   },
   "footer": {
     "tagline": "2–3 Colombian startups every two months, matched with mentors by industry and market. Free. No equity.",

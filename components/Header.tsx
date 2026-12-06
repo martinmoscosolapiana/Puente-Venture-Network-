@@ -7,6 +7,15 @@ import { useI18n } from "@/lib/i18n";
 import { Wordmark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
+/** Startup jobs for people in Colombia. */
+const JOBS_NAV = [
+  { href: "/empleos", key: "nav.jobs" },
+  { href: "/mapa", key: "nav.ecosystem" },
+  { href: "/primer-empleo", key: "nav.firstJob" },
+  { href: "/historias", key: "nav.stories" },
+];
+
+/** The founder network (sections of the home page). */
 const NAV = [
   { href: "/#que-obtienes", key: "nav.get" },
   { href: "/#como-funciona", key: "nav.how" },
@@ -40,8 +49,19 @@ export function Header() {
         </Link>
 
         <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label={t("nav.main")}>
+          {JOBS_NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              aria-current={pathname?.startsWith(n.href) ? "page" : undefined}
+              className="rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+            >
+              {t(n.key)}
+            </Link>
+          ))}
+          <span className="mx-1 hidden h-4 w-px bg-line xl:block" aria-hidden />
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-ink">
+            <Link key={n.href} href={n.href} className="hidden rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-ink xl:inline-flex">
               {t(n.key)}
             </Link>
           ))}
@@ -74,7 +94,7 @@ export function Header() {
 
       {open && (
         <nav id="mobile-nav" className="border-t border-line bg-paper px-4 pb-4 lg:hidden" aria-label={t("nav.mobile")}>
-          {NAV.map((n) => (
+          {[...JOBS_NAV, ...NAV].map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-3 text-base">
               {t(n.key)}
             </Link>

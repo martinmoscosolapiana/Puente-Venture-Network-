@@ -1,0 +1,3655 @@
+[
+ {
+  "id": "1doc3",
+  "name": "1DOC3",
+  "domain": "1doc3.com",
+  "about": "Telemedicine platform with AI symptom triage connecting patients to doctors, plus home prescription delivery",
+  "sector": "Healthtech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "~USD 5M",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://forbes.co/2021/04/16/emprendedores/1doc3-recauda-us3-millones-en-medio-de-la-explosion-de-las-consultas-medicas-digitales/",
+   "https://techcrunch.com/2021/04/16/1doc3-a-colombian-telemedicine-startup-raises-3-million/embed/"
+  ]
+ },
+ {
+  "id": "addi",
+  "name": "Addi",
+  "domain": "addi.com",
+  "about": "Buy-now-pay-later and consumer credit at checkout for online and in-store merchants.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series D",
+  "raised": "US$86M Series D (total incl. earlier rounds not tallied)",
+  "status": "operating",
+  "careersUrl": "https://jobs.ashbyhq.com/addi",
+  "ats": {
+   "provider": "ashby",
+   "slug": "addi"
+  },
+  "sources": [
+   "https://www.portafolio.co/negocios/empresas/addi-cierra-ronda-de-inversion-de-us-86-millones-con-synergos-y-btg-pactual-497230",
+   "https://www.valoraanalitik.com/?p=593560",
+   "https://api.ashbyhq.com/posting-api/job-board/addi"
+  ]
+ },
+ {
+  "id": "aflore",
+  "name": "Aflore",
+  "domain": "aflore.co",
+  "about": "Credit and financial products distributed through community advisor networks.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://aflore.co"
+  ]
+ },
+ {
+  "id": "agentemotor",
+  "name": "AgenteMotor",
+  "domain": "unknown",
+  "about": "Productivity technology for insurance intermediaries.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "alegra",
+  "name": "Alegra",
+  "domain": "alegra.com",
+  "about": "Cloud accounting, e-invoicing and POS software for SMBs.",
+  "sector": "B2B SaaS",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "Growth (post-Series A)",
+  "raised": "~USD 22M through 2023 Series A (CB Insights); later USD 47M growth round reported",
+  "status": "operating",
+  "careersUrl": "https://alegra.breezy.hr",
+  "ats": {
+   "provider": "breezy",
+   "slug": "alegra"
+  },
+  "sources": [
+   "https://alegra.com",
+   "https://www.cbinsights.com/company/alegra/financials",
+   "https://americaretail-malls.com/paises/colombia/una-inversion-estrategica-para-la-transformacion-digital/",
+   "https://www.larepublica.co/finanzas/alegra-logro-financiarse-con-250-millones-en-plataforma-a2censo-de-la-bvc-2954085",
+   "https://alegra.breezy.hr"
+  ]
+ },
+ {
+  "id": "aleluya",
+  "name": "Aleluya",
+  "domain": "aleluya.com",
+  "about": "Online payroll and electronic-payroll software for SMEs",
+  "sector": "HR tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://aleluya.com/"
+  ]
+ },
+ {
+  "id": "altero",
+  "name": "Altero",
+  "domain": "unknown",
+  "about": "Battery recycling that recovers strategic minerals such as cobalt, lithium and nickel.",
+  "sector": "Climate",
+  "city": "Guarne (Antioquia)",
+  "founded": "2018",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/negocios/empresas/sostenibilidad-la-firma-colombiana-que-se-gano-un-lugar-en-el-reciclaje-de-baterias-579920"
+  ]
+ },
+ {
+  "id": "apparta",
+  "name": "Apparta",
+  "domain": "apparta.co",
+  "about": "Restaurant discovery and reservation app offering discounts at off-peak hours.",
+  "sector": "Foodtech",
+  "city": "Barranquilla",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "unknown (Innpulsa lists US$1M)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/2022/04/25/emprendedores/apparta-ha-tramitado-mas-de-300-000-reservas-en-restaurantes-al-cerrar-su-primera-ronda-de-inversion/",
+   "https://www.elheraldo.co/millennials/2021/05/01/apparta-del-celular-a-la-mesa-del-restaurante-813355/",
+   "https://www.innpulsacolombia.com/51-starter/project/batch_2/apparta/index.htm"
+  ]
+ },
+ {
+  "id": "aptuno",
+  "name": "Aptuno",
+  "domain": "aptuno.com",
+  "about": "Online rental platform that handles listing, screening and contracts in one place.",
+  "sector": "Proptech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Pre-seed",
+  "raised": "US$680K pre-seed (CB Insights lists US$8.68M total; conflicting)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://contxto.com/en/colombia/aptuno-magma-investors/",
+   "https://www.cbinsights.com/investor/aptuno"
+  ]
+ },
+ {
+  "id": "aranda-software",
+  "name": "Aranda Software",
+  "domain": "arandasoft.com",
+  "about": "IT service and asset management software for enterprises.",
+  "sector": "B2B SaaS",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://arandasoft.com"
+  ]
+ },
+ {
+  "id": "auco",
+  "name": "Auco",
+  "domain": "auco.ai",
+  "about": "Digital contract creation and electronic-signature platform",
+  "sector": "Legal tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.auco.ai/"
+  ]
+ },
+ {
+  "id": "avista",
+  "name": "Avista",
+  "domain": "unknown",
+  "about": "Payroll-deduction loans for pensioners; fully acquired by Grupo Cibest in Aug 2026.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "acquired",
+  "raised": "unknown",
+  "status": "acquired",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.elcolombiano.com/negocios/bancolombia-grupo-cibest-compro-avista-MN39618994",
+   "https://www.enter.co/fintech/grupo-cibest-compra-el-100-de-avista-colombia-asi-cambia-el-negocio-de-la-fintech/"
+  ]
+ },
+ {
+  "id": "ayenda",
+  "name": "Ayenda",
+  "domain": "ayenda.com",
+  "about": "Tech-enabled budget hotel chain that converts independent hotels and sells rooms online.",
+  "sector": "Travel",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "~US$20M",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.bloomberglinea.com/2022/04/26/pese-a-crisis-hotelera-la-startup-colombiana-ayenda-llega-a-500-hoteles-en-latam/",
+   "https://apps.apple.com/de/app/ayenda-hoteles-econ%C3%B3micos/id1492945311?l=en-GB"
+  ]
+ },
+ {
+  "id": "backstartup",
+  "name": "BackStartup",
+  "domain": "unknown",
+  "about": "Legal tech listed by Tracxn (legal support for startups)",
+  "sector": "Legal tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://tracxn.com/d/explore/legal-tech-startups-in-colombia/__YZTEUMbxhA6FfOA-MUfp9BTrXVbtiCUwH0pRftqJpOQ/companies"
+  ]
+ },
+ {
+  "id": "batx",
+  "name": "BatX",
+  "domain": "unknown",
+  "about": "Recycles and repurposes used EV batteries for second-life storage.",
+  "sector": "Climate",
+  "city": "Medellín",
+  "founded": "2020",
+  "stage": "unknown",
+  "raised": "undisclosed (Ventures EPM)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/2025/04/08/emprendedores/batx-startup-de-reciclaje-de-baterias-epm"
+  ]
+ },
+ {
+  "id": "become-digital",
+  "name": "Become Digital",
+  "domain": "becomedigital.net",
+  "about": "KYC/KYB digital onboarding and AI fraud detection for financial institutions.",
+  "sector": "B2B SaaS",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.valoraanalitik.com/empresa-tecnologia-colombia-frena-fraude/",
+   "https://forbes.co/2025/07/02/emprendedores/startup-colombiana-become-digital-se-expande-a-mexico"
+  ]
+ },
+ {
+  "id": "bia-energy",
+  "name": "Bia Energy",
+  "domain": "bia.app",
+  "about": "Energy supply, metering and consumption management for businesses.",
+  "sector": "Climate",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "US$18.5M (2026 round)",
+  "status": "operating",
+  "careersUrl": "https://jobs.lever.co/biaenergy",
+  "ats": {
+   "provider": "lever",
+   "slug": "biaenergy"
+  },
+  "sources": [
+   "https://api.lever.co/v0/postings/biaenergy?mode=json",
+   "https://www.startupjournal.io/article/mayores-rondas-startups-colombianas-2026-erco-energia-addi",
+   "https://jobs.lever.co/biaenergy"
+  ]
+ },
+ {
+  "id": "biofile",
+  "name": "Biofile",
+  "domain": "biofile.com.co",
+  "about": "Clinical and administrative software suite for doctors and healthcare providers.",
+  "sector": "Healthtech",
+  "city": "Bucaramanga",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://lanotaeconomica.com.co/movidas-empresarial/healthtech-santandereana-es-reconocida-por-el-ranking-internacional-startupblink/",
+   "https://elfrente.com.co/empresa-santandereana-fortalece-a-mas-de-69-mil-medicos-y-prestadores-de-salud-en-colombia/"
+  ]
+ },
+ {
+  "id": "bold",
+  "name": "Bold",
+  "domain": "bold.co",
+  "about": "Low-cost card terminals, payment links and business accounts for Colombian merchants.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "2019",
+  "stage": "Series C+",
+  "raised": "~US$130M+ (US$55M Series B 2022, US$50M Series C 2024, plus a US$40M round)",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/boldteam/jobs",
+  "ats": {
+   "provider": "recruitee",
+   "slug": "boldteam"
+  },
+  "sources": [
+   "https://forbes.co/2024/02/14/emprendedores/bold-recauda-us50-millones-en-nueva-ronda-de-inversion",
+   "https://www.bloomberglinea.com/2022/02/03/fintech-bold-levanta-us55-millones-e-impulsa-apetito-por-startups-colombianas/",
+   "https://www.latamfintech.co/articles/bold-la-fintech-colombiana-de-pagos-levanta-us-40-millones-para-impulsar-su-expansion-internacional",
+   "https://boldteam.recruitee.com/api/offers/",
+   "https://jobs.bold.co/api/offers/"
+  ]
+ },
+ {
+  "id": "braven",
+  "name": "Braven",
+  "domain": "unknown",
+  "about": "AI-agent infrastructure for reinsurance workflows.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "bunker-db",
+  "name": "Bunker DB",
+  "domain": "bunkerdb.com",
+  "about": "Mobile audience and location data platform for marketers.",
+  "sector": "AI & Data",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://bunkerdb.com"
+  ]
+ },
+ {
+  "id": "bunntrack",
+  "name": "BunnTrack",
+  "domain": "unknown",
+  "about": "Traceability system for coffee production (low-confidence, early-stage project).",
+  "sector": "Agtech",
+  "city": "Popayán",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://impactotic.co/innovacion/emprendimiento/8-emprendimientos-que-estan-transformando-las-regiones-de-colombia/"
+  ]
+ },
+ {
+  "id": "bunny-studio",
+  "name": "Bunny Studio",
+  "domain": "bunnystudio.com",
+  "about": "Marketplace for freelance voice-over and creative services",
+  "sector": "HR tech",
+  "city": "unknown",
+  "founded": "2012",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://apply.workable.com/bunnystudio/",
+  "ats": {
+   "provider": "workable",
+   "slug": "bunnystudio"
+  },
+  "sources": [
+   "https://bunnystudio.com/",
+   "https://en.wikipedia.org/wiki/Alexander_Torrenegra"
+  ]
+ },
+ {
+  "id": "busqo",
+  "name": "Busqo",
+  "domain": "unknown",
+  "about": "Online quoting, comparison and purchase of auto and home insurance.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "campuslands",
+  "name": "Campuslands",
+  "domain": "campuslands.com",
+  "about": "Intensive training program that prepares young people for software-development jobs.",
+  "sector": "Edtech",
+  "city": "Bucaramanga",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.vanguardia.com/area-metropolitana/bucaramanga/2026/11/13/empresa-bumanguesa-se-llevo-el-premio-emprender-paz-2026-asi-es-su-modelo-educativo/"
+  ]
+ },
+ {
+  "id": "cargaya",
+  "name": "CargaYa",
+  "domain": "cargaya.com",
+  "about": "Financial infrastructure linking freight transport companies, financiers and truck drivers, including driver payments.",
+  "sector": "Logistics",
+  "city": "Cali",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "US$100K+ (Rockstart LatAm)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/emprendedores/fuga-de-talento-capital-de-riesgo-y-creerse-el-cuento-los-desafios-de-los-emprendedores-calenos"
+  ]
+ },
+ {
+  "id": "carryt",
+  "name": "Carryt",
+  "domain": "unknown",
+  "about": "Last-mile delivery company consolidating regional players (Liftit Brazil, Treggo, Paket).",
+  "sector": "Logistics",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://app.dealroom.co/companies/carryt",
+   "https://www.df.cl/df-mas/punto-de-partida/partio-como-tienda-de-instagram-el-camino-de-paket-firma-adquirida-por-la"
+  ]
+ },
+ {
+  "id": "celes",
+  "name": "Celes",
+  "domain": "celes.ai",
+  "about": "AI platform that forecasts demand and automates inventory replenishment for retailers and pharmacy chains.",
+  "sector": "AI & Data",
+  "city": "Barranquilla",
+  "founded": "2019",
+  "stage": "Series A",
+  "raised": "US$8M+ (US$3M seed 2024 + US$5M Series A Oct 2026)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://startupslatam.com/celes-cierra-ronda-semilla-por-us-3-millones-liderada-por-femsa-ventures/",
+   "https://forbes.co/emprendedores/esta-startup-barranquillera-levanto-us5-millones-para-conquistar-su-expansion-regional",
+   "https://www.theinvestorsociety.com/colombias-celes-raises-us-5m-series-a-led-by-sp-ventures-to-push-ai-retail-replenishment-into-brazil/",
+   "https://www.portafolio.co/emprendimiento/esta-empresa-colombiana-de-ia-para-el-retail-tiene-us-5-millones-frescos-para-expandirse-a-brasil-y-mexico-506521",
+   "https://ecosistemastartup.com/celes-retailtech-de-barranquilla-levanta-us5m/",
+   "https://latamlist.com/?p=14963",
+   "https://celes.ai"
+  ]
+ },
+ {
+  "id": "cercarbono",
+  "name": "Cercarbono",
+  "domain": "cercarbono.com",
+  "about": "Registry and certification program for carbon-credit projects.",
+  "sector": "Climate",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://cercarbono.com/"
+  ]
+ },
+ {
+  "id": "chiper",
+  "name": "Chiper",
+  "domain": "chiper.co",
+  "about": "B2B e-commerce and distribution platform for neighborhood corner stores.",
+  "sector": "Retail tech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series B",
+  "raised": "~US$65M (US$12M Series A + US$53M Series B)",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.bloomberglinea.com/2021/11/18/chiper-recauda-us53m-y-crea-e-commerce-para-tiendas-de-esquina/",
+   "https://elreferente.es/inversiones/el-ecommerce-colombiano-chiper-consigue-12m-en-una-ronda-serie-a/"
+  ]
+ },
+ {
+  "id": "cielo-travel",
+  "name": "Cielo Travel",
+  "domain": "unknown",
+  "about": "Luxury tourism marketing network building a booking platform for international travelers.",
+  "sector": "Travel",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "US$500K (founder-funded)",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/tendencias/lujo/turismo-de-lujo-empresa-colombiana-crea-plataforma-para-impulsarlo-628815"
+  ]
+ },
+ {
+  "id": "cifrato",
+  "name": "Cifrato",
+  "domain": "cifrato.ai",
+  "about": "AI agents that process invoices, reconcile and handle compliance for accounting firms.",
+  "sector": "AI & Data",
+  "city": "Bogotá",
+  "founded": 2025,
+  "stage": "Pre-seed (YC W25)",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.ycombinator.com/companies/cifrato/jobs",
+  "ats": null,
+  "sources": [
+   "https://www.ycombinator.com/companies/cifrato",
+   "https://cifrato.ai",
+   "https://ecosistemastartup.com/?p=71386"
+  ]
+ },
+ {
+  "id": "cobre",
+  "name": "Cobre",
+  "domain": "cobre.com",
+  "about": "Treasury and real-time B2B payments platform for companies in Colombia and Mexico.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "2019",
+  "stage": "Series A",
+  "raised": "US$30M+ (US$14M 2022 + US$13M 2023; later US$35M raise cited)",
+  "status": "operating",
+  "careersUrl": "https://job-boards.greenhouse.io/cobre",
+  "ats": {
+   "provider": "greenhouse",
+   "slug": "cobre"
+  },
+  "sources": [
+   "https://techcrunch.com/2023/10/05/cobre-13m-latin-america-corporate-payments",
+   "https://sceniuslatam.substack.com/p/is-it-colombias-b2b-fintech-moment",
+   "https://boards-api.greenhouse.io/v1/boards/cobre/jobs",
+   "https://builtin.com/company/cobre/jobs",
+   "https://fundediq.co/funded-startups-colombia/",
+   "https://boards.greenhouse.io/cobre"
+  ]
+ },
+ {
+  "id": "coink",
+  "name": "Coink",
+  "domain": "coink.com",
+  "about": "Digital savings wallet with cash-deposit 'piggy bank' kiosks.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/coink/jobs",
+  "ats": null,
+  "sources": [
+   "https://www.larepublica.co/finanzas/coink-dale-y-tecnipagos-las-billeteras-virtuales-que-llegan-al-mercado-2885514"
+  ]
+ },
+ {
+  "id": "comercial-card",
+  "name": "Comercial Card",
+  "domain": "unknown",
+  "about": "Merchant credit/payment network of ~28,800 stores; Grupo Cibest seeking control (pending).",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/negocios/empresas/grupo-cibest-busca-comprar-comercial-card-fintech-con-una-red-de-28-844-comercios-en-colombia-504435"
+  ]
+ },
+ {
+  "id": "cotierra",
+  "name": "Cotierra",
+  "domain": "unknown",
+  "about": "Turns coffee residues into biochar and measures the resulting carbon removal.",
+  "sector": "Climate",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Pre-seed",
+  "raised": "US$1M",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://cleantechnica.com/2024/04/15/cotierras-biochar-tech-aims-to-enrich-colombias-coffee-industry/"
+  ]
+ },
+ {
+  "id": "crediseguro",
+  "name": "CrediSeguro",
+  "domain": "unknown",
+  "about": "Digital lender that finances insurance policy premiums.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "cuemby",
+  "name": "Cuemby",
+  "domain": "cuemby.com",
+  "about": "Cloud-native platform and tooling for deploying and running applications.",
+  "sector": "B2B SaaS",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://cuemby.com"
+  ]
+ },
+ {
+  "id": "dailybot",
+  "name": "DailyBot",
+  "domain": "dailybot.com",
+  "about": "Chat-based tool for async standups, check-ins and team reports, now also tracking AI-agent work.",
+  "sector": "B2B SaaS",
+  "city": "Pereira",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "unknown (YC S21)",
+  "status": "operating",
+  "careersUrl": "https://www.dailybot.com/careers",
+  "ats": null,
+  "sources": [
+   "https://www.tecnogus.com.co/dailybot-la-primera-startup-pereirana-que-pasa-por-y-combinator/",
+   "https://www.ycombinator.com/companies/dailybot"
+  ]
+ },
+ {
+  "id": "dapper",
+  "name": "Dapper",
+  "domain": "dapperglobal.com",
+  "about": "AI-driven public-affairs and regulatory intelligence that tracks hundreds of public sources and sends real-time alerts in emerging markets.",
+  "sector": "AI & Data",
+  "city": "Cali",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "unknown (seed led by EWA Capital)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.elpais.com.co/economia/la-startup-ganadora-del-capital-summit-2025-entra-al-ranking-de-las-empresas-mas-innovadoras-del-mundo-2635.html",
+   "https://forbes.co/emprendedores/capital-summit-2025-movilizo-intenciones-de-inversion-por-us-85-millones-y-reunio-a-mas-de-250-actores-del-ecosistema"
+  ]
+ },
+ {
+  "id": "dapta",
+  "name": "Dapta",
+  "domain": "dapta.ai",
+  "about": "No-code platform for building autonomous AI sales agents that prospect and qualify via WhatsApp and phone.",
+  "sector": "AI & Data",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "USD 6M round (Oct 2026) plus earlier pre-seed/first round (amount unknown)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/emprendimiento/dapta-levanta-us-6-millones-para-expandir-su-negocio-de-agentes-de-inteligencia-artificial-504433",
+   "https://forbes.co/emprendedores/esta-plataforma-colombiana-de-ia-levanto-us6-millones-en-financiacion",
+   "https://www.eltiempo.com/economia/empresas/asi-es-como-dapta-la-empresa-de-ia-colombiana-que-esta-transformando-las-ventas-en-mas-de-30-000-companias-3464687"
+  ]
+ },
+ {
+  "id": "datup",
+  "name": "Datup",
+  "domain": "datup.ai",
+  "about": "AI supply-chain analytics and demand forecasting software.",
+  "sector": "AI & Data",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://datup.ai"
+  ]
+ },
+ {
+  "id": "demetria",
+  "name": "Demetria",
+  "domain": "demetria.ag",
+  "about": "Near-infrared sensing and AI that grade green coffee quality for growers and buyers.",
+  "sector": "Agtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "US$3M seed (2021)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://agfundernews.com/wine-ification-of-coffee-startup-demetria-comes-out-of-stealth-with-3m-seed-funding"
+  ]
+ },
+ {
+  "id": "doclick",
+  "name": "Doclick",
+  "domain": "unknown",
+  "about": "Legal tech listed by Tracxn",
+  "sector": "Legal tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://tracxn.com/d/explore/legal-tech-startups-in-colombia/__YZTEUMbxhA6FfOA-MUfp9BTrXVbtiCUwH0pRftqJpOQ/companies"
+  ]
+ },
+ {
+  "id": "dropi",
+  "name": "Dropi",
+  "domain": "dropi.co",
+  "about": "Dropshipping platform that links suppliers, sellers and cash-on-delivery carriers.",
+  "sector": "Retail tech",
+  "city": "Cali",
+  "founded": 2019,
+  "stage": "bootstrapped",
+  "raised": "none reported",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.semana.com/hablan-las-marcas/articulo/mas-de-63000-vendedores-y-operaciones-en-22-paises-el-crecimiento-de-dropi-la-empresa-de-comercio-electronico-nacida-en-cali/202600/",
+   "https://tracxn.com/d/companies/dropi/__kxmjE4yuHFDC9gqDaChpFCLNdzUYf1DA5UtOp7HGFhw"
+  ]
+ },
+ {
+  "id": "druo",
+  "name": "Druo",
+  "domain": "unknown",
+  "about": "Bank-account payments fintech that closed a round and targeted EU expansion.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/innovacion/fintech-druo-cerro-ronda-de-inversion-y-buscara-mercado-en-la-union-europea-482657"
+  ]
+ },
+ {
+  "id": "duppla",
+  "name": "Duppla",
+  "domain": "duppla.co",
+  "about": "Rent-to-own home financing for families shut out of mortgages, with a 15% down payment and 5 years to buy.",
+  "sector": "Proptech",
+  "city": "Bogotá",
+  "founded": "2022",
+  "stage": "unknown",
+  "raised": "US$60M (equity + debt, 2026 round led by Patria)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://latamlist.com/duppla-raises-60m-to-expand-alternative-home-financing-in-colombia/",
+   "https://entorno.vc/duppla-capta-us60-millones-y-acelera-su-expansion-en-el-mercado-de-vivienda-colombiano/"
+  ]
+ },
+ {
+  "id": "educapital",
+  "name": "Educapital",
+  "domain": "unknown",
+  "about": "K-12 education company listed by Tracxn with a 2023 Series A",
+  "sector": "Edtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://tracxn.com/d/explore/k-12-edtech-startups-in-colombia/__JtaJTg6s_WNJEaC8bO0FGIL0eb8-KQ-QT3vbMY3oOGg"
+  ]
+ },
+ {
+  "id": "efinti",
+  "name": "Efinti",
+  "domain": "unknown",
+  "about": "Fintech that provides liquidity and financing to businesses.",
+  "sector": "Fintech",
+  "city": "Barranquilla",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/companies/efinti"
+  ]
+ },
+ {
+  "id": "elenas",
+  "name": "Elenas",
+  "domain": "elenas.co",
+  "about": "Social-selling app letting resellers sell beauty and consumer products to their networks.",
+  "sector": "Retail tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://elenas.co"
+  ]
+ },
+ {
+  "id": "epayco",
+  "name": "ePayco",
+  "domain": "epayco.com",
+  "about": "Online payment gateway for e-commerce merchants.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/davipay/jobs",
+  "ats": {
+   "provider": "manatal",
+   "slug": "epayco"
+  },
+  "sources": [
+   "https://epayco.com",
+   "https://www.careers-page.com/epayco"
+  ]
+ },
+ {
+  "id": "erco-energia",
+  "name": "Erco Energía",
+  "domain": "erco.energy",
+  "about": "Develops and finances distributed solar systems for businesses.",
+  "sector": "Climate",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "Series C",
+  "raised": "US$129M Series C (2026)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.startupjournal.io/article/mayores-rondas-startups-colombianas-2026-erco-energia-addi",
+   "https://www.elcolombiano.com/negocios/erco-energia-inversion-129-millones-dolares-energia-solar-colombia-CA39932707"
+  ]
+ },
+ {
+  "id": "ergenia",
+  "name": "Ergenia",
+  "domain": "unknown",
+  "about": "Installs and operates AI-managed EV fast-charging stations in parking lots and malls.",
+  "sector": "Climate",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/emprendimiento/ergenia-la-startup-colombiana-que-usa-ia-para-impulsar-la-movilidad-electrica-633500"
+  ]
+ },
+ {
+  "id": "factored",
+  "name": "Factored",
+  "domain": "factored.ai",
+  "about": "Provides vetted AI, ML and data engineers from Latin America to US companies.",
+  "sector": "AI & Data",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://job-boards.greenhouse.io/factored",
+  "ats": {
+   "provider": "greenhouse",
+   "slug": "factored"
+  },
+  "sources": [
+   "https://boards-api.greenhouse.io/v1/boards/factored/jobs"
+  ]
+ },
+ {
+  "id": "farmalisto",
+  "name": "Farmalisto",
+  "domain": "farmalisto.com.co",
+  "about": "Online pharmacy with home delivery.",
+  "sector": "Retail tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://farmalisto.com.co",
+   "https://farmalisto.com.co/"
+  ]
+ },
+ {
+  "id": "figuro",
+  "name": "Figuro",
+  "domain": "unknown",
+  "about": "Software tools for insurance brokers in Latin America.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "finkargo",
+  "name": "Finkargo",
+  "domain": "finkargo.com",
+  "about": "Import and trade financing plus logistics-linked working capital for SMBs.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "US$95M (reported total incl. Series A extension; likely includes debt)",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/finkargo/jobs",
+  "ats": null,
+  "sources": [
+   "https://seedtable.com/best-fintech-startups-in-bogota"
+  ]
+ },
+ {
+  "id": "finmaq",
+  "name": "FinMaq",
+  "domain": "unknown",
+  "about": "Point-of-sale financing for SMB machinery and equipment purchases.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "US$6.5M Series A",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/emprendimiento/finmaq-fintech-de-credito-para-maquinaria-atrae-us-6-5-millones-505270",
+   "https://www.latamrepublic.com/colombian-fintech-finmaq-raises-us-6-5-million-series-a-to-expand-equipment-financing/"
+  ]
+ },
+ {
+  "id": "finsocial",
+  "name": "Finsocial",
+  "domain": "finsocial.co",
+  "about": "Payroll and education-linked consumer lending.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/finsocial/jobs",
+  "ats": null,
+  "sources": [
+   "https://finsocial.co"
+  ]
+ },
+ {
+  "id": "fithub",
+  "name": "FitHub",
+  "domain": "unknown",
+  "about": "Online one-stop shop for healthy food and wellness products.",
+  "sector": "Retail tech",
+  "city": "Barranquilla",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown (YC W21)",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.ycombinator.com/companies/fithub",
+   "https://www.roundfunded.com/en/yc-startups/country/colombia"
+  ]
+ },
+ {
+  "id": "fluid-attacks",
+  "name": "Fluid Attacks",
+  "domain": "fluidattacks.com",
+  "about": "Continuous application security testing combining automated scanning and human pentesting.",
+  "sector": "B2B SaaS",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://fluidattacks.com/careers/",
+  "ats": null,
+  "sources": [
+   "https://fluidattacks.com/careers/"
+  ]
+ },
+ {
+  "id": "fluvip",
+  "name": "Fluvip",
+  "domain": "fluvip.com",
+  "about": "Influencer marketing platform that connects brands with creators.",
+  "sector": "Media",
+  "city": "unknown",
+  "founded": "2013",
+  "stage": "Series A",
+  "raised": "US$4.5M Series A (2018); ~US$7M+ total (estimate)",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://latamlist.com/2018/08/25/colombian-marketing-startup-fluvip-receives-us4-5m-series-a-investment/",
+   "https://newmarketpitch.com/blogs/news/influencer-marketing-platform-top-startups-fundraising"
+  ]
+ },
+ {
+  "id": "foodology",
+  "name": "Foodology",
+  "domain": "foodology.com.co",
+  "about": "Cloud-kitchen operator running a portfolio of delivery-only restaurant brands.",
+  "sector": "Foodtech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series B+",
+  "raised": "~US$86.5M–97.2M (incl. debt)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://techcrunch.com/2021/10/22/a16z-base-partners-cook-up-15m-in-funding-for-colombia-cloud-kitchen-concept-foodology/",
+   "https://latamlist.com/colombian-startup-foodology-raises-a-17m-round/",
+   "https://pitchbook.com/profiles/company/453438-46"
+  ]
+ },
+ {
+  "id": "formuapp",
+  "name": "FormuApp",
+  "domain": "unknown",
+  "about": "Legal tech listed by Tracxn",
+  "sector": "Legal tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://tracxn.com/d/explore/legal-tech-startups-in-colombia/__YZTEUMbxhA6FfOA-MUfp9BTrXVbtiCUwH0pRftqJpOQ/companies"
+  ]
+ },
+ {
+  "id": "frubana",
+  "name": "Frubana",
+  "domain": "frubana.com",
+  "about": "B2B marketplace supplying fresh produce and groceries to restaurants and small shops.",
+  "sector": "Foodtech",
+  "city": "Bogotá",
+  "founded": "2018 (some sources say 2019)",
+  "stage": "Series C",
+  "raised": "~US$271M",
+  "status": "shut down",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.elcolombiano.com/negocios/historia-detras-cierre-frubana-y-merqueo-colombia-america-latina-LP29733329",
+   "https://www.terra.com.co/nacionales/2025/8/15/adios-frubana-la-startup-colombiana-confirmo-su-cierre-definitivo-26394.html",
+   "https://ecosistemastartup.com/frubana-us271m-lecciones-para-tu-startup-agtech/"
+  ]
+ },
+ {
+  "id": "gatekeeperx",
+  "name": "GatekeeperX",
+  "domain": "unknown",
+  "about": "Fraud detection that reduces losses while increasing transaction approvals.",
+  "sector": "AI & Data",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "undisclosed seed (May 2026)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://fundediq.co/funded-startups-colombia/"
+  ]
+ },
+ {
+  "id": "gesta",
+  "name": "Gesta",
+  "domain": "unknown",
+  "about": "Startup focused on managing remote teams",
+  "sector": "HR tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://pulsocapital.com/hacia-donde-va-la-innovacion-en-colombia-estas-12-startups-tienen-la-respuesta/"
+  ]
+ },
+ {
+  "id": "glim",
+  "name": "Glim",
+  "domain": "glim.global",
+  "about": "Employee compensation and financial-wellness platform with tax-efficient pay and wallets",
+  "sector": "HR tech",
+  "city": "unknown",
+  "founded": "2022",
+  "stage": "pre-seed",
+  "raised": "USD 3.47M",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://reports.cuanticovp.com/colombias-top-startups-to-watch-for-2026-according-to-cuantico-vp/"
+  ]
+ },
+ {
+  "id": "glya",
+  "name": "Glya",
+  "domain": "glya.co",
+  "about": "Remote chronic-disease monitoring via connected devices and a WhatsApp AI assistant",
+  "sector": "Healthtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "pre-seed",
+  "raised": "EUR 25K grant (Bayer Foundation, 2026)",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.contxto.com/en/healthtech/three-colombian-healthtech-founders-arent-waiting-for-the-countrys-struggling-insurers-to-pay/"
+  ]
+ },
+ {
+  "id": "gopass",
+  "name": "Gopass",
+  "domain": "gopass.com.co",
+  "about": "Mobility payments app for tolls, parking and fuel.",
+  "sector": "Mobility",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.gopass.com.co"
+  ]
+ },
+ {
+  "id": "guama",
+  "name": "Guama",
+  "domain": "unknown",
+  "about": "Seed-stage fintech that joined Colombia Fintech in 2025.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "US$1.5M",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://reports.cuanticovp.com/colombias-top-startups-to-watch-for-2026-according-to-cuantico-vp/"
+  ]
+ },
+ {
+  "id": "habi",
+  "name": "Habi",
+  "domain": "habi.co",
+  "about": "Buys, sells and finances homes in Colombia using pricing data and instant offers.",
+  "sector": "Proptech",
+  "city": "Bogotá",
+  "founded": "2019",
+  "stage": "Series C",
+  "raised": "US$312M+ equity (US$12.5M A, US$100M, US$200M C)",
+  "status": "operating",
+  "careersUrl": "https://habicareers.tuhabi.mx/inicio",
+  "ats": null,
+  "sources": [
+   "https://www.bloomberglinea.com/2022/05/11/colombian-proptech-habi-becomes-countrys-second-unicorn-and-latams-43rd/",
+   "https://restofworld.org/2022/colombia-real-estate-startups-proptech/"
+  ]
+ },
+ {
+  "id": "hippobuild",
+  "name": "HippoBuild",
+  "domain": "hippo.build",
+  "about": "Procurement platform and operating system for construction companies buying materials wholesale.",
+  "sector": "B2B SaaS",
+  "city": "Bogotá",
+  "founded": 2021,
+  "stage": "Seed (YC W22)",
+  "raised": "USD 500K from YC (reported)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.ycombinator.com/companies/hippobuild",
+   "https://larepublica.co/empresas/la-empresa-de-tecnologia-para-la-construccion-hippo-build-se-unio-a-y-combinator-3294299"
+  ]
+ },
+ {
+  "id": "hunty",
+  "name": "Hunty",
+  "domain": "hunty.com",
+  "about": "Generative-AI recruiting automation for high-volume hiring",
+  "sector": "HR tech",
+  "city": "unknown",
+  "founded": "2020",
+  "stage": "Seed",
+  "raised": "unknown (latest USD 1M, Aug 2025)",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://reports.cuanticovp.com/colombias-top-startups-to-watch-for-2026-according-to-cuantico-vp/"
+  ]
+ },
+ {
+  "id": "ikono",
+  "name": "Íkono",
+  "domain": "unknown",
+  "about": "Telecommunications software for corporate clients and call centers, incubated at ParqueSoft Pereira (low-confidence, older coverage).",
+  "sector": "B2B SaaS",
+  "city": "Pereira",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.dicyt.com/noticias/jovenes-emprendedores-de-pereira-desarrollan-un-nuevo-software-para-las-telecomunicaciones-de-las-empresas"
+  ]
+ },
+ {
+  "id": "instaleap",
+  "name": "Instaleap",
+  "domain": "instaleap.io",
+  "about": "SaaS for grocery and retail e-commerce operations, picking and last-mile delivery.",
+  "sector": "Retail tech",
+  "city": "Bogotá",
+  "founded": 2019,
+  "stage": "Series A",
+  "raised": "US$5M Series A (total unknown)",
+  "status": "acquired",
+  "careersUrl": "https://instaleap.na.teamtailor.com/",
+  "ats": {
+   "provider": "teamtailor",
+   "slug": "instaleap"
+  },
+  "sources": [
+   "https://www.bloomberglinea.com/2023/04/14/rondas-de-la-semana-instaleap-y-speedio-captan-inversiones-en-etapas-tempranas/",
+   "https://startupslatam.com/instaleap-recauda-us-5-millones-en-serie-a-para-optimizar-su-saas-y-continuar-su-expansion/",
+   "https://instaleap.na.teamtailor.com/jobs",
+   "https://investors.instacart.com/news-releases/news-release-details/instacart-acquires-instaleap-accelerate-global-expansion-its",
+   "https://techcrunch.com/2026/04/14/instacart-acquires-instaleap-to-expand-its-enterprise-platform-internationally/",
+   "https://app.dealroom.co/companies/instaleap",
+   "https://instaleap.io/careers"
+  ]
+ },
+ {
+  "id": "integra-web-ingenieria",
+  "name": "Integra Web Ingeniería",
+  "domain": "unknown",
+  "about": "Healthtech software developer listed in Bucaramanga's StartupBlink ranking (low-confidence entry).",
+  "sector": "Healthtech",
+  "city": "Bucaramanga",
+  "founded": "2016",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://lanotaeconomica.com.co/movidas-empresarial/healthtech-santandereana-es-reconocida-por-el-ranking-internacional-startupblink/"
+  ]
+ },
+ {
+  "id": "iris",
+  "name": "Iris",
+  "domain": "iris.com.co",
+  "about": "Digital banking accounts and cards (Iris Financiera), allied with Bold.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/irisfinanciera/jobs",
+  "ats": null,
+  "sources": [
+   "https://www.pulzo.com/economia/bold-tiene-importante-inyeccion-capital-alianza-iris-PP4881477"
+  ]
+ },
+ {
+  "id": "juancho-te-presta",
+  "name": "Juancho Te Presta",
+  "domain": "juanchotepresta.com",
+  "about": "Online small personal loans.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://juanchotepresta.com"
+  ]
+ },
+ {
+  "id": "juzto",
+  "name": "Juzto",
+  "domain": "juzto.co",
+  "about": "Online legal services for individuals and SMEs (fines, documents, low-complexity cases)",
+  "sector": "Legal tech",
+  "city": "Bogotá",
+  "founded": "2020",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "shut down",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.ie.edu/law-school/news-events/news/juzto-co-winning-startup-fourth-edition-global-legaltech-venture-days-ie-university-law-school/",
+   "https://www.descubre.vc/juzto"
+  ]
+ },
+ {
+  "id": "kala",
+  "name": "Kala",
+  "domain": "unknown",
+  "about": "Lending-as-a-service SaaS infrastructure for credit originators.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Debt + early equity",
+  "raised": "USD 55M debt (Dec 2025) + ~USD 6M equity",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/economia/finanzas/kala-recauda-us-55-millones-en-un-nuevo-financiamiento-para-impulsar-la-inclusion-financiera-484669",
+   "https://latamlist.com/kala-raises-55m-to-expand-financial-inclusion-in-colombia/"
+  ]
+ },
+ {
+  "id": "keybe",
+  "name": "Keybe",
+  "domain": "unknown",
+  "about": "AI-driven sales and customer-conversation software used by automotive and retail sellers.",
+  "sector": "AI & Data",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.elcolombiano.com/negocios/keybe-byd-inteligencia-artificial-vender-carros-NE37112582"
+  ]
+ },
+ {
+  "id": "kiggu",
+  "name": "Kiggu",
+  "domain": "kiggu.io",
+  "about": "Cybersecurity platform and services (pentesting, audits, red teaming) aimed at making security accessible.",
+  "sector": "B2B SaaS",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://kiggu.io",
+   "https://ecosistemastartup.com/?p=118367"
+  ]
+ },
+ {
+  "id": "kiki-latam",
+  "name": "Kiki Latam",
+  "domain": "kikilatam.com",
+  "about": "Tech-driven e-commerce fulfillment, warehousing and last-mile delivery that uses partner logistics infrastructure.",
+  "sector": "Logistics",
+  "city": "Cartagena",
+  "founded": "2021",
+  "stage": "unknown",
+  "raised": "unknown (no institutional investors as of 2023)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.eltiempo.com/colombia/otras-ciudades/kiki-latam-la-startup-cartagenera-de-logistica-en-las-30-promesas-de-forbes-3343365",
+   "https://forbes.co/2024/03/08/emprendedores/kiki-latam-el-proyecto-cartagenero-que-transforma-la-logistica-de-ultima-milla",
+   "https://www.valoraanalitik.com/?p=393592"
+  ]
+ },
+ {
+  "id": "kiwibot",
+  "name": "Kiwibot",
+  "domain": "kiwibot.com",
+  "about": "Sidewalk delivery robots, founded by Colombian founders; domain now redirects to robot.com.",
+  "sector": "Logistics",
+  "city": "unknown (Colombian origin; HQ believed US, unverified)",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "https://www.robot.com/careers",
+  "ats": null,
+  "sources": [
+   "https://www.robot.com"
+  ]
+ },
+ {
+  "id": "klym",
+  "name": "Klym",
+  "domain": "klym.com",
+  "about": "Working-capital and B2B payment-term financing for businesses.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/somosklym/jobs",
+  "ats": null,
+  "sources": [
+   "https://klym.com"
+  ]
+ },
+ {
+  "id": "koa",
+  "name": "Koa",
+  "domain": "unknown",
+  "about": "Lending fintech that raised debt via securitization on the Bogotá stock exchange.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "US$25.6M debt",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://dealroom.co/news/158444-colombian-fintech-koa-raises-25-6m-in-debt-via-bogot-stock-exchange-secu/"
+  ]
+ },
+ {
+  "id": "komet-sales",
+  "name": "Komet Sales",
+  "domain": "kometsales.com",
+  "about": "Web-based procurement, sales and logistics platform for the floral industry.",
+  "sector": "B2B SaaS",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.kometsales.com"
+  ]
+ },
+ {
+  "id": "kredicity",
+  "name": "Kredicity",
+  "domain": "kredicity.com",
+  "about": "Online marketplace for comparing and applying for credit options.",
+  "sector": "Fintech",
+  "city": "Manizales",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://manizalesmas.com.co/casos-de-exito-empresarial/"
+  ]
+ },
+ {
+  "id": "kredit",
+  "name": "Kredit (Kredit Plus)",
+  "domain": "unknown",
+  "about": "Tech-enabled payroll-deduction lending and loan-portfolio purchasing.",
+  "sector": "Fintech",
+  "city": "Barranquilla",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.valoraanalitik.com/kredit-apuesta-a-la-tecnologia-como-recurso-eficiente-para-otorgar-creditos-en-colombia/",
+   "https://www.latamfintech.co/companies/kredit-plus"
+  ]
+ },
+ {
+  "id": "kuepa",
+  "name": "Kuepa",
+  "domain": "kuepa.com",
+  "about": "Online secondary-school completion and vocational training for low-income adults",
+  "sector": "Edtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Series B",
+  "raised": "USD 6.5M-6.97M (sources differ)",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://tracxn.com/d/companies/kuepa/__4a6An_VIM32t_4o7Vrwkcq_IsL24ualUcTU20zLMlzA/funding-and-investors",
+   "https://www.cbinsights.com/company/kuepa/financials"
+  ]
+ },
+ {
+  "id": "la-haus",
+  "name": "La Haus",
+  "domain": "lahaus.com",
+  "about": "Digital real-estate marketplace for buying new-build homes.",
+  "sector": "Proptech",
+  "city": "Medellín",
+  "founded": "2017",
+  "stage": "Series C",
+  "raised": "US$158M+",
+  "status": "operating",
+  "careersUrl": "https://apply.workable.com/lahaus/",
+  "ats": {
+   "provider": "workable",
+   "slug": "lahaus"
+  },
+  "sources": [
+   "https://apply.workable.com/api/v1/widget/accounts/lahaus",
+   "https://apply.workable.com/lahaus/llms.txt",
+   "https://sceniuslatam.substack.com/p/colombias-proptech-takeover",
+   "https://www.bloomberglinea.com/2022/07/27/la-haus-deja-en-segundo-plano-el-crecimiento-y-priorizara-lograr-rentabilidad/"
+  ]
+ },
+ {
+  "id": "laika",
+  "name": "Laika",
+  "domain": "laika.com.co",
+  "about": "Online pet-supplies store and membership with fast delivery.",
+  "sector": "Retail tech",
+  "city": "Bogotá (unverified)",
+  "founded": "unknown",
+  "stage": "Series B",
+  "raised": "~US$65M (US$5M + US$12M + US$48M)",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.larepublica.co/empresas/emprendimiento-laika-levanto-us-48-millones-en-una-ronda-de-inversion-de-serie-b-3285037",
+   "https://contxto.com/es/noticias/laika-inversion/"
+  ]
+ },
+ {
+  "id": "leal",
+  "name": "Leal",
+  "domain": "leal.co",
+  "about": "Loyalty and rewards platform for retailers and restaurants.",
+  "sector": "Retail tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.leal.co",
+   "https://techcrunch.com/?p=2658216"
+  ]
+ },
+ {
+  "id": "lean-tech",
+  "name": "Lean Tech",
+  "domain": "lean-tech.io",
+  "about": "Nearshore software engineering teams for US clients, hiring mainly in Medellín.",
+  "sector": "Other",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://jobs.jobvite.com/leantechio/jobs",
+  "ats": {
+   "provider": "jobvite",
+   "slug": "leantechio"
+  },
+  "sources": [
+   "https://jobs.jobvite.com/leantechio/jobs"
+  ]
+ },
+ {
+  "id": "licify",
+  "name": "Licify",
+  "domain": "licify.com",
+  "about": "Cloud procurement and bidding software for the construction industry.",
+  "sector": "B2B SaaS",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "USD 3.4M seed (Jul 2023)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://fundediq.co/funded-startups-colombia/"
+  ]
+ },
+ {
+  "id": "liftit",
+  "name": "Liftit",
+  "domain": "liftit.co",
+  "about": "Tech-enabled urban freight and last-mile trucking marketplace for shippers.",
+  "sector": "Logistics",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "acquired (Brazil ops by Carryt)",
+  "raised": "~US$58.5M (PitchBook); another source says ~US$38-39M",
+  "status": "acquired",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/emprendedores/carryt-compra-liftit-en-brasil-por-us800-000",
+   "https://pitchbook.com/profiles/company/223480-18"
+  ]
+ },
+ {
+  "id": "lineru",
+  "name": "Lineru",
+  "domain": "lineru.com",
+  "about": "Online instant personal loans.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://lineru.com"
+  ]
+ },
+ {
+  "id": "litigiovirtual",
+  "name": "Litigiovirtual",
+  "domain": "unknown",
+  "about": "Legal tech listed by Tracxn (litigation services)",
+  "sector": "Legal tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://tracxn.com/d/explore/legal-tech-startups-in-colombia/__YZTEUMbxhA6FfOA-MUfp9BTrXVbtiCUwH0pRftqJpOQ/companies"
+  ]
+ },
+ {
+  "id": "littio",
+  "name": "Littio",
+  "domain": "littio.co",
+  "about": "Dollar-denominated stablecoin savings account and card for Latin Americans.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "unknown (sources conflict: US$3.7M vs US$500K)",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/littio-co/jobs",
+  "ats": null,
+  "sources": [
+   "https://seedtable.com/companies/littio/funding-rounds/seed-2022-03",
+   "https://tracxn.com/d/companies/littio/__XI20PwaLggWIu6suxaJNOIuHb0Zk_O86MACwZ5R6R9k"
+  ]
+ },
+ {
+  "id": "livehappy",
+  "name": "LiveHappy",
+  "domain": "unknown",
+  "about": "App for finding nature reserves and buying entry tickets.",
+  "sector": "Travel",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/emprendimiento/de-armar-parche-en-los-cerros-orientales-de-bogota-a-crear-una-startup-de-ecoturismo-503975"
+  ]
+ },
+ {
+  "id": "loggro",
+  "name": "Loggro",
+  "domain": "loggro.com",
+  "about": "Cloud POS/ERP software for restaurants and small businesses.",
+  "sector": "Foodtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://loggro.com/empleo/",
+  "ats": null,
+  "sources": [
+   "https://loggro.com"
+  ]
+ },
+ {
+  "id": "lokl",
+  "name": "LOKL",
+  "domain": "lokl.life",
+  "about": "Collaborative/fractional investment platform for real estate projects such as coliving.",
+  "sector": "Proptech",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "COP 2,000M+ (project crowdfunding)",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/lokllife/jobs/",
+  "ats": null,
+  "sources": [
+   "https://sceniuslatam.substack.com/p/colombias-proptech-takeover",
+   "https://www.lokl.life/"
+  ]
+ },
+ {
+  "id": "lulo-bank",
+  "name": "Lulo Bank",
+  "domain": "lulobank.com",
+  "about": "Fully digital licensed bank offering accounts, credit and in-app insurance.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "2019 or 2020 (sources differ)",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.cbinsights.com/company/lulo-bank",
+   "https://www.larepublica.co/finanzas/con-autorizacion-de-la-superfinanciera-a-lulo-bank-inicio-la-era-de-los-neobancos-3194924"
+  ]
+ },
+ {
+  "id": "lumni",
+  "name": "Lumni",
+  "domain": "lumni.net",
+  "about": "Income-share agreements that finance students' higher education",
+  "sector": "Edtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.lumni.net/"
+  ]
+ },
+ {
+  "id": "lupa-recruiter",
+  "name": "Lupa Recruiter",
+  "domain": "unknown",
+  "about": "Tech-talent recruiting connecting LatAm developers with foreign employers",
+  "sector": "HR tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "pre-seed",
+  "raised": "USD 1M",
+  "status": "unknown",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://acis.org.co/portal/content/lupa-recruiter-la-startup-colombo-americana-que-ofrece-un-salario-m%C3%ADnimo-4-veces-superior"
+  ]
+ },
+ {
+  "id": "magneto-global",
+  "name": "Magneto Global (Magneto365)",
+  "domain": "magneto365.com",
+  "about": "AI-powered real-time headhunting and job platform",
+  "sector": "HR tech",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "USD 7M",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://tekiosmag.com/2024/05/16/la-hr-tech-magneto-global-consigue-7-millones-de-dolares-en-ronda-semilla/",
+   "https://magneto365.com"
+  ]
+ },
+ {
+  "id": "make-it-real",
+  "name": "Make it Real",
+  "domain": "makeitreal.camp",
+  "about": "Coding bootcamp training software developers",
+  "sector": "Edtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": null,
+  "ats": null,
+  "sources": []
+ },
+ {
+  "id": "manta-seguros",
+  "name": "Manta Seguros",
+  "domain": "unknown",
+  "about": "Self-described first neo-insurer in Colombia.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "maternar",
+  "name": "Maternar",
+  "domain": "maternar.co",
+  "about": "Digital health services focused on maternal and prenatal care.",
+  "sector": "Healthtech",
+  "city": "Bucaramanga",
+  "founded": "2018",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://lanotaeconomica.com.co/movidas-empresarial/healthtech-santandereana-es-reconocida-por-el-ranking-internacional-startupblink/"
+  ]
+ },
+ {
+  "id": "meddipay",
+  "name": "Meddipay",
+  "domain": "meddipay.com",
+  "about": "Financing for medical and wellness treatments at the point of care.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://meddipay.com"
+  ]
+ },
+ {
+  "id": "melonn",
+  "name": "Melonn",
+  "domain": "melonn.com",
+  "about": "E-commerce fulfillment and same-day delivery for online merchants.",
+  "sector": "Logistics",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "~US$24M",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.larepublica.co/empresas/melonn-levanto-us-20-millones-en-ronda-de-inversion-serie-a-de-qed-investors-3296162"
+  ]
+ },
+ {
+  "id": "mensajeros-urbanos",
+  "name": "Mensajeros Urbanos",
+  "domain": "mensajerosurbanos.com",
+  "about": "On-demand courier and last-mile delivery platform for businesses.",
+  "sector": "Logistics",
+  "city": "Bogotá (unverified)",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://mensajerosurbanos.com/trabaja-con-nosotros/",
+  "ats": null,
+  "sources": [
+   "https://www.descubre.vc/noticia/principales-startups-de-log-stica-en-colombia-en-2025-2025-01-13",
+   "https://mensajerosurbanos.com"
+  ]
+ },
+ {
+  "id": "menupp",
+  "name": "Menüpp",
+  "domain": "unknown",
+  "about": "Digital menu and mobile ordering tools for restaurants and food businesses.",
+  "sector": "Foodtech",
+  "city": "Cali",
+  "founded": "2020",
+  "stage": "unknown",
+  "raised": "unknown (bootstrapped; opened a US$400K first round)",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/emprendedores/fuga-de-talento-capital-de-riesgo-y-creerse-el-cuento-los-desafios-de-los-emprendedores-calenos",
+   "https://www.elpais.com.co/cali/cali-es-la-tercera-ciudad-en-el-ranking-de-startups-empresas-de-nueva-creacion-en-colombia-0157.html"
+  ]
+ },
+ {
+  "id": "merqueo",
+  "name": "Merqueo",
+  "domain": "merqueo.com",
+  "about": "Online supermarket with its own dark stores and delivery fleet.",
+  "sector": "Retail tech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "shut down",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://ecosistemastartup.com/merqueo-cierra-operaciones-en-colombia-lecciones-para-startups-latinoamericanas/"
+  ]
+ },
+ {
+  "id": "mesfix",
+  "name": "Mesfix",
+  "domain": "mesfix.com",
+  "about": "Invoice factoring marketplace connecting SMB invoices with investors.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/mesfixsas/jobs",
+  "ats": null,
+  "sources": [
+   "https://mesfix.com"
+  ]
+ },
+ {
+  "id": "mi-aguila",
+  "name": "Mi Águila",
+  "domain": "miaguila.com",
+  "about": "Corporate and private ground-transport booking platform.",
+  "sector": "Mobility",
+  "city": "Bogotá (unverified)",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://miaguila.com"
+  ]
+ },
+ {
+  "id": "minka",
+  "name": "Minka",
+  "domain": "minka.io",
+  "about": "Ledger and real-time payments infrastructure for banks and national payment networks.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "US$24M (2022 round)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://techcrunch.com/2022/04/27/bogota-based-minka-lands-24m-from-tiger-kaszek-to-build-an-open-infrastructure-for-money"
+  ]
+ },
+ {
+  "id": "mipaquete",
+  "name": "Mipaquete",
+  "domain": "mipaquete.com",
+  "about": "Shipping aggregator that compares and books parcel carriers for SMEs.",
+  "sector": "Logistics",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.mipaquete.com/trabaja-con-nosotros",
+  "ats": null,
+  "sources": [
+   "https://www.mipaquete.com"
+  ]
+ },
+ {
+  "id": "monet",
+  "name": "Monet",
+  "domain": "monet.com.co",
+  "about": "Digital small-ticket credit app positioned as an alternative to informal 'gota a gota' lending.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "US$24M Series A (equity + debt, Dec 2025)",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/monet-app-col/jobs",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/2025/12/18/emprendedores/esta-fintech-colombiana-que-combate-el-gota-a-gota-levanto-us24-millones/",
+   "https://www.valoraanalitik.com/?p=541716"
+  ]
+ },
+ {
+  "id": "mono",
+  "name": "Mono",
+  "domain": "mono.la",
+  "about": "API-first banking and payments platform for businesses, including Bre-B instant payments.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown (US$1.5M early VC disclosed)",
+  "status": "operating",
+  "careersUrl": "https://mono.breezy.hr",
+  "ats": {
+   "provider": "breezy",
+   "slug": "mono"
+  },
+  "sources": [
+   "https://forbes.co/2025/05/20/emprendedores/mono-cambia-de-ceo-juan-camilo-poveda-salomon-zarruk/",
+   "https://www.larepublica.co/finanzas/mono-se-alio-con-bancoomeva-para-llevar-bre-b-a-las-empresas-de-logistica-y-retail-4405636",
+   "https://www.latamfintech.co/articles/neobanco-colombiano-mono-ha-recaudado-us-1-5-m-de-capital-de-riesgo-para-desarrollar-su-producto-e-iniciar-operaciones",
+   "https://www.roundfunded.com/en/yc-startups/country/colombia",
+   "https://mono.breezy.hr"
+  ]
+ },
+ {
+  "id": "monokera",
+  "name": "Monokera",
+  "domain": "monokera.com",
+  "about": "Platform letting companies in any industry embed and sell digital insurance.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "monolegal",
+  "name": "Monolegal",
+  "domain": "monolegal.co",
+  "about": "Automated monitoring of judicial proceedings across Colombian courts",
+  "sector": "Legal tech",
+  "city": "Tunja",
+  "founded": "2013",
+  "stage": "unknown",
+  "raised": "unknown (listed unfunded)",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.legaltechnologyhub.com/vendors/monolegal/",
+   "https://monolegal.co/"
+  ]
+ },
+ {
+  "id": "morado",
+  "name": "Morado",
+  "domain": "morado.co",
+  "about": "B2B marketplace and working-capital credit for beauty salons and beauty professionals.",
+  "sector": "Retail tech",
+  "city": "Barranquilla",
+  "founded": "2022",
+  "stage": "Seed",
+  "raised": "US$5M-5.5M",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.elheraldo.co/economia/2022/04/20/startup-barranquillera-morado-levanta-usd-5-millones-en-ronda-de-inversiones/",
+   "https://techcrunch.com/?p=2302919",
+   "https://www.descubre.vc/noticia/morado-impulsa-financiamiento-para-micronegocios-de-belleza-2025-12-12"
+  ]
+ },
+ {
+  "id": "movet",
+  "name": "Movet",
+  "domain": "movet.co",
+  "about": "Network of veterinary clinics with standardized, tech-enabled medical protocols",
+  "sector": "Healthtech",
+  "city": "Bogotá",
+  "founded": "2021",
+  "stage": "Series A",
+  "raised": "~USD 12M",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://reports.cuanticovp.com/colombias-top-startups-to-watch-for-2026-according-to-cuantico-vp/"
+  ]
+ },
+ {
+  "id": "movii",
+  "name": "MOVii",
+  "domain": "movii.com.co",
+  "about": "Licensed e-money (SEDPE) wallet and debit card for everyday payments.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "2018",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/movii/jobs",
+  "ats": null,
+  "sources": [
+   "https://www.larepublica.co/finanzas/esto-ofrecen-las-nuevas-billeteras-digitales-que-estan-llegando-al-sector-colombiano-4173966"
+  ]
+ },
+ {
+  "id": "muni",
+  "name": "Muni",
+  "domain": "unknown",
+  "about": "Social-commerce grocery network where community leaders sold via WhatsApp catalogs.",
+  "sector": "Retail tech",
+  "city": "Bogotá",
+  "founded": 2020,
+  "stage": "Series A",
+  "raised": "~US$20M",
+  "status": "shut down",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/2022/11/24/emprendedores/se-apaga-muni-una-startup-colombiana-que-le-apostaba-al-supermercado-comunitario/",
+   "https://startupi.com.br/muni-encerra-atividades/"
+  ]
+ },
+ {
+  "id": "muta",
+  "name": "Muta",
+  "domain": "mutaworld.com",
+  "about": "Collects and recycles used cooking oil and other waste, with traceability and route-management software.",
+  "sector": "Climate",
+  "city": "Barranquilla",
+  "founded": "2014",
+  "stage": "Seed",
+  "raised": "US$2M (incl. US$400K CFC debt)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/emprendedores/muta-recaudo-us2-millones-y-se-prepara-para-expandirse-a-mexico",
+   "https://techla.pro/2024/01/22/la-startup-colombiana-muta-cierra-una-ronda-semilla-de-us-2-millones-y-proyecta-su-llegada-a-mexico/",
+   "https://common-fund.org/cfc-invests-used-cooking-oil-recycler-boost-circular-economy-colombia"
+  ]
+ },
+ {
+  "id": "muy",
+  "name": "Muy",
+  "domain": "unknown",
+  "about": "Tech-enabled quick-service restaurant chain (unverified).",
+  "sector": "Foodtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": []
+ },
+ {
+  "id": "oasis-group",
+  "name": "Oasis Group",
+  "domain": "unknown",
+  "about": "Operates a free EV charging network in Medellín and Bogotá.",
+  "sector": "Climate",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.elcolombiano.com/medellin/empresa-paisa-recupera-baterias-electricas-de-vehiculos-CG32432462"
+  ]
+ },
+ {
+  "id": "olimpia",
+  "name": "OlimpIA",
+  "domain": "olimpiait.com",
+  "about": "Digital identity verification and anti-fraud (biometrics, liveness, OCR) for banks and fintechs.",
+  "sector": "B2B SaaS",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://olimpiait.com/identidad-digital-e-inteligencia-artificial-y-aliadas-del-sector-financiero-fintech/",
+   "https://www.semana.com/emprendimiento/articulo/emprendimientos-colombianos-que-combaten-el-fraude/274118/"
+  ]
+ },
+ {
+  "id": "ontop",
+  "name": "Ontop",
+  "domain": "getontop.com",
+  "about": "Global payroll, payments and contractor management for remote LatAm teams",
+  "sector": "HR tech",
+  "city": "Bogotá (founded); HQ Miami",
+  "founded": "2020",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.getontop.com/careers",
+  "ats": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ontop"
+  ]
+ },
+ {
+  "id": "palomma",
+  "name": "Palomma",
+  "domain": "palomma.com",
+  "about": "Rent collection and payment infrastructure for landlords and property managers.",
+  "sector": "Proptech",
+  "city": "Medellín",
+  "founded": 2023,
+  "stage": "Series A",
+  "raised": "US$14M (US$4M pre-A + US$10M A)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.startupjournal.io/article/mayores-rondas-startups-colombianas-2026-erco-energia-addi",
+   "https://www.ycombinator.com/companies/palomma",
+   "https://fundediq.co/funded-startups-colombia/"
+  ]
+ },
+ {
+  "id": "payana",
+  "name": "Payana",
+  "domain": "payana.la",
+  "about": "Accounts-payable and supplier payment tool for SMBs in Colombia and Mexico.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "unknown (CB Insights lists ~US$140K)",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/payana-latinoamerica/jobs",
+  "ats": null,
+  "sources": [
+   "https://www.cbinsights.com/company/payana",
+   "https://impactotic.co/?p=116807"
+  ]
+ },
+ {
+  "id": "payvalida",
+  "name": "PayValida",
+  "domain": "payvalida.com",
+  "about": "Cash and alternative payment collection network for online merchants.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://payvalida.com"
+  ]
+ },
+ {
+  "id": "phidias",
+  "name": "Phidias",
+  "domain": "phidias.com",
+  "about": "School management and family-communication platform",
+  "sector": "Edtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://phidias.com/"
+  ]
+ },
+ {
+  "id": "picap",
+  "name": "Picap",
+  "domain": "picap.app",
+  "about": "Motorbike ride-hailing and delivery app.",
+  "sector": "Mobility",
+  "city": "Bogotá (unverified)",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.descubre.vc/noticia/principales-startups-de-log-stica-en-colombia-en-2025-2025-01-13",
+   "https://picap.app"
+  ]
+ },
+ {
+  "id": "pinbus",
+  "name": "Pinbus",
+  "domain": "pinbus.com",
+  "about": "Online marketplace for intercity bus tickets.",
+  "sector": "Mobility",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://pinbus.com",
+   "https://pinbus.com/"
+  ]
+ },
+ {
+  "id": "pirani",
+  "name": "Pirani",
+  "domain": "piranirisk.com",
+  "about": "Risk, compliance and audit management software for regulated organizations.",
+  "sector": "B2B SaaS",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://platzi.com/blog/pirani/",
+   "https://www.capterra.com/p/196959/Pirani/reviews/",
+   "https://craft.co/pirani"
+  ]
+ },
+ {
+  "id": "placetopay",
+  "name": "PlacetoPay",
+  "domain": "placetopay.com",
+  "about": "Payment gateway and processing for merchants (reportedly acquired by Evertec; unverified).",
+  "sector": "Fintech",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://placetopay.com"
+  ]
+ },
+ {
+  "id": "platzi",
+  "name": "Platzi",
+  "domain": "platzi.com",
+  "about": "Online school for tech, design and business skills for Spanish speakers",
+  "sector": "Edtech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series B",
+  "raised": "USD 60M-78.5M (sources differ)",
+  "status": "operating",
+  "careersUrl": "https://apply.workable.com/platzi/",
+  "ats": {
+   "provider": "workable",
+   "slug": "platzi"
+  },
+  "sources": [
+   "https://tracxn.com/d/companies/platzi/__efHQFgdCtDESjT5pUXWltcBMbSNXaZPbLlk3tVcvQJs/funding-and-investors",
+   "https://profiles.crustdata.com/company/platzi",
+   "https://apply.workable.com/api/v1/widget/accounts/platzi"
+  ]
+ },
+ {
+  "id": "playvox",
+  "name": "Playvox",
+  "domain": "playvox.com",
+  "about": "Workforce engagement, quality assurance and coaching software for customer-service teams.",
+  "sector": "B2B SaaS",
+  "city": "Manizales",
+  "founded": "2012",
+  "stage": "acquired",
+  "raised": "US$32M+ reported (US$7M Five Elms + US$25M in 2021)",
+  "status": "acquired",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.cxtoday.com/workforce-engagement-management/playvox-confirms-nice-takeover-with-a-name-change/",
+   "https://www.lincolninternational.com/?p=133313",
+   "https://tiinside.com.br/en/27/01/2021/playvox-anuncia-aporte-de-us-25-milhoes/",
+   "https://www.elespectador.com/economia/playvox-empresa-que-nacio-en-manizales-busca-talento-tecnico-en-colombia-article-840704/"
+  ]
+ },
+ {
+  "id": "plenti",
+  "name": "Plenti",
+  "domain": "unknown",
+  "about": "Tether-backed fintech from Medellín expanding to Peru and Bolivia.",
+  "sector": "Fintech",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "US$3M seed (Sept 2026)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/tecnologia/plenti-capta-us-3-millones-con-tether-y-acelera-su-expansion-regional-hacia-peru-y-bolivia-503608",
+   "https://www.elcolombiano.com/inicio/plenti-fintech-paisa-ronda-inversion-3-millones-expansion-GB41629861"
+  ]
+ },
+ {
+  "id": "portea",
+  "name": "portea",
+  "domain": "portea.com.co",
+  "about": "Access control, concierge and administration software for residential buildings.",
+  "sector": "Proptech",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portea.com.co/blog/proptech-colombia-2026/"
+  ]
+ },
+ {
+  "id": "primero",
+  "name": "Primero",
+  "domain": "primero.ai",
+  "about": "Deploys production AI on large Latin American enterprises' own data via its Primia intelligence layer.",
+  "sector": "AI & Data",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "USD 12M seed (Kaszek, General Catalyst)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.larepublica.co/finanzas/la-startup-primero-anuncio-una-ronda-de-inversion-semilla-de-us-12-millones-para-uso-de-ia-4471171",
+   "https://www.portafolio.co/amp/emprendimiento/primero-startup-cofundada-por-un-colombiano-levanta-us-12-millones-para-expandirse-en-latinoamerica-501152",
+   "https://primero.ai"
+  ]
+ },
+ {
+  "id": "pulzo",
+  "name": "Pulzo",
+  "domain": "pulzo.com",
+  "about": "Digital-native news outlet with a revenue-sharing network for content creators.",
+  "sector": "Media",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://es.wikipedia.org/wiki/Pulzo_(medio_digital)",
+   "https://www.crunchbase.com/organization/pulzo"
+  ]
+ },
+ {
+  "id": "q10",
+  "name": "Q10",
+  "domain": "q10.com",
+  "about": "Academic and administrative management software for schools and institutes",
+  "sector": "Edtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.q10.com/latam"
+  ]
+ },
+ {
+  "id": "quan",
+  "name": "Quan",
+  "domain": "unknown",
+  "about": "Subscription bundle of everyday insurance, assistance and benefits.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "r5",
+  "name": "R5",
+  "domain": "r5.co",
+  "about": "Vehicle-backed loans and related insurance for underserved drivers.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "2018",
+  "stage": "Series A",
+  "raised": "US$9.2M (CB Insights; incl. US$7M round led by Global Founders Capital)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.accion.org/news/r5-a-colombian-fintech-startup-offering-financial-solutions-around-vehicles-raises-7-million-in-its-latest-financing-round/",
+   "https://www.cbinsights.com/company/grupor5com",
+   "https://www.failory.com/startups/colombia"
+  ]
+ },
+ {
+  "id": "rapicredit",
+  "name": "Rapicredit",
+  "domain": "rapicredit.com",
+  "about": "Online short-term consumer loans.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/rapicredit/jobs",
+  "ats": null,
+  "sources": [
+   "https://rapicredit.com"
+  ]
+ },
+ {
+  "id": "rappi",
+  "name": "Rappi",
+  "domain": "rappi.com",
+  "about": "Super-app for on-demand delivery of food, groceries, pharmacy and cash services across Latin America.",
+  "sector": "Logistics",
+  "city": "Bogotá",
+  "founded": 2015,
+  "stage": "Series G+ (late stage; unverified)",
+  "raised": "unknown total (believed ~US$2.3B+, unverified); US$100M in 2025 per KPMG",
+  "status": "operating",
+  "careersUrl": "https://rappi.wd12.myworkdayjobs.com/es/Rappi_jobs",
+  "ats": {
+   "provider": "workday",
+   "slug": "rappi/Rappi_jobs"
+  },
+  "sources": [
+   "https://www.elcolombiano.com/negocios/startups-colombia-mas-inversiones-2025-kpmg-AK36785423",
+   "https://rappi.wd12.myworkdayjobs.com/es/Rappi_jobs",
+   "https://www.ycombinator.com/companies/rappi"
+  ]
+ },
+ {
+  "id": "retri",
+  "name": "Retri",
+  "domain": "retri.co",
+  "about": "B2B marketplace for renting heavy construction equipment, bundling transport and operators.",
+  "sector": "B2B SaaS",
+  "city": "Barranquilla",
+  "founded": "2020",
+  "stage": "Seed",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.descubre.vc/retri",
+   "https://www.cbinsights.com/company/retri/financials",
+   "https://forbes.co/emprendedores/esta-startup-barranquillera-levanto-us5-millones-para-conquistar-su-expansion-regional"
+  ]
+ },
+ {
+  "id": "ruedata",
+  "name": "Ruedata",
+  "domain": "ruedata.com",
+  "about": "Software that analyzes tire data to cut fleet operating costs.",
+  "sector": "AI & Data",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "undisclosed seed (Mar 2025)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://fundediq.co/funded-startups-colombia/"
+  ]
+ },
+ {
+  "id": "saludtools",
+  "name": "Saludtools",
+  "domain": "saludtools.com",
+  "about": "Cloud practice-management and medical-records software for clinics",
+  "sector": "Healthtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.saludtools.com/"
+  ]
+ },
+ {
+  "id": "salva-health",
+  "name": "Salva Health",
+  "domain": "salvahealth.com",
+  "about": "Portable device (Julieta) that screens breast-cancer risk in minutes, sold mainly to local governments",
+  "sector": "Healthtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "~USD 2.5M",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.contxto.com/en/healthtech/three-colombian-healthtech-founders-arent-waiting-for-the-countrys-struggling-insurers-to-pay/"
+  ]
+ },
+ {
+  "id": "samay",
+  "name": "Samay",
+  "domain": "samay.global",
+  "about": "Acoustic wearable patch (Sylvee) for remote COPD detection and AI algorithms for pharma",
+  "sector": "Healthtech",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://www.contxto.com/en/healthtech/three-colombian-healthtech-founders-arent-waiting-for-the-countrys-struggling-insurers-to-pay/"
+  ]
+ },
+ {
+  "id": "sempli",
+  "name": "Sempli",
+  "domain": "sempli.co",
+  "about": "Digital working-capital loans for SMEs.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/sempli.co/jobs",
+  "ats": null,
+  "sources": [
+   "https://sempli.co"
+  ]
+ },
+ {
+  "id": "siembra-viva",
+  "name": "Siembra Viva",
+  "domain": "siembraviva.com",
+  "about": "Online marketplace for organic produce from small Colombian farmers.",
+  "sector": "Agtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.siembraviva.com/"
+  ]
+ },
+ {
+  "id": "siesa",
+  "name": "Siesa",
+  "domain": "siesa.com",
+  "about": "ERP and business management software for mid-size companies.",
+  "sector": "B2B SaaS",
+  "city": "Cali",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://siesa.com"
+  ]
+ },
+ {
+  "id": "siigo",
+  "name": "Siigo",
+  "domain": "siigo.com",
+  "about": "Accounting, payroll and e-invoicing software for SMBs and accountants.",
+  "sector": "B2B SaaS",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "PE-backed (Accel-KKR)",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://seedtable.com/best-fintech-startups-in-bogota",
+   "https://www.bloomberglinea.com/2022/02/09/colombiana-siigo-compro-la-mexicana-aspel-e-invertira-us20-millones/",
+   "https://forbes.co/negocios/siigo-adquiere-la-firma-chilena-bsale-y-anuncia-inversiones-por-us100-millones-en-latinoamerica",
+   "https://www.accel-kkr.com/siigo-empresa-colombiana-continua-su-expansion-en-america-latina-con-la-adquisicion-de-aspel-en-mexico/"
+  ]
+ },
+ {
+  "id": "simetrik",
+  "name": "Simetrik",
+  "domain": "simetrik.com",
+  "about": "No-code platform that automates financial reconciliation and controls for large companies.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": 2018,
+  "stage": "Series B",
+  "raised": "~US$115M (US$29.3M through 2022 + US$85M Series B incl. 2025 extension)",
+  "status": "operating",
+  "careersUrl": "https://jobs.ashbyhq.com/simetrik",
+  "ats": {
+   "provider": "ashby",
+   "slug": "simetrik"
+  },
+  "sources": [
+   "https://techcrunch.com/2022/03/24/colombian-payment-infra-startup-simetrik-lands-20m-at-a-100m-valuation/",
+   "https://fintechnews.am/fintech-colombia/",
+   "https://api.ashbyhq.com/posting-api/job-board/simetrik",
+   "https://www.ycombinator.com/companies/simetrik",
+   "https://app.fundz.net/fundings/simetrik-funding-round-series-a-da58b5",
+   "https://fundediq.co/funded-startups-colombia/",
+   "https://jobs.ashbyhq.com/simetrik"
+  ]
+ },
+ {
+  "id": "softseguros",
+  "name": "Softseguros",
+  "domain": "unknown",
+  "about": "Management and sales software for insurance agencies and producers.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "sole",
+  "name": "Solé (formerly Solenium)",
+  "domain": "unknown",
+  "about": "Develops a portfolio of distributed solar mini-farms.",
+  "sector": "Climate",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "COP 24,000M equity (~US$7.3M) + ~US$13.7M Bancóldex debt",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.startupjournal.io/article/sole-consigue-21-millones-capital-deuda-16-minigranjas-solares-colombia"
+  ]
+ },
+ {
+  "id": "somos-internet",
+  "name": "Somos Internet",
+  "domain": "somosinternet.co",
+  "about": "Affordable home internet built on its own wireless and fibre network.",
+  "sector": "Other",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.magneto365.com/co/empresas/somos-internet",
+  "ats": {
+   "provider": "magneto365",
+   "slug": "somos-internet"
+  },
+  "sources": [
+   "https://www.magneto365.com/co/empresas/somos-internet",
+   "https://www.ycombinator.com/companies/somos"
+  ]
+ },
+ {
+  "id": "source-meridian",
+  "name": "Source Meridian",
+  "domain": "sourcemeridian.com",
+  "about": "Healthcare data and software engineering services; all current roles are in Medellín.",
+  "sector": "Healthtech",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://job-boards.greenhouse.io/sourcemeridian",
+  "ats": {
+   "provider": "greenhouse",
+   "slug": "sourcemeridian"
+  },
+  "sources": [
+   "https://boards-api.greenhouse.io/v1/boards/sourcemeridian/jobs"
+  ]
+ },
+ {
+  "id": "sports-crowd",
+  "name": "Sports Crowd",
+  "domain": "unknown",
+  "about": "Sports-technology startup (product details not confirmed in sources) backed by angels and Rockstart.",
+  "sector": "Other",
+  "city": "Cali",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "US$220K",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.icesi.edu.co/marketingzone/el-ecosistema-emprendedor-se-conecta-en-el-capital-summit-en-cali/",
+   "https://www.icesi.edu.co/marketingzone/startups-calenas-buscan-crecer-y-hacer-conexiones-de-negocios-con-inversionistas-internacionales/"
+  ]
+ },
+ {
+  "id": "sytrex",
+  "name": "Sytrex",
+  "domain": "unknown",
+  "about": "Reinsurance process automation software.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "US$1.1M",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://latamlist.com/tag/insurance/"
+  ]
+ },
+ {
+  "id": "talentropy-ai",
+  "name": "Talentropy.ai",
+  "domain": "talentropy.ai",
+  "about": "AI tools for candidate screening and for querying company documents conversationally.",
+  "sector": "AI & Data",
+  "city": "Bogotá",
+  "founded": 2019,
+  "stage": "Seed (YC W22)",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.ycombinator.com/companies/talentropy-ai",
+   "https://talentropy.ai"
+  ]
+ },
+ {
+  "id": "toperty",
+  "name": "Toperty",
+  "domain": "toperty.co",
+  "about": "Alternative home-financing platform; reported to work with referral partners for financing leads.",
+  "sector": "Proptech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.linkedin.com/in/nicolasalbornozbernal/",
+   "https://toperty.co/"
+  ]
+ },
+ {
+  "id": "torre",
+  "name": "Torre",
+  "domain": "torre.ai",
+  "about": "AI recruiting agent and professional-network talent platform",
+  "sector": "HR tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "USD 9.5M-21M (sources differ)",
+  "status": "operating",
+  "careersUrl": "https://torre.ai/careers",
+  "ats": null,
+  "sources": [
+   "https://www.trysignalbase.com/news/funding/emma-takes-flight-torreai-secures-20m-seed-round-to-redefine-recruitment",
+   "https://pitchbook.com/profiles/company/99087-40"
+  ]
+ },
+ {
+  "id": "tpaga",
+  "name": "Tpaga",
+  "domain": "tpaga.co",
+  "about": "Mobile wallet and digital payments app; Banco Serfinanza holds a 30% stake.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "2015",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/tpaga/jobs",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/negocios/empresas/banco-serfinanza-adquiere-el-30-de-tpaga-y-redefine-el-panorama-de-los-servicios-financieros-digitales-en-el-pais-489365",
+   "https://www.latamfintech.co/countries/colombia?98f25ef7_page=2"
+  ]
+ },
+ {
+  "id": "tranqui-finanzas",
+  "name": "Tranqui Finanzas",
+  "domain": "tranquifinanzas.com",
+  "about": "Consumer debt-management and renegotiation platform for Latin America.",
+  "sector": "Fintech",
+  "city": "Cali",
+  "founded": "2018",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.ycombinator.com/companies/tranqui-finanzas"
+  ]
+ },
+ {
+  "id": "treble",
+  "name": "Treble",
+  "domain": "treble.ai",
+  "about": "WhatsApp-based conversational marketing and sales automation for businesses.",
+  "sector": "Retail tech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series A",
+  "raised": "USD 15M Series A (Jul 2022)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://treble.ai",
+   "https://www.treble.ai",
+   "https://fundediq.co/funded-startups-colombia/",
+   "https://fundediq.co/treble-ai-treble-ai-funding/"
+  ]
+ },
+ {
+  "id": "trebol",
+  "name": "Trébol",
+  "domain": "gotrebol.com",
+  "about": "Document-automation and onboarding software that runs back-office workflows.",
+  "sector": "B2B SaaS",
+  "city": "Bogotá",
+  "founded": 2021,
+  "stage": "Seed (YC W22)",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.ycombinator.com/companies/trebol",
+   "https://gotrebol.com"
+  ]
+ },
+ {
+  "id": "treinta",
+  "name": "Treinta",
+  "domain": "treinta.co",
+  "about": "Bookkeeping, inventory and sales app for microbusinesses.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": 2020,
+  "stage": "Series A",
+  "raised": "US$46M Series A (2022, single aggregator)",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/treinta/jobs",
+  "ats": null,
+  "sources": [
+   "https://fundediq.co/funded-startups-financial-services-colombia/",
+   "https://www.growthtalent.org/insights/hernan-corral-de-pomelo-de-350-empleados-y-63m-a-cerrar-su-apuesta",
+   "https://www.ycombinator.com/companies/treinta",
+   "https://www.gunder.com/news/treinta-raises-46m-in-series-a-financing/",
+   "https://www.bloomberglinea.com/2022/04/05/la-fintech-treinta-levanta-serie-a-por-u46-millones-de-las-mas-grandes-de-colombia/",
+   "https://www.cbinsights.com/company/treinta"
+  ]
+ },
+ {
+  "id": "tributi",
+  "name": "Tributi",
+  "domain": "tributi.com",
+  "about": "Online assistant to prepare and file personal income tax returns.",
+  "sector": "Fintech",
+  "city": "Medellín",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "US$920K",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/tributi/jobs",
+  "ats": null,
+  "sources": [
+   "https://startupintros.com/orgs/tributi",
+   "https://www.tributi.com/"
+  ]
+ },
+ {
+  "id": "trii",
+  "name": "trii",
+  "domain": "trii.co",
+  "about": "Mobile app for trading Colombian and US stocks.",
+  "sector": "Fintech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "https://www.linkedin.com/company/somostrii/jobs",
+  "ats": null,
+  "sources": [
+   "https://trii.co"
+  ]
+ },
+ {
+  "id": "triviantes",
+  "name": "Triviantes",
+  "domain": "triviantes.com",
+  "about": "Marketplace for tourism tickets and local experience plans.",
+  "sector": "Travel",
+  "city": "Manizales",
+  "founded": "2020",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.autonoma.edu.co/blog/noticias/triviantescom-la-startup-manizalena-del-sector-turistico"
+  ]
+ },
+ {
+  "id": "truora",
+  "name": "Truora",
+  "domain": "truora.com",
+  "about": "Identity verification, background checks and WhatsApp automation for businesses.",
+  "sector": "B2B SaaS",
+  "city": "Cali",
+  "founded": "2018",
+  "stage": "Series A",
+  "raised": "US$18.5M+ (US$3.5M seed 2019 + US$15M Series A 2022)",
+  "status": "operating",
+  "careersUrl": "https://truora.peopleforce.io/careers",
+  "ats": {
+   "provider": "peopleforce",
+   "slug": "truora"
+  },
+  "sources": [
+   "https://truora.peopleforce.io/careers",
+   "https://www.ycombinator.com/companies/truora",
+   "https://www.valoraanalitik.com/?p=171492",
+   "https://www.forbes.com.mx/truora-la-startup-que-da-soluciones-a-rappi-y-didi-recibe-15-mdd-de-inversion/",
+   "https://www.truora.com/",
+   "https://latamlist.com/truora-raises-15m-in-series-a/",
+   "https://fundediq.co/truora-truora-com-funding/"
+  ]
+ },
+ {
+  "id": "tucash",
+  "name": "TuCash",
+  "domain": "tucash.co",
+  "about": "Shopper rewards app that turned into a retail and shopper-insights platform for consumer brands.",
+  "sector": "Retail tech",
+  "city": "Cali",
+  "founded": "2021",
+  "stage": "unknown",
+  "raised": "US$3M (angels and family offices)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/emprendedores/fuga-de-talento-capital-de-riesgo-y-creerse-el-cuento-los-desafios-de-los-emprendedores-calenos",
+   "https://www.icesi.edu.co/marketingzone/startups-calenas-buscan-crecer-y-hacer-conexiones-de-negocios-con-inversionistas-internacionales/"
+  ]
+ },
+ {
+  "id": "tul",
+  "name": "Tul",
+  "domain": "tul.com.co",
+  "about": "B2B marketplace and supply platform for independent hardware stores; merged with Brazil's Sooper in 2024.",
+  "sector": "Retail tech",
+  "city": "Bogotá",
+  "founded": "2020",
+  "stage": "Series B",
+  "raised": "US$185M (US$4M seed + US$181M Series B)",
+  "status": "operating",
+  "careersUrl": "https://tul.peopleforce.io/careers",
+  "ats": {
+   "provider": "peopleforce",
+   "slug": "tul"
+  },
+  "sources": [
+   "https://www.elcolombiano.com/negocios/empresas/la-historia-de-tul-el-marketplace-de-los-ferreteros-que-sobrevivio-a-la-crisis-y-espera-vender-us-10-millones-mensuales-PN23843639",
+   "https://tul.com.co",
+   "https://tul.peopleforce.io/careers",
+   "https://forbes.co/2022/01/11/emprendedores/con-la-meta-de-modernizar-50-000-ferreterias-tul-atrae-us181-millones-para-su-plataforma-b2b/",
+   "https://forbes.co/emprendedores/tul-levanta-us4-millones-digitalizando-las-ferreterias",
+   "https://www.larepublica.co/empresas/tras-cerrar-operacion-en-ecuador-tul-centrara-estrategia-en-brasil-mexico-y-colombia-3385279"
+  ]
+ },
+ {
+  "id": "tumipay",
+  "name": "TumiPay",
+  "domain": "tumipay.co",
+  "about": "Payments, collections and payouts platform for businesses across several Latin American countries.",
+  "sector": "Fintech",
+  "city": "Barranquilla",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown (reported profitable, no public round)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.portafolio.co/emprendimiento/de-barranquilla-a-latinoamerica-asi-crece-tumipay-la-fintech-creada-por-mujeres-que-se-abre-paso-en-el-ecosistema-488043",
+   "https://ffnews.com/newsarticle/hiring/colombian-fintech-tumipay-appoints-karina-sensebe-as-regional-country-manager-for-latin-america/"
+  ]
+ },
+ {
+  "id": "tyba",
+  "name": "Tyba",
+  "domain": "tyba.com.co",
+  "about": "Online investment platform for funds and savings (reportedly Credicorp-owned; unverified).",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "https://www.linkedin.com/company/tybalatam/jobs",
+  "ats": null,
+  "sources": [
+   "https://tyba.com.co"
+  ]
+ },
+ {
+  "id": "ubidots",
+  "name": "Ubidots",
+  "domain": "ubidots.com",
+  "about": "IoT application-enablement platform for building sensor dashboards and industrial monitoring apps.",
+  "sector": "AI & Data",
+  "city": "Medellín",
+  "founded": 2013,
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://linkedin.com/company/ubidots",
+   "https://www.crunchbase.com/organization/ubidots",
+   "https://www.bbva.com/en/want-remove-barriers-entrepreneurs-can-create-large-scale-internet-things-projects/"
+  ]
+ },
+ {
+  "id": "ubits",
+  "name": "UBITS",
+  "domain": "ubits.co",
+  "about": "Corporate online-learning platform for upskilling employees in LatAm",
+  "sector": "Edtech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series B",
+  "raised": "~USD 32.6M",
+  "status": "operating",
+  "careersUrl": null,
+  "ats": null,
+  "sources": [
+   "https://techcrunch.com/2022/01/13/ubits-snags-25m-to-create-the-netflix-for-corporate-training-in-latam/",
+   "https://tracxn.com/d/companies/ubits/__csndA6KSPaN5SQWAnxXmxAsRJ62rqY4cRRN1MZZ-1jw",
+   "https://www.roundfunded.com/en/yc-startups/country/colombia"
+  ]
+ },
+ {
+  "id": "unergy",
+  "name": "Unergy",
+  "domain": "unergy.co",
+  "about": "Builds solar mini-farms and lets investors fund them.",
+  "sector": "Climate",
+  "city": "unknown",
+  "founded": "2020",
+  "stage": "Pre-Series A",
+  "raised": "US$4M pre-A (+US$80M commitment)",
+  "status": "operating",
+  "careersUrl": "https://www.getonbrd.com/companies/unergy",
+  "ats": {
+   "provider": "get on board",
+   "slug": "unergy"
+  },
+  "sources": [
+   "https://ecosistemastartup.com/unergy-levanta-us4m-para-80-minigranjas-solares-en-colombia/",
+   "https://ecosistemastartup.com/unergy-100-minigranjas-solares-y-80m-para-2026/"
+  ]
+ },
+ {
+  "id": "vaas",
+  "name": "Vaas",
+  "domain": "getvaas.com",
+  "about": "Software that automates asset verification, servicing and operations for structured, asset-backed private-credit facilities.",
+  "sector": "Fintech",
+  "city": "Cali",
+  "founded": "2021",
+  "stage": "Seed",
+  "raised": "US$5M",
+  "status": "operating",
+  "careersUrl": "https://www.getvaas.com/careers",
+  "ats": null,
+  "sources": [
+   "https://forbes.co/emprendedores/vaas-arranca-con-us5-millones-para-su-plataforma-de-gestion-de-deudas",
+   "https://latamlist.com/vaas-raises-5m-to-automate-management-of-structured-debt/",
+   "https://forbes.co/foros-forbes/startups-de-cali-valle-del-cauca"
+  ]
+ },
+ {
+  "id": "valiu",
+  "name": "Valiu",
+  "domain": "valiu.com",
+  "about": "Crypto-rail remittance app for sending money to Venezuela.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "2018",
+  "stage": "Seed",
+  "raised": "~US$5.25M-6.5M",
+  "status": "shut down",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.contxto.com/en/news/valiu-key-to-venezuelan-remittances-announces-its-closure/",
+   "https://forbes.pe/negocios/2021-12-25/y-combinator-no-garantiza-exito-asi-termino-valiu-la-startup-de-envio-de-dolares"
+  ]
+ },
+ {
+  "id": "veevart",
+  "name": "Veevart",
+  "domain": "veevart.com",
+  "about": "Vertical SaaS for museums covering ticketing, memberships, fundraising and visitor analytics.",
+  "sector": "B2B SaaS",
+  "city": "Cali",
+  "founded": "2014",
+  "stage": "acquired",
+  "raised": "US$5M reported (HEXA majority stake, 2025)",
+  "status": "acquired",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://techcrunch.com/2025/03/10/startup-studio-hexa-acquires-majority-stake-in-veevart-a-vertical-saas-for-museums",
+   "https://www.acis.org.co/blog/noticias-2/veevart-la-startup-calena-que-revoluciona-los-museos-del-mundo-3003",
+   "https://www.portafolio.co/emprendimiento/digitalizar-museos-la-apuesta-de-la-startup-colombiana-veevart-que-quiere-transformar-la-cultura-global-627484"
+  ]
+ },
+ {
+  "id": "vendty",
+  "name": "Vendty",
+  "domain": "vendty.com",
+  "about": "Cloud point-of-sale and inventory software for small retailers.",
+  "sector": "Retail tech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://vendty.com"
+  ]
+ },
+ {
+  "id": "viajala",
+  "name": "Viajala",
+  "domain": "viajala.com.co",
+  "about": "Flight and travel price-comparison search engine.",
+  "sector": "Travel",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://viajala.com.co/"
+  ]
+ },
+ {
+  "id": "vozy",
+  "name": "Vozy",
+  "domain": "vozy.co",
+  "about": "Voice AI agents that automate customer service and collections calls.",
+  "sector": "AI & Data",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "USD 4M seed (Oct 2022, fundediq); ~USD 6.16M total (Caplight); conflicting",
+  "status": "operating",
+  "careersUrl": "https://vozy.bamboohr.com/careers",
+  "ats": {
+   "provider": "bamboohr",
+   "slug": "vozy"
+  },
+  "sources": [
+   "https://vozy.bamboohr.com/careers/list",
+   "https://vozy.co",
+   "https://fundediq.co/funded-startups-colombia/",
+   "https://www.caplight.com/company/vozy"
+  ]
+ },
+ {
+  "id": "weia",
+  "name": "WËIA",
+  "domain": "unknown",
+  "about": "Agri-fintech that finances farm inputs at planting, repaid at harvest, with blockchain traceability.",
+  "sector": "Agtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "unknown",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://paris.pias.science/article/digital-agrarian-regimes-in-latin-america-how-data-finance-and-platforms-reorder-smallholder-food-systems/"
+  ]
+ },
+ {
+  "id": "wekall",
+  "name": "WeKall",
+  "domain": "wekall.co",
+  "about": "Cloud business telephony and AI-driven customer communication platform for contact centers and sales teams.",
+  "sector": "AI & Data",
+  "city": "Cali",
+  "founded": "2008",
+  "stage": "unknown",
+  "raised": "USD 200K (Mar 2024)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.las2orillas.co/los-calenos-detras-de-las-exitosas-startups-que-estan-facturando-millones/",
+   "https://forbes.co/foros-forbes/startups-de-cali-valle-del-cauca",
+   "https://ecosistemastartup.com/wekall-la-startup-calena-que-censo-140-000-empresas-con-ia/",
+   "https://fundediq.co/funded-startups-colombia/"
+  ]
+ },
+ {
+  "id": "welli",
+  "name": "Welli",
+  "domain": "welli.com.co",
+  "about": "Financing and savings products for healthcare treatments via clinics and providers.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "2022",
+  "stage": "Series A",
+  "raised": "US$25M Series A (June 2025, single report) + US$75M structured debt",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://reports.cuanticovp.com/colombias-top-startups-to-watch-for-2026-according-to-cuantico-vp/",
+   "https://sceniuslatam.substack.com/p/is-it-colombias-b2b-fintech-moment"
+  ]
+ },
+ {
+  "id": "willay",
+  "name": "Willay",
+  "domain": "unknown",
+  "about": "Subscription-based property insurance platform.",
+  "sector": "Insurtech",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.latamfintech.co/listings/20-insurtechs-colombianas-que-estan-redefiniendo-el-sector-asegurador-en-2026"
+  ]
+ },
+ {
+  "id": "wolkvox",
+  "name": "Wolkvox",
+  "domain": "wolkvox.com",
+  "about": "Cloud contact-center and AI enterprise conversation platform.",
+  "sector": "B2B SaaS",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.wolkvox.com",
+   "https://www.wolkvox.com/?p=43088"
+  ]
+ },
+ {
+  "id": "wonder-travel",
+  "name": "Wonder Travel",
+  "domain": "wondertravel.co",
+  "about": "Books nature and adventure trips run by local operators in remote regions.",
+  "sector": "Travel",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "Seed",
+  "raised": "~US$600K (2023, reported)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://www.infobae.com/colombia/2023/05/24/wonder-travel-que-tiene-de-especial-la-startup-de-viajes-colombiana-que-recibio-mas-de-medio-millon-de-dolares-de-financiacion/"
+  ]
+ },
+ {
+  "id": "world-office",
+  "name": "World Office",
+  "domain": "worldoffice.com.co",
+  "about": "Accounting and administrative software for Colombian SMBs.",
+  "sector": "B2B SaaS",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://worldoffice.com.co"
+  ]
+ },
+ {
+  "id": "yuno",
+  "name": "Yuno",
+  "domain": "y.uno",
+  "about": "Payments orchestration platform routing enterprise payments to many processors through one API.",
+  "sector": "Fintech",
+  "city": "Bogotá",
+  "founded": "unknown",
+  "stage": "Series B",
+  "raised": "US$80M",
+  "status": "operating",
+  "careersUrl": "https://jobs.lever.co/yuno",
+  "ats": {
+   "provider": "lever",
+   "slug": "yuno"
+  },
+  "sources": [
+   "https://fintech.global/2026/08/12/yuno-raises-45m-series-b-to-scale-payments-os/",
+   "https://www.finextra.com/newsarticle/43809/colombian-payments-orchestration-platform-yuno-raises-25m",
+   "https://api.lever.co/v0/postings/yuno?mode=json",
+   "https://jobs.lever.co/yuno",
+   "https://fundediq.co/funded-startups-colombia/"
+  ]
+ },
+ {
+  "id": "zhana-solutions",
+  "name": "Zhana Solutions",
+  "domain": "zhanasolutions.com",
+  "about": "Patented automatic grease-trap and wastewater treatment technology for industrial kitchens (HQ city not confirmed).",
+  "sector": "Climate",
+  "city": "unknown",
+  "founded": "unknown",
+  "stage": "unknown",
+  "raised": "unknown (Valle Impacta fund portfolio)",
+  "status": "operating",
+  "careersUrl": "unknown",
+  "ats": null,
+  "sources": [
+   "https://impacta.emprendimientosostenible.com.co/portafolio-de-servicios/fondo-de-inversion/",
+   "https://www.icesi.edu.co/marketingzone/el-ecosistema-emprendedor-se-conecta-en-el-capital-summit-en-cali/"
+  ]
+ }
+]

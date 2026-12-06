@@ -190,3 +190,12 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .draw-line { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Puente Radar: scrolling strip on the join page */
+@keyframes radar-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="radar-marquee"] { animation: none !important; }
+}

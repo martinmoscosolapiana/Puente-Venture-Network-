@@ -23,7 +23,11 @@
     "themeDark": "Cambiar a modo oscuro",
     "themeLight": "Cambiar a modo claro",
     "mentors": "Mentores",
-    "get": "Qué obtienes"
+    "get": "Qué obtienes",
+    "jobs": "Empleos",
+    "ecosystem": "Mapa startups",
+    "firstJob": "Primer empleo",
+    "stories": "Historias"
   },
   "footer": {
     "tagline": "2–3 startups colombianas cada dos meses, conectadas con mentores por industria y mercado. Gratis. Sin equity.",

@@ -9,6 +9,9 @@ const dictionaries = { en, es } as const;
 // Bumped when the default changed to English, so earlier visits saved under Spanish start in English too.
 const STORAGE_KEY = "puente.locale.v2";
 
+/** Pages for job seekers in Colombia start in Spanish unless the visitor already picked a language. */
+export const SPANISH_FIRST = ["/empleos", "/startups", "/mapa", "/primer-empleo", "/startup-o-corporativo", "/historias", "/embajadores", "/fellows"];
+
 type Vars = Record<string, string | number>;
 
 interface I18nValue {
@@ -44,6 +47,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "en" || saved === "es") setLocaleState(saved);
+      else if (SPANISH_FIRST.some((p) => window.location.pathname.startsWith(p))) setLocaleState("es");
     } catch {
       /* storage unavailable: stay on English */
     }

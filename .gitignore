@@ -47,3 +47,6 @@ next-env.d.ts
 /private/
 .env*.local
 !.env.example
+
+# local database (PGlite)
+/.data/
