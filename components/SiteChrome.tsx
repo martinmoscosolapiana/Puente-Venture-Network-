@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { RefCapture } from "./puente/RefCapture";
+import { WhatsAppChannelCta } from "./puente/WhatsApp";
 
 /** Header and footer for every page. */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
@@ -18,6 +19,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <RefCapture />
       <Header />
       <main id="main" className="flex-1">{children}</main>
+      <WhatsAppChannelCta />
       <Footer />
     </div>
   );

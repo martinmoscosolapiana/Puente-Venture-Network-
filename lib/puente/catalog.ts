@@ -3,7 +3,7 @@ import { cache } from "react";
 import { CITIES, JOBS, SECTORS, STARTUPS, slugify, type CityKey, type Job, type Sector, type Startup } from "@/lib/radar/data";
 import { sqlSafe } from "@/lib/db";
 import { SEED } from "./seed";
-import { categoryOf, hasSalary, noExperienceOf, workModeOf, type PJob, type PStartup } from "./model";
+import { categoryOf, cleanLocation, hasSalary, noExperienceOf, workModeOf, type PJob, type PStartup } from "./model";
 
 /** Fields an admin may set on a startup (stored as JSON in startup_edits). */
 export const STARTUP_EDITABLE = [
@@ -69,6 +69,7 @@ function baseStartup(s: Startup): PStartup {
 function baseJob(j: Job): PJob {
   return {
     ...j,
+    location: cleanLocation(j.location ?? ""),
     salary_min_cop: null,
     salary_max_cop: null,
     contract_type: null,

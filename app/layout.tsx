@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { SiteChrome } from "@/components/SiteChrome";
+import { SITE_URL } from "@/lib/config";
 
 
 const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], weight: ["500", "600", "700"] });
@@ -13,6 +14,7 @@ const DESCRIPTION =
   "Puente Network takes 2–3 Colombian startups every two months, sets one clear goal with each and matches them with world-class mentors in their industry and target market, plus investors following their progress. Free. No equity.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Puente Network",
   description: DESCRIPTION,
   applicationName: "Puente",

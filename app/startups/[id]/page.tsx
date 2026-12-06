@@ -11,10 +11,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getStartup((await params).id, "public");
   if (!found) return { title: "Startup no disponible · Puente" };
   const { startup: s, jobs } = found;
+  const title = `${s.title}: empleos y datos verificados`;
+  const description = `${s.about} ${jobs.length === 1 ? "1 empleo verificado" : `${jobs.length} empleos verificados`} por Puente.`.trim();
   return {
-    title: `${s.title}: empleos y datos verificados · Puente`,
-    description: `${s.about} ${jobs.length} empleos verificados por Puente.`.trim(),
+    title: `${title} · Puente`,
+    description,
     alternates: { canonical: `/startups/${s.id}` },
+    openGraph: { title, description, type: "website", locale: "es_CO", url: `/startups/${s.id}` },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 

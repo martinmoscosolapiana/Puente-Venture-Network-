@@ -14,10 +14,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return { title: "Empleo no disponible · Puente" };
   const { job, startup } = found;
   const salary = formatSalary(job);
+  const title = `${job.title} en ${startup.title}`;
+  const description = [salary ?? "Salario no publicado", job.location, "Verificado por Puente"].filter(Boolean).join(" · ");
   return {
-    title: `${job.title} en ${startup.title} · Puente`,
-    description: [salary ?? "Salario no publicado", job.location, "Verificado por Puente"].filter(Boolean).join(" · "),
+    title: `${title} · Puente`,
+    description,
     alternates: { canonical: `/empleos/${job.id}` },
+    openGraph: { title, description, type: "website", locale: "es_CO", url: `/empleos/${job.id}` },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 

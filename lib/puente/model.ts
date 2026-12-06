@@ -172,3 +172,16 @@ export function categoryOf(job: Job): Category {
 export const workModeOf = (job: Job): WorkMode => (job.mode === "Remote" ? "remoto" : job.mode === "Hybrid" ? "hibrido" : "presencial");
 /** Only derived from the posting title: internships, apprenticeships and trainee roles. */
 export const noExperienceOf = (job: Job) => /intern|práctica|practicante|pasant|aprendiz|trainee|sin experiencia/i.test(job.title);
+
+/** "Bogotá, Distrito Capital de Bogotá, Colombia, Colombia" → "Bogotá, Colombia". */
+export function cleanLocation(loc: string) {
+  const parts = loc.split(/[,;|]/).map((p) => p.trim()).filter((p) => p && !/^distrito capital/i.test(p));
+  const seen = new Set<string>();
+  const out = parts.filter((p) => {
+    const k = p.toLowerCase();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  return (out.length > 2 ? [out[0], out[out.length - 1]] : out).join(", ");
+}

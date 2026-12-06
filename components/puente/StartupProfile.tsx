@@ -7,9 +7,10 @@ import { Icon, Tile } from "@/components/radar/ui";
 import { useTx } from "./bits";
 import { EmptyJobs, PublicJobCard } from "./JobsBoard";
 import { TrustBadges } from "./TrustBadges";
+import { WhatsAppShare } from "./WhatsApp";
 
 /** Public startup profile. Extra sections (share, stories, embajadores, questions) are passed in. */
-export function StartupProfile({ s, jobs, share, children }: { s: PStartup; jobs: PJob[]; share?: React.ReactNode; children?: React.ReactNode }) {
+export function StartupProfile({ s, jobs, children }: { s: PStartup; jobs: PJob[]; children?: React.ReactNode }) {
   const { tx } = useTx();
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
@@ -32,7 +33,9 @@ export function StartupProfile({ s, jobs, share, children }: { s: PStartup; jobs
             )}
           </p>
           {s.about && <p className="mt-3 max-w-2xl leading-relaxed text-ink/90">{s.about}</p>}
-          {share && <div className="mt-4">{share}</div>}
+          <div className="mt-4">
+            <WhatsAppShare kind="startup" id={s.id} path={`/startups/${s.id}`} text={s.open_jobs ? `${s.title} está contratando: ${s.open_jobs === 1 ? "1 empleo verificado" : `${s.open_jobs} empleos verificados`} por Puente.` : `Conoce ${s.title} en Puente.`} />
+          </div>
         </div>
       </header>
 

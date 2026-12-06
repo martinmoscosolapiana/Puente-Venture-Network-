@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { LABELS, formatDate, isFormal, type PJob, type PStartup } from "@/lib/puente/model";
+import { LABELS, formatDate, formatSalary, isFormal, type PJob, type PStartup } from "@/lib/puente/model";
 import { CITIES } from "@/lib/radar/data";
+import { CONTACT_EMAIL } from "@/lib/config";
 import { Icon, Tile } from "@/components/radar/ui";
 import { JobFacts, SalaryRange, StartupMini, VerifiedBy, btnPrimary, useTx } from "./bits";
 import { PublicJobCard } from "./JobsBoard";
+import { WhatsAppShare } from "./WhatsApp";
 
-export function JobDetail({ job, startup, more, share }: { job: PJob; startup: PStartup; more: PJob[]; share?: React.ReactNode }) {
+export function JobDetail({ job, startup, more }: { job: PJob; startup: PStartup; more: PJob[] }) {
   const { tx, locale } = useTx();
   const rows: [string, string | null][] = [
     [tx("Salario", "Salary"), null],
@@ -54,7 +56,12 @@ export function JobDetail({ job, startup, more, share }: { job: PJob; startup: P
         <a href={`/api/apply/${encodeURIComponent(job.id)}`} rel="nofollow noopener" target="_blank" className={btnPrimary}>
           {tx(`Aplicar en la página de ${startup.title}`, `Apply on ${startup.title}'s site`)} <Icon name="arrow" className="h-4 w-4" />
         </a>
-        {share}
+        <WhatsAppShare
+          kind="job"
+          id={job.id}
+          path={`/empleos/${job.id}`}
+          text={[`Mira este empleo en ${startup.title}: ${job.title}`, formatSalary(job) ?? null].filter(Boolean).join(" · ") + "."}
+        />
       </div>
 
       <dl className="mt-8 divide-y divide-line rounded-2xl border border-line bg-paper">
@@ -75,9 +82,13 @@ export function JobDetail({ job, startup, more, share }: { job: PJob; startup: P
         <p className="font-semibold text-ink">{tx("Cuídate de estafas", "Watch out for scams")}</p>
         <p className="mt-1 text-ink/80">
           {tx(
-            "Puente nunca te cobra por aplicar y ninguna startup seria te pide dinero para contratarte. Aplica solo en la página oficial de la empresa. Si alguien te pide un pago, escríbenos.",
-            "Puente never charges you to apply, and no serious startup asks for money to hire you. Only apply on the company's official page. If anyone asks you to pay, tell us.",
-          )}
+            "Puente nunca te cobra por aplicar y ninguna startup seria te pide dinero para contratarte. Aplica solo en la página oficial de la empresa. Si alguien te pide un pago, escríbenos a",
+            "Puente never charges you to apply, and no serious startup asks for money to hire you. Only apply on the company's official page. If anyone asks you to pay, write to us at",
+          )}{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2">
+            {CONTACT_EMAIL}
+          </a>
+          .
         </p>
         {job.postedAt && (
           <p className="mt-2 text-xs text-muted">
