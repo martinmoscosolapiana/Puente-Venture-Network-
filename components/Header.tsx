@@ -54,17 +54,15 @@ export function Header() {
               key={n.href}
               href={n.href}
               aria-current={pathname?.startsWith(n.href) ? "page" : undefined}
-              className="rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+              className="whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
             >
               {t(n.key)}
             </Link>
           ))}
-          <span className="mx-1 hidden h-4 w-px bg-line xl:block" aria-hidden />
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="hidden rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-ink xl:inline-flex">
-              {t(n.key)}
-            </Link>
-          ))}
+          <span className="mx-1 h-4 w-px bg-line" aria-hidden />
+          <Link href="/#que-obtienes" className="whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-ink">
+            {t("nav.founders")}
+          </Link>
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5">

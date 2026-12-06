@@ -13,11 +13,12 @@ const STYLES = {
 export type RadarMapHandle = { fly: (lng: number, lat: number, zoom: number) => void };
 
 /** Startups as round monogram markers, labelled once you zoom in. */
-const RadarMapGL = forwardRef<RadarMapHandle, { startups: Startup[]; selected: string | null; onSelect: (s: Startup) => void }>(function RadarMapGL({ startups, selected, onSelect }, ref) {
+/** `counts` overrides the open-role numbers (the public map passes verified jobs only). */
+const RadarMapGL = forwardRef<RadarMapHandle, { startups: Startup[]; selected: string | null; onSelect: (s: Startup) => void; counts?: Record<string, number>; rolesLabel?: string }>(function RadarMapGL({ startups, selected, onSelect, counts, rolesLabel = "open roles" }, ref) {
   const theme = useTheme();
   const map = useRef<MapRef>(null);
   useImperativeHandle(ref, () => ({ fly: (lng, lat, zoom) => map.current?.flyTo({ center: [lng, lat], zoom, duration: 1200 }) }), []);
-  const roles = useMemo(() => new Map(startups.map((s) => [s.id, jobsFor(s.id).length])), [startups]);
+  const roles = useMemo(() => new Map(startups.map((s) => [s.id, counts ? (counts[s.id] ?? 0) : jobsFor(s.id).length])), [startups, counts]);
 
   return (
     <MapGL
@@ -40,7 +41,7 @@ const RadarMapGL = forwardRef<RadarMapHandle, { startups: Startup[]; selected: s
                 e.stopPropagation();
                 onSelect(s);
               }}
-              aria-label={`${s.title}, ${s.sector}${hiring ? `, ${roles.get(s.id)} open roles` : ""}`}
+              aria-label={`${s.title}, ${s.sector}${hiring ? `, ${roles.get(s.id)} ${rolesLabel}` : ""}`}
               aria-pressed={on}
               className="group relative flex flex-col items-center"
             >
