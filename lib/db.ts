@@ -49,7 +49,7 @@ create table if not exists ambassadors (
 create table if not exists questions (
   id serial primary key,
   startup_id text not null,
-  name text not null,
+  name text,
   email text not null,
   question text not null,
   status text not null default 'pending',
@@ -78,6 +78,7 @@ create table if not exists fellows_applications (
   consent_at timestamptz not null,
   created_at timestamptz not null default now()
 );
+alter table questions alter column name drop not null;
 `;
 
 const g = globalThis as unknown as { __puenteDb?: Promise<Query> };

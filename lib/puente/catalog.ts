@@ -152,6 +152,7 @@ export const getCatalog = cache(async (scope: "public" | "internal"): Promise<Ca
     const base: Job = { id, title: String(e.data.title), startupId: String(e.data.startupId), fn: "operations", type: "Full-time", mode: "Onsite", location: String(e.data.location ?? ""), url: String(e.data.url ?? ""), postedAt: (e.data.verified_at as string) ?? null, daysAgo: 0, featured: false };
     jobs.push({ ...pickEditable(baseJob(base), e.data, JOB_EDITABLE), manual: true });
   }
+  jobs = jobs.map((j) => ({ ...j, location: cleanLocation(j.location ?? "") }));
   const total = { startups: startups.length, jobs: jobs.length };
   if (scope === "public") {
     jobs = jobs.filter((j) => !j.hidden);

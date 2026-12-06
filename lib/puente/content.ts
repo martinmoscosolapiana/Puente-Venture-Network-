@@ -18,3 +18,15 @@ export const getStories = cache(async (startupId?: string): Promise<Story[]> => 
   const names = new Map(startups.map((s) => [s.id, s.title]));
   return rows.filter((r) => names.has(r.startup_id) && (!startupId || r.startup_id === startupId)).map((r) => ({ ...r, startup_title: names.get(r.startup_id)! }));
 });
+
+/** How many approved embajadores work at a startup. */
+export async function getAmbassadorCount(startupId: string) {
+  const rows = await sqlSafe<{ n: number }>("select count(*)::int n from ambassadors where startup_id = $1 and status = 'approved'", [startupId]);
+  return rows[0]?.n ?? 0;
+}
+
+export type PublicQuestion = { id: number; question: string; answer: string | null; created_at: string };
+/** Approved questions, without the asker's name or email. */
+export async function getQuestions(startupId: string) {
+  return sqlSafe<PublicQuestion>("select id, question, answer, created_at::text from questions where startup_id = $1 and status = 'approved' order by created_at desc limit 20", [startupId]);
+}

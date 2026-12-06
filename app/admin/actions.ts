@@ -27,6 +27,13 @@ function readFields(form: FormData, keys: readonly string[]) {
   return data;
 }
 
+/** Only known moderation states can be stored. */
+function status(form: FormData, allowed: string[]) {
+  const v = String(form.get("status") ?? "");
+  if (!allowed.includes(v)) throw new Error(`Invalid status: ${v}`);
+  return v;
+}
+
 function refresh() {
   for (const p of ["/empleos", "/mapa", "/primer-empleo", "/historias", "/admin"]) revalidatePath(p, "layout");
   revalidatePath("/", "layout");
@@ -95,19 +102,19 @@ export async function deleteStory(form: FormData) {
 }
 
 export async function setAmbassadorStatus(form: FormData) {
-  await sql("update ambassadors set status = $1 where id = $2", [String(form.get("status")), Number(form.get("id"))]);
+  await sql("update ambassadors set status = $1 where id = $2", [status(form, ["approved", "rejected", "pending"]), Number(form.get("id"))]);
   refresh();
   redirect("/admin/embajadores");
 }
 
 export async function moderateQuestion(form: FormData) {
   const answer = String(form.get("answer") ?? "").trim() || null;
-  await sql("update questions set status = $1, answer = coalesce($2, answer) where id = $3", [String(form.get("status")), answer, Number(form.get("id"))]);
+  await sql("update questions set status = $1, answer = coalesce($2, answer) where id = $3", [status(form, ["approved", "rejected", "pending"]), answer, Number(form.get("id"))]);
   refresh();
   redirect("/admin/preguntas");
 }
 
 export async function setFellowStatus(form: FormData) {
-  await sql("update fellows_applications set status = $1 where id = $2", [String(form.get("status")), Number(form.get("id"))]);
+  await sql("update fellows_applications set status = $1 where id = $2", [status(form, ["new", "contacted", "shortlisted", "declined"]), Number(form.get("id"))]);
   redirect("/admin/fellows");
 }

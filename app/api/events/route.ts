@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { EVENT_NAMES, track, type EventName } from "@/lib/puente/events";
+import { EVENT_NAMES, isApprovedRef, track, type EventName } from "@/lib/puente/events";
 import { sqlSafe } from "@/lib/db";
 
 /** Browser analytics beacon: { name, props }. Only known event names and short scalar props are stored. */
@@ -18,9 +18,9 @@ export async function POST(req: Request) {
     else if (typeof v === "number" || typeof v === "boolean" || v === null) props[k.slice(0, 40)] = v;
   }
   const ref = (await cookies()).get("puente_ref")?.value;
-  if (ref) props.ref = ref;
+  if (ref && (await isApprovedRef(ref))) props.ref = ref;
   await track(body.name as EventName, props);
-  if (body.name === "ref_click" && typeof props.code === "string") {
+  if (body.name === "ref_click" && typeof props.code === "string" && (await isApprovedRef(props.code))) {
     await sqlSafe("insert into referral_clicks (ref_code, job_id, kind) values ($1, $2, 'visit')", [props.code, (props.job as string) ?? null]);
   }
   return NextResponse.json({ ok: true });

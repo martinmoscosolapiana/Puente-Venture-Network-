@@ -22,15 +22,14 @@ export default async function AdminQuestions() {
           <p className="mt-2 text-ink">{q.question}</p>
           <form action={moderateQuestion} className="mt-3 space-y-2">
             <input type="hidden" name="id" value={q.id} />
+            <input type="hidden" name="status" value="approved" />
             <textarea name="answer" defaultValue={q.answer ?? ""} rows={2} placeholder="Respuesta (opcional)" className={inputCls} aria-label="Respuesta" />
-            <div className="flex gap-2">
-              <button name="status" value="approved" className={btn}>
-                Aprobar y publicar
-              </button>
-              <button name="status" value="rejected" className={btnGhost}>
-                Rechazar
-              </button>
-            </div>
+            <button className={btn}>Aprobar y publicar</button>
+          </form>
+          <form action={moderateQuestion} className="mt-2">
+            <input type="hidden" name="id" value={q.id} />
+            <input type="hidden" name="status" value="rejected" />
+            <button className={btnGhost}>Rechazar</button>
           </form>
         </div>
       ))}
