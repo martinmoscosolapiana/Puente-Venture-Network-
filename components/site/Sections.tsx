@@ -7,6 +7,7 @@ import { HeroMap } from "@/components/HeroMap";
 import { Disclaimer } from "@/components/Trust";
 import { useI18n } from "@/lib/i18n";
 import { InterestForm } from "./InterestForm";
+import { BATCH_FORM_URL } from "@/lib/config";
 
 /* ---------- Shared building blocks ---------- */
 
@@ -80,9 +81,10 @@ export function Hero() {
             {t("site.hero.sub")}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.24 }} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link href="/apply?type=startup" className={primaryBtn}>{t("site.hero.ctaApply")}</Link>
+            <a href={BATCH_FORM_URL} target="_blank" rel="noopener noreferrer" className={primaryBtn}>{t("site.hero.ctaApply")}</a>
             <Link href="/apply?type=mentor" className={secondaryBtn}>{t("site.hero.ctaMentor")}</Link>
           </motion.div>
+          <p className="mt-3 text-sm font-semibold text-muted">{t("site.hero.dates")}</p>
         </div>
         <HeroMap locale={locale} className="mx-auto -mt-2 w-full max-w-[360px] md:-mt-12 md:max-w-[460px]" />
       </div>
@@ -402,12 +404,14 @@ export function FinalCTA() {
       <Reveal className="relative mx-auto max-w-4xl px-4 py-20 text-center md:py-28">
         <h2 className="text-3xl font-bold leading-tight sm:text-5xl">{t("site.final.title")}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{t("site.final.body")}</p>
-        <Link
-          href="/apply?type=startup"
+        <a
+          href={BATCH_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-9 inline-flex items-center justify-center rounded-full bg-sol px-8 py-4 text-lg font-bold text-on-sol shadow-lg transition hover:-translate-y-0.5 hover:bg-white hover:text-[#08442B]"
         >
           {t("site.final.cta")} →
-        </Link>
+        </a>
       </Reveal>
     </section>
   );

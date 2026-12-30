@@ -167,7 +167,8 @@
       "title": "Tus próximos 2 meses pueden cambiar tu startup.",
       "sub": "Puente toma 2–3 startups colombianas cada dos meses, define un objetivo claro con cada una y las conecta con mentores de primer nivel en su industria y su mercado objetivo, además de inversionistas que siguen su progreso. Gratis. Sin equity.",
       "ctaApply": "Aplica al primer batch",
-      "ctaMentor": "Quiero ser mentor"
+      "ctaMentor": "Quiero ser mentor",
+      "dates": "Aplicaciones: 12–31 de enero de 2027"
     },
     "different": {
       "title": "Por qué Puente es diferente",
@@ -341,6 +342,12 @@
       "consent": "Acepta el aviso de datos para continuar.",
       "url": "Escribe una dirección web completa que empiece con https://"
     },
-    "fixErrors": "Revisa los campos marcados."
+    "fixErrors": "Revisa los campos marcados.",
+    "batch": {
+      "title": "Startups: aplica al primer batch",
+      "body": "Las startups aplican en un formulario corto (5 minutos): nombre de la startup, fundador, email y una meta con número para las 8 semanas.",
+      "dates": "Abre el 12 de enero y cierra el 31 de enero de 2027.",
+      "cta": "Abrir el formulario"
+    }
   }
 }

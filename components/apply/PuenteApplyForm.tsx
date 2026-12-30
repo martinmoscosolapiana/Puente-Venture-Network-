@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { CONTACT_EMAIL, FORM_ENDPOINT } from "@/lib/config";
+import { BATCH_FORM_URL, CONTACT_EMAIL, FORM_ENDPOINT } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 
 export const ROLES = ["founder", "mentor", "investor", "diaspora"] as const;
@@ -226,6 +226,22 @@ export function PuenteApplyForm({ initialRole }: { initialRole: Role }) {
         </div>
       </fieldset>
 
+      {founder ? (
+        <div className="rounded-2xl border border-verde bg-niebla p-5 md:p-6">
+          <p className="font-display text-lg font-bold">{t("applyForm.batch.title")}</p>
+          <p className="mt-2 text-muted">{t("applyForm.batch.body")}</p>
+          <p className="mt-2 text-sm font-semibold">{t("applyForm.batch.dates")}</p>
+          <a
+            href={BATCH_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-verde px-7 py-3 font-semibold text-on-verde shadow-sm transition hover:bg-verde-hover"
+          >
+            {t("applyForm.batch.cta")} →
+          </a>
+        </div>
+      ) : (
+      <>
       {/* Common */}
       <fieldset className="space-y-4">
         <legend className="font-display text-lg font-bold">{t("applyForm.common")}</legend>
@@ -374,6 +390,8 @@ export function PuenteApplyForm({ initialRole }: { initialRole: Role }) {
       <p className="sr-only" aria-live="polite">
         {status === "sending" ? t("applyForm.sending") : ""}
       </p>
+      </>
+      )}
     </form>
   );
 }
