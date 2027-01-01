@@ -23,7 +23,8 @@
     "themeDark": "Cambiar a modo oscuro",
     "themeLight": "Cambiar a modo claro",
     "mentors": "Mentores",
-    "get": "Qué obtienes"
+    "get": "Qué obtienes",
+    "members": "Miembros"
   },
   "footer": {
     "tagline": "2–3 startups colombianas cada dos meses, conectadas con mentores por industria y mercado. Gratis. Sin equity.",
@@ -91,7 +92,7 @@
       },
       "batch": {
         "q": "¿Cuándo empieza el primer batch?",
-        "a": "El batch 1 empieza el 1 de febrero de 2027 con 2–3 startups. Después, cada dos meses empieza un batch nuevo."
+        "a": "El batch 1 empieza el 15 de febrero de 2027 con 2–3 startups. Después, cada dos meses empieza un batch nuevo."
       }
     },
     "final": {
@@ -136,7 +137,7 @@
       },
       "flexible": {
         "title": "Compromiso flexible",
-        "body": "Sin horas mínimas. Acepta las presentaciones que quieras y reúnete con fundadores a tu ritmo."
+        "body": "Entre 1 y 3 horas a la semana. Acepta las presentaciones que quieras y reúnete con fundadores a tu ritmo."
       },
       "fit": {
         "title": "Fundadores que encajan",
@@ -343,11 +344,18 @@
       "url": "Escribe una dirección web completa que empiece con https://"
     },
     "fixErrors": "Revisa los campos marcados.",
-    "batch": {
-      "title": "Startups: aplica al primer batch",
-      "body": "Las startups aplican en un formulario corto (5 minutos): nombre de la startup, fundador, email y una meta con número para las 8 semanas.",
-      "dates": "Abre el 12 de enero y cierra el 31 de enero de 2027.",
-      "cta": "Abrir el formulario"
+    "app": {
+      "founder": {
+        "title": "Startups: aplica al primer batch",
+        "body": "Ten a la mano tus cifras principales, un objetivo con número para las 8 semanas, tu deck en PDF y un video de 1 minuto. Todo se guarda solo y puedes volver cuando quieras.",
+        "note": "Abre el 12 de enero y cierra el 31 de enero de 2027."
+      },
+      "mentor": {
+        "title": "Mentores: únete a Puente",
+        "body": "Cuéntanos quién eres y qué has logrado. Leemos cada aplicación y te respondemos por correo.",
+        "note": "Entre 1 y 3 horas a la semana."
+      },
+      "cta": "Empezar mi aplicación"
     }
   }
 }

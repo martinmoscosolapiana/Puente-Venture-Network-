@@ -1,13 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import Link from "next/link";
 import { useState } from "react";
 import { HeroMap } from "@/components/HeroMap";
 import { Disclaimer } from "@/components/Trust";
 import { useI18n } from "@/lib/i18n";
 import { InterestForm } from "./InterestForm";
-import { BATCH_FORM_URL } from "@/lib/config";
+import { MENTOR_APPLY_URL, STARTUP_APPLY_URL } from "@/lib/config";
 
 /* ---------- Shared building blocks ---------- */
 
@@ -81,8 +80,8 @@ export function Hero() {
             {t("site.hero.sub")}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.24 }} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a href={BATCH_FORM_URL} target="_blank" rel="noopener noreferrer" className={primaryBtn}>{t("site.hero.ctaApply")}</a>
-            <Link href="/apply?type=mentor" className={secondaryBtn}>{t("site.hero.ctaMentor")}</Link>
+            <a href={STARTUP_APPLY_URL} className={primaryBtn}>{t("site.hero.ctaApply")}</a>
+            <a href={MENTOR_APPLY_URL} className={secondaryBtn}>{t("site.hero.ctaMentor")}</a>
           </motion.div>
           <p className="mt-3 text-sm font-semibold text-muted">{t("site.hero.dates")}</p>
         </div>
@@ -253,9 +252,9 @@ export function Mentors() {
             ))}
           </ul>
         </div>
-        <Link href="/apply?type=mentor" className="inline-flex shrink-0 items-center justify-center rounded-full bg-menta px-6 py-3 font-semibold text-[#08442B] transition hover:-translate-y-0.5 hover:bg-sol hover:text-on-sol">
+        <a href={MENTOR_APPLY_URL} className="inline-flex shrink-0 items-center justify-center rounded-full bg-menta px-6 py-3 font-semibold text-[#08442B] transition hover:-translate-y-0.5 hover:bg-sol hover:text-on-sol">
           {t("site.mentors.cta")}
-        </Link>
+        </a>
       </Reveal>
     </Section>
   );
@@ -405,9 +404,7 @@ export function FinalCTA() {
         <h2 className="text-3xl font-bold leading-tight sm:text-5xl">{t("site.final.title")}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{t("site.final.body")}</p>
         <a
-          href={BATCH_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={STARTUP_APPLY_URL}
           className="mt-9 inline-flex items-center justify-center rounded-full bg-sol px-8 py-4 text-lg font-bold text-on-sol shadow-lg transition hover:-translate-y-0.5 hover:bg-white hover:text-[#08442B]"
         >
           {t("site.final.cta")} →

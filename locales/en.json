@@ -23,7 +23,8 @@
     "themeDark": "Switch to dark mode",
     "themeLight": "Switch to light mode",
     "mentors": "Mentors",
-    "get": "What you get"
+    "get": "What you get",
+    "members": "Members"
   },
   "footer": {
     "tagline": "2–3 Colombian startups every two months, matched with mentors by industry and market. Free. No equity.",
@@ -91,7 +92,7 @@
       },
       "batch": {
         "q": "When does the first batch start?",
-        "a": "Batch 1 starts on 1 February 2027 with 2–3 startups. After that, a new batch starts every two months."
+        "a": "Batch 1 starts on 15 February 2027 with 2–3 startups. After that, a new batch starts every two months."
       }
     },
     "final": {
@@ -136,7 +137,7 @@
       },
       "flexible": {
         "title": "Flexible commitment",
-        "body": "No minimum hours. Accept the introductions you want and meet founders on your own schedule."
+        "body": "1 to 3 hours a week. Accept the introductions you want and meet founders on your own schedule."
       },
       "fit": {
         "title": "Founders who fit",
@@ -343,11 +344,18 @@
       "url": "Please enter a full web address starting with https://"
     },
     "fixErrors": "Please check the highlighted fields.",
-    "batch": {
-      "title": "Startups: apply for the first batch",
-      "body": "Startups apply through a short form (5 minutes): startup name, founder, email and one goal with a number for the 8 weeks.",
-      "dates": "Opens 12 January and closes 31 January 2027.",
-      "cta": "Open the form"
+    "app": {
+      "founder": {
+        "title": "Startups: apply for the first batch",
+        "body": "Have your key numbers ready, one goal with a number for the 8 weeks, your deck as a PDF and a 1-minute video. Everything saves itself, and you can come back whenever you like.",
+        "note": "Opens 12 January and closes 31 January 2027."
+      },
+      "mentor": {
+        "title": "Mentors: join Puente",
+        "body": "Tell us who you are and what you've achieved. We read every application and answer by email.",
+        "note": "1 to 3 hours a week."
+      },
+      "cta": "Start my application"
     }
   }
 }

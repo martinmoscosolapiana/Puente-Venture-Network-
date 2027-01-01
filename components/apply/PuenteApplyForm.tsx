@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { BATCH_FORM_URL, CONTACT_EMAIL, FORM_ENDPOINT } from "@/lib/config";
+import { CONTACT_EMAIL, FORM_ENDPOINT, MENTOR_APPLY_URL, STARTUP_APPLY_URL } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 
 export const ROLES = ["founder", "mentor", "investor", "diaspora"] as const;
@@ -226,18 +226,16 @@ export function PuenteApplyForm({ initialRole }: { initialRole: Role }) {
         </div>
       </fieldset>
 
-      {founder ? (
+      {role === "founder" || role === "mentor" ? (
         <div className="rounded-2xl border border-verde bg-niebla p-5 md:p-6">
-          <p className="font-display text-lg font-bold">{t("applyForm.batch.title")}</p>
-          <p className="mt-2 text-muted">{t("applyForm.batch.body")}</p>
-          <p className="mt-2 text-sm font-semibold">{t("applyForm.batch.dates")}</p>
+          <p className="font-display text-lg font-bold">{t(`applyForm.app.${role}.title`)}</p>
+          <p className="mt-2 text-muted">{t(`applyForm.app.${role}.body`)}</p>
+          <p className="mt-2 text-sm font-semibold">{t(`applyForm.app.${role}.note`)}</p>
           <a
-            href={BATCH_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={role === "mentor" ? MENTOR_APPLY_URL : STARTUP_APPLY_URL}
             className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-verde px-7 py-3 font-semibold text-on-verde shadow-sm transition hover:bg-verde-hover"
           >
-            {t("applyForm.batch.cta")} →
+            {t("applyForm.app.cta")} →
           </a>
         </div>
       ) : (

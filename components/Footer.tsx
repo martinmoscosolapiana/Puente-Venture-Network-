@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/config";
+import { CONTACT_EMAIL, MEMBERS_URL } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 import { Wordmark } from "./Logo";
 
@@ -24,6 +24,7 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap gap-x-5 gap-y-2 md:flex-col" aria-label={t("nav.footer")}>
           <Link href="/apply" className="text-white/85 hover:text-white">{t("nav.apply")}</Link>
+          <a href={MEMBERS_URL} className="text-white/85 hover:text-white">{t("nav.members")}</a>
           <Link href="/#como-funciona" className="text-white/85 hover:text-white">{t("nav.how")}</Link>
           <Link href="/#faq" className="text-white/85 hover:text-white">{t("nav.faq")}</Link>
           <Link href="/map" className="text-white/85 hover:text-white">{t("nav.map")}</Link>
