@@ -15,7 +15,6 @@ export const CONTACT_EMAIL = "hola@puentenetwork.com";
 export const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 /** The members app. Startups and mentors apply there, so the team reviews them in one place; investors and diaspora still use the /apply form. */
-const MEMBERS_APP = "https://app.puentenetwork.com";
-export const MEMBERS_URL = `${MEMBERS_APP}/login`;
-export const STARTUP_APPLY_URL = `${MEMBERS_APP}/apply/startup`;
-export const MENTOR_APPLY_URL = `${MEMBERS_APP}/apply/mentor`;
+const MEMBERS_APP = { members: "/login", startup: "/apply/startup", mentor: "/apply/mentor" } as const;
+/** `locale` makes the app open in the language the visitor is reading. */
+export const appUrl = (to: keyof typeof MEMBERS_APP, locale: "en" | "es") => `https://app.puentenetwork.com${MEMBERS_APP[to]}?lang=${locale}`;

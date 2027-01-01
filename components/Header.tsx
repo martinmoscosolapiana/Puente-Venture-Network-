@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { MEMBERS_URL } from "@/lib/config";
+import { appUrl } from "@/lib/config";
 import { useI18n } from "@/lib/i18n";
 import { Wordmark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -51,7 +51,7 @@ export function Header() {
         <div className="ml-auto flex items-center gap-1.5">
           {langButton}
           <ThemeToggle />
-          <a href={MEMBERS_URL} className="hidden rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-verde sm:inline-flex">
+          <a href={appUrl("members", locale)} className="hidden rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-verde sm:inline-flex">
             {t("nav.members")}
           </a>
           <Link
@@ -86,7 +86,7 @@ export function Header() {
           <Link href="/apply" onClick={() => setOpen(false)} className="mt-3 flex w-full justify-center rounded-full bg-verde px-4 py-3 font-semibold text-on-verde">
             {t("nav.apply")}
           </Link>
-          <a href={MEMBERS_URL} className="mt-2 flex w-full justify-center rounded-full border border-line px-4 py-3 font-semibold">
+          <a href={appUrl("members", locale)} className="mt-2 flex w-full justify-center rounded-full border border-line px-4 py-3 font-semibold">
             {t("nav.members")}
           </a>
         </nav>

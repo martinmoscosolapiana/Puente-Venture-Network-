@@ -6,7 +6,7 @@ import { HeroMap } from "@/components/HeroMap";
 import { Disclaimer } from "@/components/Trust";
 import { useI18n } from "@/lib/i18n";
 import { InterestForm } from "./InterestForm";
-import { MENTOR_APPLY_URL, STARTUP_APPLY_URL } from "@/lib/config";
+import { appUrl } from "@/lib/config";
 
 /* ---------- Shared building blocks ---------- */
 
@@ -80,8 +80,8 @@ export function Hero() {
             {t("site.hero.sub")}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.24 }} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a href={STARTUP_APPLY_URL} className={primaryBtn}>{t("site.hero.ctaApply")}</a>
-            <a href={MENTOR_APPLY_URL} className={secondaryBtn}>{t("site.hero.ctaMentor")}</a>
+            <a href={appUrl("startup", locale)} className={primaryBtn}>{t("site.hero.ctaApply")}</a>
+            <a href={appUrl("mentor", locale)} className={secondaryBtn}>{t("site.hero.ctaMentor")}</a>
           </motion.div>
           <p className="mt-3 text-sm font-semibold text-muted">{t("site.hero.dates")}</p>
         </div>
@@ -209,7 +209,7 @@ export function HowItWorks() {
 
 /** Why mentor with Puente: incentives, what we ask, and a call to action. */
 export function Mentors() {
-  const { t, list } = useI18n();
+  const { t, list, locale } = useI18n();
   const perks = [
     { key: "giveBack", icon: "M10 17s-6-3.6-6-8a3.2 3.2 0 0 1 6-1.6A3.2 3.2 0 0 1 16 9c0 4.4-6 8-6 8z" },
     { key: "flexible", icon: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 6v4l2.5 2.5" },
@@ -252,7 +252,7 @@ export function Mentors() {
             ))}
           </ul>
         </div>
-        <a href={MENTOR_APPLY_URL} className="inline-flex shrink-0 items-center justify-center rounded-full bg-menta px-6 py-3 font-semibold text-[#08442B] transition hover:-translate-y-0.5 hover:bg-sol hover:text-on-sol">
+        <a href={appUrl("mentor", locale)} className="inline-flex shrink-0 items-center justify-center rounded-full bg-menta px-6 py-3 font-semibold text-[#08442B] transition hover:-translate-y-0.5 hover:bg-sol hover:text-on-sol">
           {t("site.mentors.cta")}
         </a>
       </Reveal>
@@ -395,7 +395,7 @@ export function FAQ() {
 /* ---------- Final CTA ---------- */
 
 export function FinalCTA() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <section className="on-dark relative overflow-hidden bg-bosque text-white">
       <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-sol/15 blur-3xl" aria-hidden />
@@ -404,7 +404,7 @@ export function FinalCTA() {
         <h2 className="text-3xl font-bold leading-tight sm:text-5xl">{t("site.final.title")}</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-white/85">{t("site.final.body")}</p>
         <a
-          href={STARTUP_APPLY_URL}
+          href={appUrl("startup", locale)}
           className="mt-9 inline-flex items-center justify-center rounded-full bg-sol px-8 py-4 text-lg font-bold text-on-sol shadow-lg transition hover:-translate-y-0.5 hover:bg-white hover:text-[#08442B]"
         >
           {t("site.final.cta")} →
